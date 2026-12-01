@@ -9,14 +9,14 @@
 	<link rel="self" href="https://aka.ms/TeamsPlatformUpdates" />
 	<link rel="alternate" href="https://learn.microsoft.com/microsoftteams/platform/developer-announcements" />
 	<rights>https://learn.microsoft.com/legal/termsofuse</rights>
-	<updated>2026-11-27T00:00:00Z</updated>
+	<updated>2026-12-01T00:00:00Z</updated>
 	<entry>
-		<updated>2026-11-27T00:00:00Z</updated>
-		<id>https://learn.microsoft.com/microsoftteams/platform/developer-announcements#review-needed-update-existing-agents-for-group-chat-to-channel-conversion</id>
-		<link href="https://learn.microsoft.com/microsoftteams/platform/developer-announcements#review-needed-update-existing-agents-for-group-chat-to-channel-conversion"/>
-		<title type="html"><![CDATA[Review needed: Update existing agents for group-chat-to-channel conversion]]></title>
-		<summary type="html"><![CDATA[If you maintain a Teams agent that participates in group chats, review and update its event handlers for group-chat-to-channel conversion, including agents built before this capability was available.]]></summary>
-		<content type="html"><![CDATA[<p>If you maintain a Teams agent that participates in group chats, review and update its event handlers for group-chat-to-channel conversion, including agents built before this capability was available.</p><p>New event fields help your agent preserve conversation state and distinguish automatic installations from ordinary onboarding. Existing handlers that don't account for these scenarios can lose conversation continuity or send unexpected welcome messages.</p><p>Review <a href="https://learn.microsoft.com/microsoftteams/platform/bots/build-conversational-capability#preserve-conversation-state-during-conversion">Preserve conversation state during conversion</a>, update your <a href="https://learn.microsoft.com/microsoftteams/platform/bots/agent-activity-handler-reference#handle-group-chat-to-channel-conversion-events">conversion event handlers</a>, and apply the <a href="https://learn.microsoft.com/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages#welcome-messages">welcome-message guidance</a> to existing implementations.</p>]]></content>
+		<updated>2026-12-01T00:00:00Z</updated>
+		<id>https://learn.microsoft.com/microsoftteams/platform/developer-announcements#new-properties-in-agent-membership-and-installation-events</id>
+		<link href="https://learn.microsoft.com/microsoftteams/platform/developer-announcements#new-properties-in-agent-membership-and-installation-events"/>
+		<title type="html"><![CDATA[New properties in agent membership and installation events]]></title>
+		<summary type="html"><![CDATA[Teams agent events include two new properties: <code>channelData.convertedFromConversation.id</code> in channel membership activities and <code>channelData.settings.backgroundInstall</code> in installation activities.]]></summary>
+		<content type="html"><![CDATA[<p>Teams agent events include two new properties: <code>channelData.convertedFromConversation.id</code> in channel membership activities and <code>channelData.settings.backgroundInstall</code> in installation activities.</p><p>If you maintain an existing agent, review your event handlers to use the source-conversation ID where applicable and suppress welcome messages for automatic installations. These fields help preserve conversation state and avoid repeated onboarding.</p><p>For details, see <a href="https://learn.microsoft.com/microsoftteams/platform/bots/agent-activity-handler-reference#member-changes">Member changes</a>, <a href="https://learn.microsoft.com/microsoftteams/platform/bots/agent-activity-handler-reference#install-update-event">Install update event</a>, and <a href="https://learn.microsoft.com/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages#welcome-messages">Welcome messages</a>.</p>]]></content>
 	</entry>
 	<entry>
 		<updated>2026-11-20T00:00:00Z</updated>

@@ -5,7 +5,7 @@ ms.topic: article
 ms.owner: nickwalk
 ms.author: nickwalk
 ms.localizationpriority: high
-ms.date: 11/27/2026
+ms.date: 12/01/2026
 ---
 
 # Proactive messages
@@ -87,7 +87,7 @@ If you don't have the `conversationId`, you can [proactively install your app us
 
 Use either the `conversationReference` object or `conversationId` and `tenantId` to send the message. You can get this ID by either creating the conversation or storing it from any activity sent to you from that context. Store this ID for reference.
 
-When a group chat is converted into a private channel, the destination conversation has a different ID. Reassociate existing conversation state using the conversion-related `channelMemberAdded` activity, not the installation activity. For more information, see [Preserve conversation state during conversion](../../build-conversational-capability.md#preserve-conversation-state-during-conversion).
+For source and destination conversation IDs in channel membership activities, see [Member changes](../../agent-activity-handler-reference.md#member-changes).
 
 After you get the appropriate address information, you can send your message.
 
@@ -130,12 +130,10 @@ Sending proactive messages to the users is an effective way to communicate with 
 
 When proactive messaging is used to send a welcome message to a user, there's no context for why the user receives the message. If it's their first interaction with your app, it's an opportunity to create a good first impression. A good user experience ensures better adoption of the app. Poor welcome messages can lead the users to block your app. Write a clear welcome message and iterate on the welcome message if it isn't having the desired effect.
 
-An installation or membership event doesn't always represent a first interaction. Before sending a welcome message for an `installationUpdate/add` activity, check `channelData.settings.backgroundInstall`. If this property is `true`, Teams installed your agent automatically. Suppress welcome messages and other onboarding behavior that's inappropriate for an automatic installation.
-
-Automatic installation can occur when a group chat is converted into a private channel. Users are continuing an existing conversation, so don't repeat your agent's introduction. For conversion-related channel membership events, also suppress welcome messages when `channelData.convertedFromConversation.id` is present.
+An installation or membership event doesn't always represent a first interaction. Suppress welcome messages and repeated onboarding when `channelData.settings.backgroundInstall` is `true` in an `installationUpdate/add` activity, or when users are continuing an existing conversation with your agent.
 
 > [!NOTE]
-> `backgroundInstall` isn't specific to conversions. Don't use it to identify a conversion or reassociate conversation state. For event-specific guidance, see [Handle group-chat-to-channel conversion events](../../agent-activity-handler-reference.md#handle-group-chat-to-channel-conversion-events).
+> `backgroundInstall` indicates automatic installation, not a change to the conversation ID. Don't use it to reassociate conversation state. For event-specific guidance, see [Member changes](../../agent-activity-handler-reference.md#member-changes).
 
 A good welcome message can include the following information:
 

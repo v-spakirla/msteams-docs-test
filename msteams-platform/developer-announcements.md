@@ -2,22 +2,22 @@
 title: Teams Platform Developer Announcements
 description: Learn about new Microsoft Teams developer features and updates to existing features, deprecation notes, and changes. Subscribe to the Atom feed for latest updates.
 ms.topic: whats-new
-ms.date: 11/27/2026
+ms.date: 12/01/2026
 ---
 
 # Teams Platform developer announcements
 
 Subscribe to the [Atom feed](https://aka.ms/TeamsPlatformUpdates) to receive these announcements in your feed reader as they're published.
 
-## Review needed: Update existing agents for group-chat-to-channel conversion
+## New properties in agent membership and installation events
 
-*November 27, 2026*
+*December 1, 2026*
 
-If you maintain a Teams agent that participates in group chats, review and update its event handlers for group-chat-to-channel conversion, including agents built before this capability was available.
+Teams agent events include two new properties: `channelData.convertedFromConversation.id` in channel membership activities and `channelData.settings.backgroundInstall` in installation activities.
 
-New event fields help your agent preserve conversation state and distinguish automatic installations from ordinary onboarding. Existing handlers that don't account for these scenarios can lose conversation continuity or send unexpected welcome messages.
+If you maintain an existing agent, review your event handlers to use the source-conversation ID where applicable and suppress welcome messages for automatic installations. These fields help preserve conversation state and avoid repeated onboarding.
 
-Review [Preserve conversation state during conversion](bots/build-conversational-capability.md#preserve-conversation-state-during-conversion), update your [conversion event handlers](bots/agent-activity-handler-reference.md#handle-group-chat-to-channel-conversion-events), and apply the [welcome-message guidance](bots/how-to/conversations/send-proactive-messages.md#welcome-messages) to existing implementations.
+For details, see [Member changes](bots/agent-activity-handler-reference.md#member-changes), [Install update event](bots/agent-activity-handler-reference.md#install-update-event), and [Welcome messages](bots/how-to/conversations/send-proactive-messages.md#welcome-messages).
 
 ---
 
