@@ -2,7 +2,7 @@
 title: Teams Agent Events and Activity Handlers
 description: Teams agent events include messages, member changes, channel updates, meetings, and card actions. Find handler registration syntax for each SDK language.
 ms.topic: reference
-ms.date: 11/24/2026
+ms.date: 12/01/2026
 zone_pivot_groups: teams-sdk-languages
 ai-usage: ai-assisted
 ---
@@ -84,7 +84,7 @@ The list of event names supported by `app.on()` includes the following:
 | `channelDeleted` | `'channelDeleted'` | A Teams channel was deleted. |
 | `channelRenamed` | `'channelRenamed'` | A Teams channel was renamed. |
 | `channelRestored` | `'channelRestored'` | A Teams channel was restored. |
-| `channelMemberAdded` | `'channelMemberAdded'` | A member was added to a channel. |
+| `channelMemberAdded` | `'channelMemberAdded'` | A member was added to a channel. Inspect the [channel-data properties](#member-changes) before responding. |
 | `channelMemberRemoved` | `'channelMemberRemoved'` | A member was removed from a channel. |
 | `teamRenamed` | `'teamRenamed'` | The team was renamed. |
 | `teamArchived` | `'teamArchived'` | The team was archived. |
@@ -250,6 +250,7 @@ Conversation update activity payloads have `type` of `conversationUpdate`. Chann
 | Channel renamed | `channelData.eventType`: `channelRenamed` | Team | [Channel renamed](#channel-renamed-payload) |
 | Channel deleted | `channelData.eventType`: `channelDeleted` | Team | [Channel deleted](#channel-deleted-payload) |
 | Channel restored | `channelData.eventType`: `channelRestored` | Team | [Channel restored](#channel-restored-payload) |
+| Channel members added | `channelData.eventType`: `channelMemberAdded`; `membersAdded` | Channel | For channel-data properties, see [Member changes](#member-changes). |
 | Members added | `membersAdded`; in a team, `channelData.eventType`: `teamMemberAdded` | All | [Team installation](#members-added-team-installation-payload), [personal installation](#members-added-personal-installation-payload) |
 | Members removed | `membersRemoved`; in a team, `channelData.eventType`: `teamMemberRemoved` | All | [Members removed](#members-removed-payload) |
 | Team renamed | `channelData.eventType`: `teamRenamed` | Team | [Team renamed](#team-renamed-payload) |
@@ -270,13 +271,18 @@ These events can describe either the agent itself or another user. Compare each 
 
 In a team context, the member-added event uses `channelData.eventType` of `teamMemberAdded`, and the member-removed event uses `teamMemberRemoved`.
 
+> [!NOTE]
+> The `channelMemberAdded` activity includes `channelData.convertedFromConversation.id` when a group chat becomes a channel. This property identifies the original group chat; `conversation.id` identifies the destination conversation. Reassociate existing state and suppress repeated onboarding in this handler. The `teamMemberAdded` payload doesn't identify this change.
+
+Membership and installation activities can arrive in any order. Perform state reassociation only in the `channelMemberAdded` handler, without waiting for installation or team membership events.
+
 User IDs in these payloads are unique to the agent. Cache them when needed for future interactions, such as directly messaging a user. When the agent is removed, clear cached data for the team as appropriate for your app's data-retention requirements.
 
 When the agent is installed in a team, `conversation.id` identifies the channel selected by the user during installation or the channel from which installation was initiated. It isn't necessarily the General channel. For agent installation and removal workflows, prefer the [installation update event](#installation-update-event-details).
 
 ## Installation update event details
 
-Teams sends an activity with `type` of `installationUpdate` when an agent is installed in or uninstalled from a conversation thread. Use installation updates to send an introductory message when your agent is installed and to clean up user or conversation-thread data when it's uninstalled. This helps your app meet privacy and data-retention requirements.
+Teams sends an activity with `type` of `installationUpdate` when an agent is installed in or uninstalled from a conversation thread. Use installation updates to send an introductory message when appropriate and to clean up user or conversation-thread data when it's uninstalled. This helps your app meet privacy and data-retention requirements.
 
 Inspect `action` to determine the change.
 
@@ -291,7 +297,12 @@ When an app is upgraded, Teams sends this event only if the upgrade adds or remo
 
 ### Install update event
 
-When an agent is installed in a team, `conversation.id` in both the conversation update and installation update activities identifies the channel selected during installation or the channel where installation occurred. Send your welcome message to this channel, where the user intends the agent to operate. If you explicitly need the General channel ID, use `channelData.team.id`.
+When an agent is installed in a team, `conversation.id` in both the conversation update and installation update activities identifies the channel selected during installation or the channel where installation occurred. If a welcome message is appropriate, send it to this channel, where the user intends the agent to operate. If you explicitly need the General channel ID, use `channelData.team.id`.
+
+Before sending an introductory message for an `installationUpdate/add` activity, check `channelData.settings.backgroundInstall`. When it's `true`, Teams performed the installation automatically. Suppress welcome messages and other onboarding behavior that's inappropriate for automatic installation. For guidance and examples, see [Welcome messages](how-to/conversations/send-proactive-messages.md#welcome-messages).
+
+> [!NOTE]
+> `channelData.settings.backgroundInstall` is a Boolean flag for automatic installation. It doesn't identify the original conversation and isn't a trigger for state reassociation. For the source-conversation property, see [Member changes](#member-changes).
 
 The [installation payload](#installation-update-payload) also shows `channelData.settings.selectedChannel.id`, `channelData.channel`, `channelData.team`, tenant information, and the installation source.
 

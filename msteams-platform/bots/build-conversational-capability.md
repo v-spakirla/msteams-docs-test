@@ -5,7 +5,7 @@ ms.topic: article
 ms.localizationpriority: medium
 ms.author: nickwalk
 ms.reviewer: nickwalk
-ms.date: 09/28/2026
+ms.date: 12/01/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -438,6 +438,9 @@ PUT {Service URL of your agent}/v3/conversations/{conversationId}/activities/{ac
 To send a text message, specify the string you want to send as an activity. In the agent's activity handler, use the turn context object's `context.SendAsync(...)` method to send a single message response. Use the object's `multiple context.SendAsync(...) calls` method to send multiple responses.
 
 The following code shows an example of sending a message when a user is added to a conversation:
+
+> [!NOTE]
+> These examples illustrate greeting a user during an ordinary membership change. Membership events don't always indicate a first interaction. Before sending a welcome message, review [Member changes](agent-activity-handler-reference.md#member-changes) and [Welcome messages](how-to/conversations/send-proactive-messages.md#welcome-messages).
 
 ::: zone pivot="teams-sdk-csharp"
 
@@ -1365,6 +1368,8 @@ A typical `channelData` object in an activity sent to your agent contains the fo
   - `name`: Channel name passed only in cases of channel modification events.
 - `channelData.teamsTeamId`: Deprecated. This property is only included for backward compatibility.
 - `channelData.teamsChannelId`: Deprecated. This property is only included for backward compatibility.
+- `convertedFromConversation.id`: Original group chat ID in a conversion-related `channelMemberAdded` activity. Use it with `conversation.id` to reassociate conversation state.
+- `settings.backgroundInstall`: When `true` in an installation activity, indicates that Teams installed the agent automatically. This flag isn't specific to conversion and doesn't identify the original conversation.
 - `app`: Available in one-on-one (personal-app) conversations. Contains the app ID and the installed manifest version of the app associated with the activity. In some scenarios, `channelData.app` may not be provided, such as when the agent isn't installed for the user or when multiple apps map to a single bot ID. Your agent must handle the case where this field is absent.
   - `id`: The app ID.
   - `version`: The manifest version of the installed app.
