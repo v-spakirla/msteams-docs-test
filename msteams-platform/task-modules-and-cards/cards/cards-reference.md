@@ -1,6 +1,6 @@
 ---
 title: Create & Explore Card Types in Teams
-description: In this module, learn about cards and card actions available to bots in Teams, and how to create hero, thumbnail, and Adaptive Cards.
+description: Learn about cards and card actions for conversational agents (bots) in Teams, including hero, thumbnail, and Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
 ms.date: 12/01/2026
@@ -8,7 +8,7 @@ ms.date: 12/01/2026
 
 # Types of cards
 
-Adaptive, hero, list, connector card for Microsoft 365 Groups, receipt, sign in, and thumbnail cards and card collections are supported in bots for Microsoft Teams. Cards are structured message attachments that display rich content and actions. You can use [Teams SDK](../../teams-sdk-overview.md) to send card attachments. The card types and features that Teams supports depend on where you use the card, as described in this article.
+Adaptive, hero, list, connector card for Microsoft 365 Groups, receipt, sign in, and thumbnail cards and card collections are supported in conversational agents (bots) for Microsoft Teams. Cards are structured message attachments that display rich content and actions. You can use [Teams SDK](../../teams-sdk-overview.md) to build conversational agents and send card attachments through bot messaging. The card types and features that Teams supports depend on where you use the card, as described in this article.
 
 Before you identify the different card types, understand how to create a hero card, thumbnail card, or Adaptive Card.
 
@@ -50,11 +50,13 @@ You can identify and use different types of cards based on your application requ
 | [List card](#list-card) | This card contains a scrolling list of items. |
 | [Connector card for Microsoft 365 Groups](#connector-card-for-microsoft-365-groups) | This card has a flexible layout with multiple sections, fields, images, and actions. |
 | [Receipt card](#receipt-card) | This card provides a receipt to the user. |
-| [Signin card](#sign-in-card) | This card enables a bot to request that a user signs in. |
+| [Signin card](#sign-in-card) | This card enables your agent to request that a user signs in. |
 | [Thumbnail card](#thumbnail-card) | This card typically contains a single thumbnail image, some short text, and one or more buttons. |
 | [Card collections](#card-collections) | This card collection is used to return multiple items in a single response. |
 
 ## Features that support different card types
+
+The **Bots** and **Bots in Teams** columns in this article refer to the bot messaging capability used by Teams SDK conversational agents. These tables describe support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
 
 | Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -320,7 +322,7 @@ To know more about Adaptive Cards, see [Adaptive Cards](/adaptive-cards/).
 
 You can now work with a hero card, which is a multipurpose card used to visually highlight a potential user selection.
 
-Your bot can mention tags in an Adaptive Card posted into channels. For more information, see [Tag mention](../../bots/how-to/conversations/channel-and-group-conversations.md#tag-mention).
+Your agent can mention tags in an Adaptive Card posted into channels. For more information, see [Tag mention](../../bots/how-to/conversations/channel-and-group-conversations.md#tag-mention).
 
 ## Hero card
 
@@ -597,7 +599,7 @@ The following code shows an example of a connector card for Microsoft 365 Groups
 
 ## Receipt card
 
-Teams supports receipt card, which enables a bot to provide a receipt to the user. It typically contains the list of items to include on the receipt, such as tax and total information.
+Teams supports receipt cards, which provide a receipt to the user. A receipt card typically contains a list of items, along with tax and total information.
 
 ### Support for receipt cards
 
