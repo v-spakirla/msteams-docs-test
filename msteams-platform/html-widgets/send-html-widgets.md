@@ -10,7 +10,11 @@ zone_pivot_groups: teams-sdk-languages
 
 # Send HTML widgets
 
-HTML widgets are interactive HTML documents that bots and agents send inside Teams messages. They let users work with results, such as selecting an item or updating a form, without leaving the conversation. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx). This guide shows how a Teams agent built with the [Teams SDK](https://microsoft.github.io/teams-sdk/) can:
+HTML widgets are interactive HTML documents that bots and agents send inside Teams messages. They let users work with results, such as selecting an item or updating a form, without leaving the conversation. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx).
+
+Prefer Adaptive Cards when their built-in controls meet your needs. Use HTML widgets when you need custom HTML layouts, complex state, or interactions beyond what cards support. For help choosing a format, see [Teams agent message format guidance](../agents-in-teams/agent-message-format-guidance.md).
+
+This guide shows how a Teams agent built with the [Teams SDK](https://microsoft.github.io/teams-sdk/) can:
 
 1. **Send** an interactive HTML widget into a chat.
 2. **Size the widget correctly**, so that Teams always shows all of its content.
@@ -1183,7 +1187,7 @@ Follow these rules in every tool handler:
 1. **Always set all three fields:** `content`, `structuredContent` (use `{}` when there is no data), and `isError`. Fields you omit can reach the widget as `null`, which widgets built with the [MCP Apps SDK](https://github.com/modelcontextprotocol/ext-apps) reject.
 1. **Validate `arguments`.** They come from the browser. Treat them as untrusted input, like the body of any HTTP request.
 1. **Ignore properties you do not recognize.** Teams can add a reserved `__msteams__` property to `arguments`, so do not reject unexpected properties.
-1. **Do not authorize based on `activity.from`.** The invoke identifies the conversation, but it does not reliably carry the user's Microsoft Entra identity. If a tool needs a verified user, the widget must send a token that the agent validates, which is outside the scope of this guide.
+1. **Do not authorize based on the activity's `from` field.** The invoke identifies the conversation, but it does not reliably carry the user's Microsoft Entra identity. If a tool needs a verified user, the widget must send a token that the agent validates, which is outside the scope of this guide.
 1. **Respond quickly.** The user is waiting for the result in the widget.
 
 ### Tool-call throttling
@@ -1280,7 +1284,7 @@ if isinstance(correlation_id, str):
 
 ::: zone-end
 
-A correlation ID identifies a widget. It does not prove who the user is. Check that the ID exists in your store and belongs to the conversation in `activity.conversation.id` before you use it.
+A correlation ID identifies a widget. It does not prove who the user is. Before you use it, check that the ID exists in your store and belongs to the conversation identified by the incoming tool-call activity.
 
 ## Other APIs available to widgets
 
@@ -1785,7 +1789,7 @@ For more Python examples, see the [SDK HTML widgets guide](https://microsoft.git
 
 Your existing agent needs two additions:
 
-1. A `send` call for the extended Markdown message that contains the widget ([Step 2](#send-the-message)).
+1. A message handler that sends the widget in an extended Markdown message ([Step 2](#send-the-message)).
 2. The widget tool-call handler for your SDK language ([Step 6](#step-6-handle-tool-calls-in-the-agent)).
 
 The `<script>` element in `widgets/dice-widget.html` contains the code from [Step 3](#step-3-connect-the-widget-to-teams), [Step 4](#step-4-report-the-widgets-height), and [Step 5](#step-5-call-a-tool-from-the-widget), in that order.
@@ -1824,7 +1828,7 @@ To try it:
 - [ ] The widget calls tools in response to user actions.
 - [ ] The widget handles both a rejected `callTool` promise and a result with `isError: true`.
 - [ ] The agent's handler always returns `content`, `structuredContent`, and `isError` and never throws.
-- [ ] The agent validates `arguments`, ignores unknown properties such as `__msteams__`, and does not authorize based on `activity.from`.
+- [ ] The agent validates `arguments`, ignores unknown properties such as `__msteams__`, and does not authorize based on the activity's `from` field.
 
 **Other APIs**
 
@@ -1856,8 +1860,8 @@ To try it:
 | Teams  | `ui/notifications/host-context-changed`         | Notification | The `hostContext` fields that changed, such as `displayMode`       | None                                                             |
 | Teams | `ui/notifications/tool-input` | Notification | `{ arguments }` from the payload's `toolInput`, after the handshake | None |
 | Teams | `ui/notifications/tool-result` | Notification | `{ content, structuredContent, isError }` from the payload's `toolOutput`, after the handshake | None |
-| agent    | `message` activity (`tryGetWidgetModelContext`) | Handler      | `activity.value`: the `ui/update-model-context` request            | None                                                             |
-| agent    | `widget.callTool` route (`htmlwidget/calltool`) | Handler      | `activity.value`: `{ name, arguments }`                            | `{ responseType: "htmlwidget/calltoolresult", callToolResult }`  |
+| Agent | `message` activity | Handler | The activity's `value` contains the `ui/update-model-context` request. | None |
+| Agent | `htmlwidget/calltool` invoke activity | Handler | The activity's `value` contains `{ name, arguments }`. | `{ responseType: "htmlwidget/calltoolresult", callToolResult }` |
 
 Requests wait for a reply. Notifications do not.
 
@@ -1869,4 +1873,4 @@ Requests wait for a reply. Notifications do not.
 
 - [User experience guidelines for HTML widgets in Microsoft Teams](ux-guidelines.md)
 - [Accessibility guidelines for HTML widgets in Microsoft Teams](accessibility-guidelines.md)
-- [Choose agent message format](../agents-in-teams/agent-message-format-guidance.md)
+- [Teams agent message format guidance](../agents-in-teams/agent-message-format-guidance.md)
