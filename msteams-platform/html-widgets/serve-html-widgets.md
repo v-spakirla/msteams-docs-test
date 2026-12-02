@@ -4,7 +4,7 @@ description: Learn how to share HTML widgets with Teams
 ms.localizationpriority: high
 author: nickwalkmsft
 ms.topic: reference
-ms.date: 11/03/2026
+ms.date: 12/02/2026
 ---
 
 # Serve MCP-generated HTML widgets
@@ -12,6 +12,8 @@ ms.date: 11/03/2026
 An MCP-generated HTML widget is an interactive interface that an MCP server provides alongside a tool result. Your Teams agent reads the widget's HTML, sends it in an extended Markdown message, and forwards user-initiated tool calls to the originating MCP server. Users can interact with the tool's results directly in the conversation.
 
 Use this walkthrough when an MCP server supplies the widget rather than your agent owning the HTML. To build your own widget, including its handshake, sizing, and agent-side tool handler, see [Send an HTML widget from an agent](send-html-widgets.md).
+
+This MCP integration walkthrough uses TypeScript. For C# and Python examples of sending widgets, handling tools, and processing model-context updates, see [Send HTML widgets](send-html-widgets.md). The payload and widget-side protocol are shared across SDK languages.
 
 ## Prerequisites
 
@@ -51,6 +53,21 @@ const client = new Client(
 
 An MCP App tool declares its widget with a `ui://` URI in the tool's `_meta.ui.resourceUri` field. The widget's HTML is a resource on the MCP server, which the agent reads with `readResource`. The server can also declare the widget's domain, security policy, and permissions.
 
+Map the MCP data into the Teams widget payload:
+
+| MCP source | Widget payload field | Purpose |
+| --- | --- | --- |
+| Matching resource content | `html` | Supplies the HTML document; decode binary content from base64 when needed. |
+| Resource `_meta.ui.domain` | `domain` | Supplies HTTPS sandbox metadata, not a verified identity or the actual hosting origin. The example falls back to the MCP server's origin. |
+| Resource `_meta.ui.csp` | `securityPolicy` | Declares origins for connections, resources, nested frames, and base URIs. |
+| Resource `_meta.ui.permissions` | `permissions` | Requests host capabilities such as camera, microphone, geolocation, or clipboard write. A request doesn't guarantee access. |
+| Tool-call arguments | `toolInput` | Gives the widget initial context through `ui/notifications/tool-input` after the handshake. |
+| Tool-call result | `toolOutput` | Gives the widget the initial result through `ui/notifications/tool-result` after the handshake. |
+| Connected MCP server URL | `mcpUrl` | Scopes the widget's hosting domain to your agent and the originating MCP server. |
+| Agent-generated ID | `correlationId` | Associates later tool calls with the stored server and conversation route. |
+
+For the complete field reference and receiving notifications, see [Send HTML widgets](send-html-widgets.md#step-2-send-the-widget). The local `widgetMarkdown` helper below only serializes the payload; it doesn't validate required fields or apply SDK builder defaults. Check that the name and HTML aren't empty and that `domain` is a valid HTTPS URL before sending. For policy auditing, see [Declare and validate a security policy](send-html-widgets.md#declare-and-validate-a-security-policy).
+
 A widget produced by an MCP tool must include the `mcpUrl` field in its payload: the URL of the MCP server whose tool produced it.
 
 > [!IMPORTANT]
@@ -78,8 +95,7 @@ import { correlationIdOf } from "./correlation";
 // The MIME type of MCP App widgets.
 const MCP_APP_MIME_TYPE = "text/html;profile=mcp-app";
 
-// A widget payload from an MCP tool. The correlationId and mcpUrl fields are
-// not part of the published IHtmlWidgetPayload type yet.
+// Require routing metadata for every MCP widget this app sends.
 export type McpWidgetPayload = IHtmlWidgetPayload & {
   correlationId: string;
   mcpUrl: string;
@@ -227,6 +243,8 @@ if (widget) {
 
 An MCP widget's HTML already performs the handshake and reports its height. Send it unchanged. To add Markdown around an MCP widget, put `widgetMarkdown(widget)` in a `text` array, as shown in [Mix markdown and widgets](send-html-widgets.md#mix-markdown-and-widgets).
 
+A successful send doesn't confirm rendering. Teams doesn't send an activity, invoke, or callback to your agent for an inline **Couldn't load widget** failure. See [Handle errors](send-html-widgets.md#handle-errors), and test supplied widgets in a real Teams client.
+
 Test the supplied widget on Teams mobile following the [responsive scaling guidance](ux-guidelines.md#responsive-scaling). If layout or interaction changes are needed, work with the MCP server owner.
 
 > [!Note]
@@ -295,10 +313,11 @@ export async function handleMcpWidgetTool(
 
   // Remove Teams' reserved __msteams__ property before forwarding the
   // arguments to the MCP server.
-  const { __msteams__, ...args } = activity.value.arguments as Record<
-    string,
-    unknown
-  >;
+  const rawArgs = activity.value.arguments;
+  if (typeof rawArgs !== "object" || rawArgs === null || Array.isArray(rawArgs)) {
+    return errorResult("Tool arguments must be an object.");
+  }
+  const { __msteams__, ...args } = rawArgs as Record<string, unknown>;
   const result = CallToolResultSchema.parse(
     await route.client.callTool({ name: tool.name, arguments: args }),
   );
@@ -355,6 +374,10 @@ app.on(
 - **Only forward tools that widgets may call.** A tool whose `_meta.ui.visibility` is `["model"]` is reserved for the model.
 - **Remove `__msteams__` from the arguments.** It is meant for your agent, not for the MCP server.
 - **Return the server's result.** Set `structuredContent` and `isError` even if the server omitted them, and remove `resource_link` content items, which Teams does not support.
+
+The SDK doesn't strip `__msteams__` for you. It carries the payload's `mcpUrl` and `correlationId` when set; it isn't a verified user identity. Keep the conversation-bound route check even when metadata is present.
+
+Teams can throttle widget tool calls before they reach this route. Keep forwarded operations idempotent where possible and design the widget to recover from missing responses. This differs from a Connector `429` returned when your agent sends a message. See [Tool-call throttling](send-html-widgets.md#tool-call-throttling).
 
 ## See also
 
