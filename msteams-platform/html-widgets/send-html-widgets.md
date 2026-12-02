@@ -28,11 +28,20 @@ HTML widgets are interactive HTML documents that bots and agents send inside Tea
 
 Widget types and helpers are annotated `@experimental` with the diagnostic name `ExperimentalTeamsHtmlWidget`.
 
+The helper APIs in this walkthrough are available in `@microsoft/teams.apps` and `@microsoft/teams.api` version 2.2.1.
+
 ::: zone-end
 
 ::: zone pivot="teams-sdk-csharp"
 
-Widget types and helpers use the `ExperimentalTeamsHtmlWidget` compiler diagnostic. Explicitly opt in to these preview APIs in your project.
+Widget types and helpers use the `ExperimentalTeamsHtmlWidget` compiler diagnostic. To opt in, add the following property to a `<PropertyGroup>` in your agent's `.csproj` file, as in the [SDK HTML widget sample](https://github.com/microsoft/teams.net/blob/main/samples/HtmlWidgetBot/HtmlWidgetBot.csproj):
+
+```xml
+<NoWarn>$(NoWarn);ExperimentalTeamsHtmlWidget</NoWarn>
+```
+
+- `$(NoWarn)` preserves diagnostics your project already suppresses.
+- `ExperimentalTeamsHtmlWidget` suppresses the diagnostic for these preview APIs. It doesn't make them stable or enable the feature in Teams.
 
 ::: zone-end
 
@@ -76,7 +85,7 @@ widgets/
   dice-widget.html     # The widget: HTML, CSS, and JavaScript in one file
 src/
   bot/
-    widget-markdown.ts # Puts a widget in a fenced code block, for extended markdown messages
+    widget-markdown.ts # Optional: illustrates the fenced wire format
     dice-widget.ts     # Builds the dice widget's payload from dice-widget.html
     dice-tool.ts       # Handles tool calls from the widget
     correlation.ts     # Optional: identifies which widget made a tool call
@@ -225,7 +234,9 @@ The SDK provides message and Markdown builders. They serialize the payload witho
 
 ::: zone pivot="teams-sdk-typescript"
 
-The TypeScript walkthrough uses the following local sample helper so you can see the wire format. Create `src/bot/widget-markdown.ts`. This helper only serializes the payload; unlike the SDK builders, it doesn't validate required fields or apply a default security policy.
+Use `buildHtmlWidgetMessage` from `@microsoft/teams.apps` for a ready-to-send message, or `buildHtmlWidgetMarkdown` for just the fenced string. Both validate required payload fields and apply a default security policy when none is supplied.
+
+The following optional local helper illustrates the wire format. You can put it in `src/bot/widget-markdown.ts` for inspection, but the send examples use the SDK builders instead. This helper only serializes the payload; it doesn't validate required fields or apply defaults.
 
 ````ts
 import type { IHtmlWidgetPayload } from "@microsoft/teams.api";
@@ -257,24 +268,23 @@ Use `build_html_widget_message` for a ready-to-send message, or `build_html_widg
 
 ::: zone pivot="teams-sdk-typescript"
 
-Send an extended markdown message whose `text` is the widget's fenced code block:
+Use the SDK message builder to validate the payload and create the extended Markdown message:
 
 ```ts
+import { buildHtmlWidgetMessage } from "@microsoft/teams.apps";
 import { createDiceWidget } from "./dice-widget";
-import { widgetMarkdown } from "./widget-markdown";
 
 // `send` comes from the context of the activity you are handling.
-await send({
-  type: "message",
-  // Teams displays "html-widget" code blocks as widgets only in extended
-  // markdown messages.
-  textFormat: "extendedmarkdown",
-  text: widgetMarkdown(createDiceWidget("https://mybot.example.com")),
-});
+const message = buildHtmlWidgetMessage(
+  createDiceWidget("https://mybot.example.com"),
+);
+await send(message);
 ```
 
-- `textFormat` enables widget parsing. Set it to `extendedmarkdown` when you build the message yourself.
-- `text` contains the serialized widget, including the complete HTML document.
+- `createDiceWidget` supplies the HTML, HTTPS domain, and security policy.
+- `buildHtmlWidgetMessage` validates the payload before `send` runs and sets `textFormat` to `extendedmarkdown`.
+
+For handling builder exceptions separately from message-send failures, see [Validate the payload before sending](#validate-the-payload-before-sending).
 
 ::: zone-end
 
@@ -364,8 +374,8 @@ An extended Markdown message can contain ordinary Markdown around a widget. Buil
 ::: zone pivot="teams-sdk-typescript"
 
 ```ts
+import { buildHtmlWidgetMarkdown } from "@microsoft/teams.apps";
 import { createDiceWidget } from "./dice-widget";
-import { widgetMarkdown } from "./widget-markdown";
 
 await send({
   type: "message",
@@ -373,11 +383,14 @@ await send({
   // Separate markdown and widgets with blank lines.
   text: [
     "**Feeling lucky?** Roll the die below.",
-    widgetMarkdown(createDiceWidget("https://mybot.example.com")),
+    buildHtmlWidgetMarkdown(createDiceWidget("https://mybot.example.com")),
     "_The bot picks every number._",
   ].join("\n\n"),
 });
 ```
+
+- `buildHtmlWidgetMarkdown` validates each payload before producing its fenced string.
+- `textFormat` must be `extendedmarkdown` because the Markdown builder doesn't create the message.
 
 ::: zone-end
 
@@ -1231,8 +1244,8 @@ export function correlationIdOf(
 Inside your widget tool handler, read the metadata from the JSON arguments:
 
 ```csharp
-if (context.Activity.Value?.Arguments is JsonElement { ValueKind: JsonValueKind.Object } args
-    && args.TryGetProperty("__msteams__", out var metadata)
+if (context.Activity.Value?.Arguments is JsonElement { ValueKind: JsonValueKind.Object } metadataArgs
+    && metadataArgs.TryGetProperty("__msteams__", out var metadata)
     && metadata.ValueKind == JsonValueKind.Object
     && metadata.TryGetProperty("correlationId", out var id)
     && id.ValueKind == JsonValueKind.String)

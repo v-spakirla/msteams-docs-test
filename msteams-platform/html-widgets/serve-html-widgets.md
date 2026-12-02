@@ -19,7 +19,7 @@ This MCP integration walkthrough uses TypeScript. For C# and Python examples of 
 
 - A working TypeScript Teams SDK agent available on a public HTTPS endpoint.
 - An MCP client connected to a server that provides MCP App tools and widget resources, using `Client` from `@modelcontextprotocol/sdk`.
-- The [widget Markdown helper](send-html-widgets.md#put-the-widget-in-a-fenced-code-block) and [tool-call route](send-html-widgets.md#step-6-handle-tool-calls-in-the-agent) from the agent-owned widget walkthrough. The combined route below reuses `handleWidgetTool` for calls that aren't from MCP widgets.
+- The [tool-call route](send-html-widgets.md#step-6-handle-tool-calls-in-the-agent) from the agent-owned widget walkthrough. The combined route below reuses `handleWidgetTool` for calls that aren't from MCP widgets.
 
 ## Widgets from MCP servers
 
@@ -66,7 +66,7 @@ Map the MCP data into the Teams widget payload:
 | Connected MCP server URL | `mcpUrl` | Scopes the widget's hosting domain to your agent and the originating MCP server. |
 | Agent-generated ID | `correlationId` | Associates later tool calls with the stored server and conversation route. |
 
-For the complete field reference and receiving notifications, see [Send HTML widgets](send-html-widgets.md#step-2-send-the-widget). The local `widgetMarkdown` helper below only serializes the payload; it doesn't validate required fields or apply SDK builder defaults. Check that the name and HTML aren't empty and that `domain` is a valid HTTPS URL before sending. For policy auditing, see [Declare and validate a security policy](send-html-widgets.md#declare-and-validate-a-security-policy).
+For the complete field reference and receiving notifications, see [Send HTML widgets](send-html-widgets.md#step-2-send-the-widget). The send example below uses the SDK message builder to reject empty names or HTML and invalid HTTPS domains before sending. It also applies the SDK's default security policy when the server omits one. For policy auditing, see [Declare and validate a security policy](send-html-widgets.md#declare-and-validate-a-security-policy).
 
 A widget produced by an MCP tool must include the `mcpUrl` field in its payload: the URL of the MCP server whose tool produced it.
 
@@ -216,8 +216,8 @@ export async function callMcpTool(
 Call the MCP tool with `callMcpTool` instead of `client.callTool`. If the tool returned a widget, send it:
 
 ```ts
+import { buildHtmlWidgetMessage } from "@microsoft/teams.apps";
 import { callMcpTool } from "./mcp-widgets";
-import { widgetMarkdown } from "./widget-markdown";
 
 // `client` is your MCP client, `tool` comes from client.listTools(), and
 // `args` are the tool's arguments, for example chosen by your model.
@@ -230,18 +230,20 @@ const { result, widget } = await callMcpTool(
 );
 
 if (widget) {
-  await send({
-    type: "message",
-    textFormat: "extendedmarkdown",
-    text: widgetMarkdown(widget),
-  });
+  const message = buildHtmlWidgetMessage(widget);
+  await send(message);
 }
 
 // Use `result` as you would for any MCP tool, for example by passing it back
 // to your model.
 ```
 
-An MCP widget's HTML already performs the handshake and reports its height. Send it unchanged. To add Markdown around an MCP widget, put `widgetMarkdown(widget)` in a `text` array, as shown in [Mix markdown and widgets](send-html-widgets.md#mix-markdown-and-widgets).
+- `buildHtmlWidgetMessage` validates the payload before `send` runs; it doesn't modify the supplied HTML.
+- `widget` includes the server's policy and permissions, the initial tool data, and the routing metadata.
+
+Handle builder exceptions separately from message-send failures, as shown in [Validate the payload before sending](send-html-widgets.md#validate-the-payload-before-sending).
+
+An MCP widget's HTML already performs the handshake and reports its height. Send it unchanged. To add Markdown around an MCP widget, put `buildHtmlWidgetMarkdown(widget)` in a `text` array, as shown in [Mix markdown and widgets](send-html-widgets.md#mix-markdown-and-widgets).
 
 A successful send doesn't confirm rendering. Teams doesn't send an activity, invoke, or callback to your agent for an inline **Couldn't load widget** failure. See [Handle errors](send-html-widgets.md#handle-errors), and test supplied widgets in a real Teams client.
 
