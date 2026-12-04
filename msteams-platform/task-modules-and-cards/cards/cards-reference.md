@@ -607,7 +607,9 @@ The following table provides the features that support receipt cards:
 
 | Bots in Teams | Message extensions | Connectors |
 | --- | --- | --- |
-| ✔️ | ✔️ | ❌ |
+| ✔️ | ❌ | ❌ |
+
+Receipt cards aren't supported in message extension previews or results. For supported result card types, see [Respond to search commands](../../messaging-extensions/how-to/search-commands/respond-to-search.md#result-response-type).
 
 ### Example of a receipt card
 
