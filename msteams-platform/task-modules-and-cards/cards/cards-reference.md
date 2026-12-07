@@ -488,11 +488,10 @@ The `themeColor` property is part of the connector card payload, not the app man
 
 Connector cards for Microsoft 365 Groups function properly in Microsoft Teams, including [`ActionCard` actions](/outlook/actionable-messages/card-reference#actioncard-action).
 
-The important difference between using connector cards from a connector and using connector cards in your bot is the handling of card actions. The following table lists the difference:
+Connectors and bots handle card actions differently:
 
-| Connector | Bot |
-| --- | --- |
-| The endpoint receives the card payload through HTTP POST. | The `HttpPOST` action triggers an `invoke` activity that sends only the action ID and body to the bot. |
+* **Connector:** The endpoint receives the card payload through HTTP POST.
+* **Bot:** The `HttpPOST` action triggers an `invoke` activity that sends only the action ID and body to the bot.
 
 Each connector card can display a maximum of 10 sections, and each section can contain a maximum of five images and five actions.
 
