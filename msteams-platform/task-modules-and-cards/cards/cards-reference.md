@@ -38,6 +38,7 @@ The JSON examples in this article describe card attachments independently of an 
 
 * [TypeScript message attachments](https://github.com/microsoft/teams.ts/blob/main/packages/api/src/activities/message/message.ts): `MessageActivityInput` provides `addCard` for typed card content and `addAttachments` for attachment objects.
 * [C# message attachments](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/MessageActivityInput.cs): `MessageActivityInput` provides `AddAttachment` for `TeamsAttachment` objects.
+* [Python message attachments](https://github.com/microsoft/teams.py/blob/main/packages/api/src/microsoft_teams/api/activities/message/message.py): `MessageActivityInput` provides `add_card` for Adaptive Cards and `add_attachments` for `Attachment` objects.
 
 ## Card types
 
