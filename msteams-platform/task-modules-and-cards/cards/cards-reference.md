@@ -50,7 +50,7 @@ You can identify and use different types of cards based on your application requ
 | [List card](#list-card) | This card contains a scrolling list of items. |
 | [Connector card for Microsoft 365 Groups](#connector-card-for-microsoft-365-groups) | This card has a flexible layout with multiple sections, fields, images, and actions. |
 | [Receipt card](#receipt-card) | This card provides a receipt to the user. |
-| [Signin card](#sign-in-card) | This card enables your agent to request that a user signs in. |
+| [Sign-in card](#sign-in-card) | This card enables your agent to prompt the user to sign in. |
 | [Thumbnail card](#thumbnail-card) | This card typically contains a single thumbnail image, some short text, and one or more buttons. |
 | [Card collections](#card-collections) | This card collection is used to return multiple items in a single response. |
 
@@ -673,7 +673,7 @@ The JSON example shows the receipt card attachment format. Use `application/vnd.
 
 ## Sign in card
 
-The sign in card in Teams requests that a user signs in. It supports the `signin` and `openUrl` actions.
+The sign-in card in Teams prompts the user to sign in. It supports the `signin` and `openUrl` actions.
 
 The sign in action can be used from any card in Teams, not just the sign in card. For more information, see [Add authentication to your Teams bot](~/bots/how-to/authentication/add-authentication.md).
 
