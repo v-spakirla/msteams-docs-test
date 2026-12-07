@@ -668,6 +668,7 @@ Teams SDK resources:
 
 * [TypeScript sign in card type](https://github.com/microsoft/teams.ts/blob/main/packages/api/src/models/sign-in/sign-in-card.ts)
 * [C# attachment model](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/Schema/TeamsAttachment.cs)
+* [Python sign-in card model](https://github.com/microsoft/teams.py/blob/main/packages/api/src/microsoft_teams/api/models/sign_in/card.py)
 
 Use `application/vnd.microsoft.card.signin` as the attachment content type. A sign in card isn't an OAuth card, which uses `application/vnd.microsoft.card.oauth`. For attachment APIs, see [Card examples](#card-examples).
 
