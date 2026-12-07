@@ -943,6 +943,8 @@ The following code shows an example of a carousel collection:
 
 Set `attachmentLayout` to `carousel` on the message that contains the card attachments. In Teams SDK, use the TypeScript [`withAttachmentLayout`](https://github.com/microsoft/teams.ts/blob/main/packages/api/src/activities/message/message.ts) method with the value `carousel`, or the C# [`WithAttachmentLayout`](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/MessageActivityInput.cs) method with `AttachmentLayoutType.Carousel`.
 
+In Python Teams SDK, use `MessageActivityInput.with_attachment_layout("carousel")`. The [`with_attachment_layout`](https://github.com/microsoft/teams.py/blob/main/packages/api/src/microsoft_teams/api/activities/message/message.py) method sets the model's `attachment_layout` field, which corresponds to `attachmentLayout` in the message payload.
+
 ### List collection
 
 The list layout shows a vertically stacked list of cards, optionally with associated action buttons.
