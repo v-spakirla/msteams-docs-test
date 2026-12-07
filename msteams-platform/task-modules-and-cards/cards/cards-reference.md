@@ -57,17 +57,17 @@ You can identify and use different types of cards based on your application requ
 
 ## Features that support different card types
 
-The **Bots** column refers to the bot messaging capability used by Teams SDK conversational agents. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
+The **Agents in Teams** column covers Teams SDK conversational agents that use the bot messaging capability shown in the **Bots** column. The two columns describe the same Teams messaging support, not separate delivery mechanisms or the availability of typed SDK card helpers. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
 
-| Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Adaptive Card | ✔️ | ❌ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ |
-| Connector card for Microsoft 365 Groups | ✔️ | ❌ | ✔️ | ❌ | ✔️ | ✔️ | ✔️ |
-| Hero card | ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ✔️ | ❌ |
-| Thumbnail card | ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ✔️ | ❌ |
-| List card | ✔️ | ❌ | ❌ | ❌ | ✔️ | ✔️ | ❌ |
-| Receipt card | ✔️ | ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
-| Sign in card | ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Card type | Bots | Agents in Teams | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Adaptive Card | ✔️ | ✔️ | ❌ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ |
+| Connector card for Microsoft 365 Groups | ✔️ | ✔️ | ❌ | ✔️ | ❌ | ✔️ | ✔️ | ✔️ |
+| Hero card | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ✔️ | ❌ |
+| Thumbnail card | ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ✔️ | ❌ |
+| List card | ✔️ | ✔️ | ❌ | ❌ | ❌ | ✔️ | ✔️ | ❌ |
+| Receipt card | ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+| Sign in card | ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 > [!NOTE]
 >
