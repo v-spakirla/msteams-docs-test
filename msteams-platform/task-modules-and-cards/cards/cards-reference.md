@@ -965,6 +965,8 @@ A list can display a maximum of 10 cards per message.
 
 Set `attachmentLayout` to `list` on the message that contains the card attachments. In Teams SDK, use the TypeScript [`withAttachmentLayout`](https://github.com/microsoft/teams.ts/blob/main/packages/api/src/activities/message/message.ts) method with the value `list`, or the C# [`WithAttachmentLayout`](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/MessageActivityInput.cs) method with `AttachmentLayoutType.List`.
 
+In Python Teams SDK, use the [`MessageActivityInput.with_attachment_layout`](https://github.com/microsoft/teams.py/blob/main/packages/api/src/microsoft_teams/api/activities/message/message.py) method with the value `"list"`. This sets the model's `attachment_layout` field, which corresponds to `attachmentLayout` in the message payload.
+
 ## Cards not supported in Teams
 
 The following card types aren't supported in Teams:
