@@ -57,7 +57,7 @@ You can identify and use different types of cards based on your application requ
 
 ## Features that support different card types
 
-The **Bots** column and references to bots in the support sections refer to the bot messaging capability used by Teams SDK conversational agents. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
+The **Bots** column refers to the bot messaging capability used by Teams SDK conversational agents. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
 
 | Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ To explore Adaptive Card templates, see [Adaptive Card starter collection](desig
 
 ### Support for Adaptive Cards
 
-Adaptive Cards are supported in bots and message extensions in Teams. They aren't supported in tabs or connectors.
+Adaptive Cards are supported in conversational agents (bots) and message extensions in Teams. They aren't supported in tabs or connectors.
 
 > [!NOTE]
 >
@@ -327,7 +327,7 @@ A card that typically contains a single large image, one or more buttons, and te
 
 ### Support for hero cards
 
-Hero cards are supported in bots and message extensions in Teams. They aren't supported in connectors.
+Hero cards are supported in conversational agents (bots) and message extensions in Teams. They aren't supported in connectors.
 
 ### Properties of a hero card
 
@@ -393,7 +393,7 @@ The list card has been added by Teams to provide functions beyond what the list 
 
 ### Support for list cards
 
-List cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
+List cards are supported in conversational agents (bots) in Teams. They aren't supported in message extensions or connectors.
 
 ### Properties of a list card
 
@@ -463,11 +463,11 @@ The following code shows an example of a list card:
 
 ## Connector card for Microsoft 365 Groups
 
-You can work with a connector card for Microsoft 365 Groups that provides a flexible layout with multiple sections, fields, images, and actions. To use this card in a Teams bot, send it as an attachment with the content type `application/vnd.microsoft.teams.card.o365connector`. For differences in how bots and connectors handle card actions, see [Additional information on the connector card for Microsoft 365 Groups](#additional-information-on-the-connector-card-for-microsoft-365-groups).
+You can work with a connector card for Microsoft 365 Groups that provides a flexible layout with multiple sections, fields, images, and actions. To send this card from a conversational agent (bot) in Teams, send it as an attachment with the content type `application/vnd.microsoft.teams.card.o365connector`. For differences in how bots and connectors handle card actions, see [Additional information on the connector card for Microsoft 365 Groups](#additional-information-on-the-connector-card-for-microsoft-365-groups).
 
 ### Support for connector cards for Microsoft 365 Groups
 
-Connector cards for Microsoft 365 Groups are supported in bots, message extensions, and connectors in Teams.
+Connector cards for Microsoft 365 Groups are supported in conversational agents (bots), message extensions, and connectors in Teams.
 
 ### Properties of the connector card for Microsoft 365 Groups
 
@@ -488,7 +488,7 @@ The `themeColor` property is part of the connector card payload, not the app man
 
 Connector cards for Microsoft 365 Groups function properly in Microsoft Teams, including [`ActionCard` actions](/outlook/actionable-messages/card-reference#actioncard-action).
 
-Connectors and bots handle card actions differently:
+Connectors and conversational agents (bots) handle card actions differently:
 
 * **Connector:** The endpoint receives the card payload through HTTP POST.
 * **Bot:** The `HttpPOST` action triggers an `invoke` activity that sends only the action ID and body to the bot.
@@ -588,7 +588,7 @@ Teams supports receipt cards, which provide a receipt to the user. A receipt car
 
 ### Support for receipt cards
 
-Receipt cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
+Receipt cards are supported in conversational agents (bots) in Teams. They aren't supported in message extensions or connectors.
 
 Receipt cards aren't supported in message extension previews or results. For supported result card types, see [Respond to search commands](../../messaging-extensions/how-to/search-commands/respond-to-search.md#result-response-type).
 
@@ -660,7 +660,7 @@ The sign in action can be used from any card in Teams, not just the sign in card
 
 ### Support for sign in cards
 
-Sign-in cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
+Sign-in cards are supported in conversational agents (bots) in Teams. They aren't supported in message extensions or connectors.
 
 ### Additional information on sign in cards
 
@@ -677,7 +677,7 @@ You can work with a thumbnail card that is used for sending a simple actionable 
 
 ### Support for thumbnail cards
 
-Thumbnail cards are supported in bots and message extensions in Teams. They aren't supported in connectors.
+Thumbnail cards are supported in conversational agents (bots) and message extensions in Teams. They aren't supported in connectors.
 
 :::image type="content" source="../../assets/images/Cards/thumbnail.png" alt-text="Screenshot shows an example of a thumbnail card.":::
 
@@ -758,7 +758,7 @@ The carousel layout shows a carousel of cards, optionally with associated action
 
 #### Support for carousel collections
 
-Carousel collections are supported in bots in Teams. They aren't supported in message extensions or connectors.
+Carousel collections are supported in conversational agents (bots) in Teams. They aren't supported in message extensions or connectors.
 
 > [!NOTE]
 > A carousel can display a maximum of ten cards per message.
@@ -947,7 +947,7 @@ The list layout shows a vertically stacked list of cards, optionally with associ
 
 #### Support for list collections
 
-List collections are supported in bots and message extensions in Teams. They aren't supported in connectors.
+List collections are supported in conversational agents (bots) and message extensions in Teams. They aren't supported in connectors.
 
 #### Example of a list collection
 
