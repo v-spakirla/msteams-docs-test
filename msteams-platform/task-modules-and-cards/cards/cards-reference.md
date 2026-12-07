@@ -57,9 +57,9 @@ You can identify and use different types of cards based on your application requ
 
 ## Features that support different card types
 
-The **Agents (bots) in Teams** column covers Teams SDK conversational agents that use bot messaging. It describes Teams messaging support, not the availability of typed SDK card helpers. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
+The **Conversational agents (bots) in Teams** column covers Teams SDK conversational agents that use bot messaging. It describes Teams messaging support, not the availability of typed SDK card helpers. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
 
-| Card type | Agents (bots) in Teams | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
+| Card type | Conversational agents (bots) in Teams | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Adaptive Card | ✔️ | ❌ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ |
 | Connector card for Microsoft 365 Groups | ✔️ | ❌ | ✔️ | ❌ | ✔️ | ✔️ | ✔️ |
