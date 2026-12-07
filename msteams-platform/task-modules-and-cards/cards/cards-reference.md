@@ -57,7 +57,7 @@ You can identify and use different types of cards based on your application requ
 
 ## Features that support different card types
 
-The **Bots** and **Bots in Teams** columns in this article refer to the bot messaging capability used by Teams SDK conversational agents. These tables describe support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
+The **Bots** column and references to bots in the support sections refer to the bot messaging capability used by Teams SDK conversational agents. This article describes support in Teams, not support across all Microsoft 365 Copilot agent types or hosts.
 
 | Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,11 +122,7 @@ To explore Adaptive Card templates, see [Adaptive Card starter collection](desig
 
 ### Support for Adaptive Cards
 
-The following table provides the features that support Adaptive Cards:
-
-| Bots in Teams | Tabs | Message extensions | Connectors |
-| --- | --- | --- | --- |
-| ✔️ | ❌ | ✔️ | ❌ |
+Adaptive Cards are supported in bots and message extensions in Teams. They aren't supported in tabs or connectors.
 
 > [!NOTE]
 >
@@ -331,11 +327,7 @@ A card that typically contains a single large image, one or more buttons, and te
 
 ### Support for hero cards
 
-The following table provides the features that support hero cards:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ✔️ | ❌ |
+Hero cards are supported in bots and message extensions in Teams. They aren't supported in connectors.
 
 ### Properties of a hero card
 
@@ -400,11 +392,7 @@ The list card has been added by Teams to provide functions beyond what the list 
 
 ### Support for list cards
 
-The following table provides the features that support list cards:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ❌ | ❌ |
+List cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
 
 ### Properties of a list card
 
@@ -478,11 +466,7 @@ You can work with a connector card for Microsoft 365 Groups that provides a flex
 
 ### Support for connector cards for Microsoft 365 Groups
 
-The following table provides the features that support connector cards for Microsoft 365 Groups:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ✔️ | ✔️ |
+Connector cards for Microsoft 365 Groups are supported in bots, message extensions, and connectors in Teams.
 
 ### Properties of the connector card for Microsoft 365 Groups
 
@@ -604,11 +588,7 @@ Teams supports receipt cards, which provide a receipt to the user. A receipt car
 
 ### Support for receipt cards
 
-The following table provides the features that support receipt cards:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ❌ | ❌ |
+Receipt cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
 
 Receipt cards aren't supported in message extension previews or results. For supported result card types, see [Respond to search commands](../../messaging-extensions/how-to/search-commands/respond-to-search.md#result-response-type).
 
@@ -680,11 +660,7 @@ The sign in action can be used from any card in Teams, not just the sign in card
 
 ### Support for sign in cards
 
-The following table provides the features that support sign in cards:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ❌ | ❌ |
+Sign-in cards are supported in bots in Teams. They aren't supported in message extensions or connectors.
 
 ### Additional information on sign in cards
 
@@ -701,11 +677,7 @@ You can work with a thumbnail card that is used for sending a simple actionable 
 
 ### Support for thumbnail cards
 
-The following table provides the features that support thumbnail cards:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ✔️ | ❌ |
+Thumbnail cards are supported in bots and message extensions in Teams. They aren't supported in connectors.
 
 :::image type="content" source="../../assets/images/Cards/thumbnail.png" alt-text="Screenshot shows an example of a thumbnail card.":::
 
@@ -786,11 +758,7 @@ The carousel layout shows a carousel of cards, optionally with associated action
 
 #### Support for carousel collections
 
-The following table provides the features that support carousel collections:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ❌ | ❌ |
+Carousel collections are supported in bots in Teams. They aren't supported in message extensions or connectors.
 
 > [!NOTE]
 > A carousel can display a maximum of ten cards per message.
@@ -979,11 +947,7 @@ The list layout shows a vertically stacked list of cards, optionally with associ
 
 #### Support for list collections
 
-The following table provides the features that support list collections:
-
-| Bots in Teams | Message extensions | Connectors |
-| --- | --- | --- |
-| ✔️ | ✔️ | ❌ |
+List collections are supported in bots and message extensions in Teams. They aren't supported in connectors.
 
 #### Example of a list collection
 
