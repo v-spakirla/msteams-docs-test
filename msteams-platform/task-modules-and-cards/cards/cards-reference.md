@@ -383,6 +383,7 @@ Teams SDK resources:
 
 * [TypeScript hero card type](https://github.com/microsoft/teams.ts/blob/main/packages/api/src/models/card/hero-card.ts)
 * [C# attachment model and card content types](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/Schema/TeamsAttachment.cs)
+* [Python hero card model](https://github.com/microsoft/teams.py/blob/main/packages/api/src/microsoft_teams/api/models/card/hero_card.py)
 
 Use the hero card content type, `application/vnd.microsoft.card.hero`, when you create the attachment. For attachment APIs, see [Card examples](#card-examples).
 
