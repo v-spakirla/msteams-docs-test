@@ -66,7 +66,7 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
 | **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
 
-The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, message-sending, mixed-message, and security-policy validation examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
+The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, message-sending, mixed-message, security-policy validation, tool-handling, and widget-correlation examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
 
 ## Project layout
 
@@ -972,7 +972,11 @@ connect("Dice roller").then(
 
 ## Step 6: Handle tool calls in the agent
 
-When the widget calls a tool, your agent receives an `htmlwidget/calltool` invoke activity. In the Teams SDK, handle it with the `widget.callTool` route:
+When the widget calls a tool, your agent receives an `htmlwidget/calltool` invoke activity. Use the Teams SDK's widget tool-call handler to validate the arguments and return a result.
+
+::: zone pivot="teams-sdk-typescript"
+
+Handle the activity with the `widget.callTool` route:
 
 - `activity.value.name` is the tool name.
 - `activity.value.arguments` is the arguments object, typed as `unknown`.
@@ -1092,6 +1096,205 @@ app.on(
 );
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Handle the activity with `teams.OnWidgetCallTool`. The request in `context.Activity.Value` is a `CallToolRequest`:
+
+- `Name` is the tool name.
+- `Arguments` is typed as `object?`. When the incoming JSON is an object, the SDK exposes it as a `JsonElement`.
+
+Create `Bot/DiceTool.cs`:
+
+```csharp
+using System;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class DiceTool
+{
+    public static HtmlWidgetCallToolResponse Handle(CallToolRequest? request)
+    {
+        if (request?.Name != "roll_dice")
+        {
+            return HtmlWidgetCallToolResponse.FromError(
+                "Unknown tool: " + request?.Name);
+        }
+
+        if (request.Arguments is not JsonElement { ValueKind: JsonValueKind.Object } args
+            || !args.TryGetProperty("sides", out var sidesJson)
+            || sidesJson.ValueKind != JsonValueKind.Number
+            || !sidesJson.TryGetDouble(out var sidesNumber)
+            || !double.IsFinite(sidesNumber)
+            || sidesNumber < 2
+            || sidesNumber > 100
+            || sidesNumber != Math.Truncate(sidesNumber))
+        {
+            return HtmlWidgetCallToolResponse.FromError(
+                "sides must be a whole number from 2 to 100.");
+        }
+
+        var sides = (int)sidesNumber;
+        var value = RandomNumberGenerator.GetInt32(1, sides + 1);
+
+        return new HtmlWidgetCallToolResponse
+        {
+            ResponseType = "htmlwidget/calltoolresult",
+            CallToolResult = new McpUiCallToolResult
+            {
+                Content = [new McpUiCallToolResultContent
+                {
+                    Type = "text",
+                    Text = $"You rolled {value}.",
+                }],
+                StructuredContent = new { value, sides },
+                IsError = false,
+            },
+        };
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `sidesNumber` must be a whole number from 2 to 100. Only the `sides` property is read, so reserved metadata such as `__msteams__` is ignored.
+- `StructuredContent` supplies the `value` and `sides` fields that the widget reads.
+- `HtmlWidgetCallToolResponse.FromError` creates an error result with text content, empty structured content, and `IsError` set to `true`.
+
+Register the handler on your existing `teams` application:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnWidgetCallTool((context, cancellationToken) =>
+{
+    HtmlWidgetCallToolResponse response;
+    try
+    {
+        response = DiceTool.Handle(context.Activity.Value);
+    }
+    catch (Exception error)
+    {
+        Console.Error.WriteLine($"Widget tool failed: {error}");
+        response = HtmlWidgetCallToolResponse.FromError("Something went wrong.");
+    }
+
+    return Task.FromResult<InvokeResponse>(InvokeResponse.Ok(response));
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `InvokeResponse.Ok(response)` wraps the tool response in the invoke response that Teams expects, including when the tool reports an error through `IsError`.
+- Unexpected failures are logged on the agent and returned to the widget as a readable error result.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Handle the activity with `@app.on_widget_call_tool`:
+
+- `ctx.activity.value.name` is the tool name.
+- `ctx.activity.value.arguments` can contain any JSON value. Check that it is a dictionary before reading the tool's arguments.
+
+Create `bot/dice_tool.py`:
+
+```python
+from secrets import randbelow
+
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+from microsoft_teams.api.models.html_widget import (
+    HtmlWidgetCallToolResponse,
+    McpUiCallToolResult,
+    McpUiTextContent,
+)
+
+
+def tool_result(
+    text: str,
+    structured_content: dict[str, object] | None = None,
+    is_error: bool = False,
+) -> HtmlWidgetCallToolResponse:
+    return HtmlWidgetCallToolResponse(
+        response_type="htmlwidget/calltoolresult",
+        call_tool_result=McpUiCallToolResult(
+            content=[McpUiTextContent(type="text", text=text)],
+            structured_content=(
+                structured_content if structured_content is not None else {}
+            ),
+            is_error=is_error,
+        ),
+    )
+
+
+def handle_widget_tool(
+    activity: HtmlWidgetCallToolInvokeActivity,
+) -> HtmlWidgetCallToolResponse:
+    name = activity.value.name
+    if name != "roll_dice":
+        return tool_result(f"Unknown tool: {name}", is_error=True)
+
+    args = activity.value.arguments
+    sides = args.get("sides") if isinstance(args, dict) else None
+    if (
+        isinstance(sides, bool)
+        or not isinstance(sides, (int, float))
+        or not 2 <= sides <= 100
+        or sides != int(sides)
+    ):
+        return tool_result(
+            "sides must be a whole number from 2 to 100.",
+            is_error=True,
+        )
+
+    sides = int(sides)
+    value = randbelow(sides) + 1
+    return tool_result(f"You rolled {value}.", {"value": value, "sides": sides})
+```
+
+- `sides` must be a whole number from 2 to 100. Booleans are rejected even though Python treats them as integers. Other properties, including `__msteams__`, are ignored.
+- `structured_content` supplies the `value` and `sides` fields that the widget reads.
+- `tool_result` sets all three result fields for both success and error responses.
+
+Register the handler on your existing `app`:
+
+```python
+import logging
+
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+from microsoft_teams.api.models.html_widget import HtmlWidgetCallToolResponse
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_tool import handle_widget_tool, tool_result
+
+logger = logging.getLogger(__name__)
+
+
+@app.on_widget_call_tool
+async def handle_dice_tool(
+    ctx: ActivityContext[HtmlWidgetCallToolInvokeActivity],
+) -> HtmlWidgetCallToolResponse:
+    try:
+        return handle_widget_tool(ctx.activity)
+    except Exception:
+        logger.exception("Widget tool failed.")
+        return tool_result("Something went wrong.", is_error=True)
+```
+
+- Return `HtmlWidgetCallToolResponse` directly. The SDK delivers its `call_tool_result` to the widget.
+- Unexpected failures are logged on the agent and returned to the widget as a readable error result.
+
+::: zone-end
+
 Follow these rules in every tool handler:
 
 1. **Always return a result. Never let the handler throw.** Report failures with `isError: true` and a readable message in `content`. If the handler throws, the invoke fails and the widget receives only a generic error.
@@ -1104,6 +1307,8 @@ Follow these rules in every tool handler:
 ### Optional: Identify which widget is calling
 
 If you add a top-level `correlationId` string to the widget payload, Teams passes it back with every tool call from that widget in `arguments.__msteams__.correlationId`. Use it to find server-side state that belongs to that specific widget. For example, generate a random UUID, store it with your data, and look it up when a tool is called.
+
+::: zone pivot="teams-sdk-typescript"
 
 Create `src/bot/correlation.ts`:
 
@@ -1143,7 +1348,70 @@ export function correlationIdOf(
 }
 ```
 
-A correlation ID identifies a widget. It does not prove who the user is. Check that the ID exists in your store and belongs to the conversation in `activity.conversation.id` before you use it.
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/WidgetCorrelation.cs`. Call `WidgetCorrelation.IdOf(context.Activity.Value)` from your widget tool-call handler:
+
+```csharp
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class WidgetCorrelation
+{
+    public static string? IdOf(CallToolRequest? request)
+    {
+        if (request?.Arguments is JsonElement { ValueKind: JsonValueKind.Object } args
+            && args.TryGetProperty("__msteams__", out var metadata)
+            && metadata.ValueKind == JsonValueKind.Object
+            && metadata.TryGetProperty("correlationId", out var correlationId)
+            && correlationId.ValueKind == JsonValueKind.String)
+        {
+            return correlationId.GetString();
+        }
+
+        return null;
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `IdOf` accepts only a string `correlationId` under the reserved metadata object. It returns `null` when the ID is absent or has another type.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/correlation.py`. Call `correlation_id_of(ctx.activity)` from your widget tool-call handler:
+
+```python
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+
+
+def correlation_id_of(
+    activity: HtmlWidgetCallToolInvokeActivity,
+) -> str | None:
+    args = activity.value.arguments
+    if not isinstance(args, dict):
+        return None
+
+    metadata = args.get("__msteams__")
+    if not isinstance(metadata, dict):
+        return None
+
+    correlation_id = metadata.get("correlationId")
+    return correlation_id if isinstance(correlation_id, str) else None
+```
+
+- `correlation_id_of` accepts only a string `correlationId` under the reserved metadata object. It returns `None` when the ID is absent or has another type.
+
+::: zone-end
+
+A correlation ID identifies a widget. It does not prove who the user is. Check that the ID exists in your store and belongs to the conversation identified by the invoke activity before you use it.
 
 ## Other APIs available to widgets
 
