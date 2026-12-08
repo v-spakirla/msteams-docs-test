@@ -66,7 +66,7 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
 | **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
 
-The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, message-sending, mixed-message, security-policy validation, tool-handling, and widget-correlation examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
+The widget's HTML and JavaScript are the same for all three languages. The agent-side examples cover TypeScript, C#, and Python.
 
 ## Project layout
 
@@ -1623,6 +1623,8 @@ In Teams, the widget's agent receives each `ui/update-model-context` request. Li
 
 It is the **agent's responsibility** to handle the update in whatever way it wants. Teams doesn't add the context to the conversation or pass it to a model. For example, the agent can store the latest context for the conversation and include it in the model's prompt on the next turn, or ignore it.
 
+::: zone pivot="teams-sdk-typescript"
+
 In the Teams SDK, check for the update at the start of the `message` handler with `tryGetWidgetModelContext` from `@microsoft/teams.apps`. It returns the request or `undefined` if the activity isn't a context update:
 
 ```ts
@@ -1646,7 +1648,85 @@ app.on("message", async ({ activity }) => {
 });
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Check for the update at the start of your existing `teams.OnMessage` handler with `HtmlWidgetHelpers.TryGetWidgetModelContext`. It returns the typed request or `null` if the activity isn't a context update:
+
+```csharp
+using System;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+var widgetContexts =
+    new ConcurrentDictionary<string, McpUiUpdateModelContextParams>();
+
+teams.OnMessage((context, cancellationToken) =>
+{
+    var update = HtmlWidgetHelpers.TryGetWidgetModelContext(context.Activity);
+
+    if (update is not null)
+    {
+        var conversationId = context.Activity.Conversation?.Id;
+        if (string.IsNullOrEmpty(conversationId))
+        {
+            throw new InvalidOperationException("The message has no conversation ID.");
+        }
+
+        widgetContexts[conversationId] = update.Params;
+        return Task.CompletedTask;
+    }
+
+    // Your normal message handling can include the stored widget context
+    // in the model's prompt.
+    return Task.CompletedTask;
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `widgetContexts` stores the latest parameters for each conversation. Assigning `update.Params` replaces that conversation's previous context.
+- Returning before your normal handling prevents a context update from triggering a chat reply.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Check for the update at the start of your existing `@app.on_message` handler with `try_get_widget_model_context`. It returns the typed request or `None` if the activity isn't a context update:
+
+```python
+from microsoft_teams.api import MessageActivity
+from microsoft_teams.api.models.html_widget import McpUiUpdateModelContextParams
+from microsoft_teams.apps import ActivityContext
+from microsoft_teams.apps.utils.html_widget import try_get_widget_model_context
+
+widget_contexts: dict[str, McpUiUpdateModelContextParams] = {}
+
+
+@app.on_message
+async def handle_widget_context(ctx: ActivityContext[MessageActivity]) -> None:
+    update = try_get_widget_model_context(ctx.activity)
+
+    if update is not None:
+        widget_contexts[ctx.activity.conversation.id] = update.params
+        return
+
+    # Your normal message handling can include the stored widget context
+    # in the model's prompt.
+```
+
+- `widget_contexts` stores the latest parameters for each conversation. Assigning `update.params` replaces that conversation's previous context.
+- Returning before your normal handling prevents a context update from triggering a chat reply.
+
+::: zone-end
+
 - **Handle updates before your normal message handling**, so that they aren't treated as messages from the user.
+- **Use your own storage.** These examples keep context in memory. Use shared, persistent storage if the context must survive restarts or be available to multiple agent instances.
 - **Treat the context as untrusted input.** It comes from the browser. Validate it, and keep in mind that text passed to a model can try to change the model's instructions.
 - **Don't reply to the update.** The widget doesn't wait for the agent: Teams answers the widget's request itself.
 
