@@ -66,7 +66,7 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
 | **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
 
-The widget's HTML and JavaScript are the same for all three languages. The payload-building examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
+The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, and message-sending examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
 
 ## Project layout
 
@@ -326,6 +326,8 @@ def create_dice_widget(bot_origin: str) -> HtmlWidgetPayload:
 
 ### Put the widget in a fenced code block
 
+::: zone pivot="teams-sdk-typescript"
+
 Create `src/bot/widget-markdown.ts`. It works for any widget:
 
 ````ts
@@ -338,9 +340,59 @@ export function widgetMarkdown(widget: IHtmlWidgetPayload): string {
 }
 ````
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/WidgetMarkdown.cs`. It works for any widget:
+
+````csharp
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class WidgetMarkdown
+{
+    public static string FromPayload(HtmlWidgetPayload widget)
+    {
+        return "```html-widget\n" + JsonSerializer.Serialize(widget) + "\n```";
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+````
+
+- `widget` supplies the complete payload for the fenced block. Pass the `HtmlWidgetPayload` returned by `DiceWidget.CreateDiceWidget` to serialize it as JSON.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/widget_markdown.py`. It works for any widget:
+
+````python
+from microsoft_teams.api.models.html_widget import HtmlWidgetPayload
+
+
+def widget_markdown(widget: HtmlWidgetPayload) -> str:
+    return (
+        "```html-widget\n"
+        + widget.model_dump_json(by_alias=True, exclude_none=True)
+        + "\n```"
+    )
+````
+
+- `by_alias` preserves the camelCase names in the payload. Set this to `True` so fields such as `security_policy` serialize as `securityPolicy`.
+- `exclude_none` omits optional fields that have no value. Set this to `True` so absent fields aren't sent as JSON `null`.
+
+::: zone-end
+
 ### Send the message
 
 Send an extended markdown message whose `text` is the widget's fenced code block:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { createDiceWidget } from "./dice-widget";
@@ -355,6 +407,67 @@ await send({
   text: widgetMarkdown(createDiceWidget("https://mybot.example.com")),
 });
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Register this handler on your existing `teams` application:
+
+```csharp
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Schema;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnMessage(async (context, cancellationToken) =>
+{
+    var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+
+    await context.SendAsync(
+        new MessageActivityInput
+        {
+            TextFormat = TextFormats.ExtendedMarkdown,
+            Text = WidgetMarkdown.FromPayload(widget),
+        },
+        cancellationToken);
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `TextFormat` selects how Teams renders the message text. Set this to `TextFormats.ExtendedMarkdown` so Teams displays the fenced block as a widget.
+- `Text` contains the fenced block for your widget. Set this to `WidgetMarkdown.FromPayload(widget)` to include the serialized payload.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Register this handler on your existing `app`:
+
+```python
+from microsoft_teams.api.activities.message import MessageActivityInput
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_widget import create_dice_widget
+from bot.widget_markdown import widget_markdown
+
+
+@app.on_message
+async def send_dice_widget(ctx: ActivityContext) -> None:
+    widget = create_dice_widget("https://mybot.example.com")
+    await ctx.send(
+        MessageActivityInput(
+            text_format="extendedmarkdown",
+            text=widget_markdown(widget),
+        )
+    )
+```
+
+- `text_format` selects how Teams renders the message text. Set this to `"extendedmarkdown"` so Teams displays the fenced block as a widget.
+- `text` contains the fenced block for your widget. Set this to `widget_markdown(widget)` to include the serialized payload.
+
+::: zone-end
 
 > [!IMPORTANT]
 > Don't use the `buildHtmlWidgetMessage` or `buildHtmlWidgetMarkdown` helpers exported by `@microsoft/teams.apps`. They add their own handshake and height-reporting code to the widget's HTML, which conflicts with the widget's own code (Steps 3 and 4).
