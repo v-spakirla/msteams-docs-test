@@ -66,7 +66,7 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
 | **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
 
-The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, and message-sending examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
+The widget's HTML and JavaScript are the same for all three languages. The payload-building, Markdown, message-sending, mixed-message, and security-policy validation examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
 
 ## Project layout
 
@@ -474,7 +474,9 @@ async def send_dice_widget(ctx: ActivityContext) -> None:
 
 ### Mix Markdown and widgets
 
-An extended Markdown message can contain ordinary Markdown around a widget. Build the message's `text` from an array of Markdown strings and widgets, joined with blank lines:
+An extended Markdown message can contain ordinary Markdown around a widget. Build the message text from Markdown strings and fenced widget blocks, joined with blank lines:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { createDiceWidget } from "./dice-widget";
@@ -492,6 +494,80 @@ await send({
 });
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Register this handler on your existing `teams` application:
+
+```csharp
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Schema;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnMessage(async (context, cancellationToken) =>
+{
+    var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+    var text = string.Join("\n\n", new[]
+    {
+        "**Feeling lucky?** Roll the die below.",
+        WidgetMarkdown.FromPayload(widget),
+        "_The bot picks every number._",
+    });
+
+    await context.SendAsync(
+        new MessageActivityInput
+        {
+            TextFormat = TextFormats.ExtendedMarkdown,
+            Text = text,
+        },
+        cancellationToken);
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `text` joins the surrounding Markdown and the widget's fenced block with blank lines.
+- `TextFormat` must be `TextFormats.ExtendedMarkdown` so Teams renders both the Markdown and the widget.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Register this handler on your existing `app`:
+
+```python
+from microsoft_teams.api.activities.message import MessageActivityInput
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_widget import create_dice_widget
+from bot.widget_markdown import widget_markdown
+
+
+@app.on_message
+async def send_mixed_dice_widget(ctx: ActivityContext) -> None:
+    widget = create_dice_widget("https://mybot.example.com")
+    text = "\n\n".join(
+        [
+            "**Feeling lucky?** Roll the die below.",
+            widget_markdown(widget),
+            "_The bot picks every number._",
+        ]
+    )
+    await ctx.send(
+        MessageActivityInput(
+            text_format="extendedmarkdown",
+            text=text,
+        )
+    )
+```
+
+- `text` joins the surrounding Markdown and the widget's fenced block with blank lines.
+- `text_format` must be `"extendedmarkdown"` so Teams renders both the Markdown and the widget.
+
+::: zone-end
+
 The message's `text` is:
 
 ````text
@@ -504,14 +580,16 @@ The message's `text` is:
 _The bot picks every number._
 ````
 
-To show several widgets in one message, add a `widgetMarkdown(...)` entry to the array for each of them.
+To show several widgets in one message, add a fenced widget block for each one to the strings you join. Use `widgetMarkdown(...)` in TypeScript, `WidgetMarkdown.FromPayload(...)` in C#, or `widget_markdown(...)` in Python.
 
 Each message contains the complete widget. Messages that were already sent keep the HTML they were sent with. Changes to `dice-widget.html` apply only to messages you send afterward.
 
 > [!WARNING]
 > Anyone who can see the message can read the widget's HTML. Never put secrets, tokens, or private data in it.
 
-If your widget loads anything from another origin, list that origin in the security policy. Use `validateSecurityPolicy`, exported by the Teams SDK's `@microsoft/teams.apps` package, in your unit tests to catch origins that the HTML uses but the policy does not list:
+If your widget loads anything from another origin, list that origin in the security policy. Use the Teams SDK's security-policy validation helper in your unit tests to catch origins that the HTML uses but the policy does not list:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { validateSecurityPolicy } from "@microsoft/teams.apps";
@@ -527,6 +605,50 @@ const warnings = validateSecurityPolicy(
 );
 // Expect: warnings is an empty array.
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+```csharp
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+
+var warnings = HtmlWidgetHelpers.ValidateSecurityPolicy(
+    widget.Html,
+    widget.SecurityPolicy ?? new HtmlWidgetSecurityPolicy());
+// Expect: warnings is an empty collection.
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `widget.Html` and `widget.SecurityPolicy` are the HTML and policy you intend to send. Review each returned warning for an origin missing from the policy.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.api.models.html_widget import HtmlWidgetSecurityPolicy
+from microsoft_teams.apps.utils.html_widget import validate_security_policy
+
+from bot.dice_widget import create_dice_widget
+
+widget = create_dice_widget("https://mybot.example.com")
+
+warnings = validate_security_policy(
+    widget.html,
+    widget.security_policy or HtmlWidgetSecurityPolicy(),
+)
+# Expect: warnings is an empty list.
+```
+
+- `widget.html` and `widget.security_policy` are the HTML and policy you intend to send. Review each returned warning for an origin missing from the policy.
+
+::: zone-end
 
 ### Where widgets run
 
