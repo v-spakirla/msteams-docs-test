@@ -4,7 +4,8 @@ description: Learn how to share HTML widgets with Teams
 ms.localizationpriority: high
 author: nickwalkmsft
 ms.topic: reference
-ms.date: 11/03/2026
+ms.date: 12/08/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Serve MCP-generated HTML widgets
@@ -15,19 +16,42 @@ Use this walkthrough when an MCP server supplies the widget rather than your age
 
 ## Prerequisites
 
-- A working TypeScript Teams SDK agent available on a public HTTPS endpoint.
-- An MCP client connected to a server that provides MCP App tools and widget resources, using `Client` from `@modelcontextprotocol/sdk`.
+- A working Teams SDK agent available on a public HTTPS endpoint.
+- An MCP server that provides MCP App tools and widget resources.
+
+::: zone pivot="teams-sdk-typescript"
+
+- A TypeScript agent and an MCP client using `Client` from [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+- A C# agent and an MCP client using `McpClient` from the [`ModelContextProtocol` package](https://github.com/modelcontextprotocol/csharp-sdk). Use a version that supports `ClientCapabilities.Extensions`.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+- A Python agent and an MCP client using `ClientSession` from the [`mcp` package](https://github.com/modelcontextprotocol/python-sdk). The example below uses MCP Python SDK 2.x.
+
+::: zone-end
+
+The remaining tool execution and forwarding examples currently use TypeScript and require:
+
 - The [widget Markdown helper](send-html-widgets.md#put-the-widget-in-a-fenced-code-block) and [tool-call route](send-html-widgets.md#step-6-handle-tool-calls-in-the-agent) from the agent-owned widget walkthrough. The combined route below reuses `handleWidgetTool` for calls that aren't from MCP widgets.
 
 ## Widgets from MCP servers
 
 Some MCP servers return a widget along with a tool's result: these tools are MCP App tools. Your agent can show those widgets in Teams the same way as its own widgets. It sends each widget in an extended Markdown message and forwards the widget's tool calls to the MCP server that provided it.
 
-This section assumes that your agent already calls tools on MCP servers with a `Client` from the MCP TypeScript SDK (`@modelcontextprotocol/sdk`). It uses the correlation ID from [Optional: identify which widget is calling](send-html-widgets.md#optional-identify-which-widget-is-calling) to route each widget's tool calls to the right MCP server.
+After you declare widget support, the tool execution and forwarding examples use a `Client` from the MCP TypeScript SDK (`@modelcontextprotocol/sdk`). They use the correlation ID from [Optional: identify which widget is calling](send-html-widgets.md#optional-identify-which-widget-is-calling) to route each widget's tool calls to the right MCP server.
 
 ### Declare widget support
 
-MCP servers only return widgets to clients that support them. Declare that support when you create the MCP client:
+MCP servers only return widgets to clients that support them. Declare the `io.modelcontextprotocol/ui` extension and the `text/html;profile=mcp-app` MIME type when you create your MCP client. These client APIs belong to the MCP SDK for each language, not the Teams SDK.
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -46,6 +70,76 @@ const client = new Client(
   },
 );
 ```
+
+- `extensions` declares the widget formats your MCP client supports. Set `io.modelcontextprotocol/ui.mimeTypes` to `["text/html;profile=mcp-app"]` so the server can return MCP App widgets.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+```csharp
+using System;
+using System.Collections.Generic;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
+
+await using var transport = new HttpClientTransport(
+    new HttpClientTransportOptions
+    {
+        Endpoint = new Uri("https://mcp.example.com/mcp"),
+    });
+
+await using var client = await McpClient.CreateAsync(
+    transport,
+    new McpClientOptions
+    {
+        ClientInfo = new Implementation { Name = "My agent", Version = "1.0.0" },
+        Capabilities = new ClientCapabilities
+        {
+            Extensions = new Dictionary<string, object>
+            {
+                ["io.modelcontextprotocol/ui"] = new
+                {
+                    mimeTypes = new[] { "text/html;profile=mcp-app" },
+                },
+            },
+        },
+    });
+```
+
+- `Endpoint` identifies the server that supplies MCP tools. Set this to your MCP server URL instead of `https://mcp.example.com/mcp`.
+- `Extensions` declares the widget formats your MCP client supports. Set `io.modelcontextprotocol/ui.mimeTypes` to `["text/html;profile=mcp-app"]` so the server can return MCP App widgets.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Run this code in your agent's asynchronous setup. Keep MCP tool calls inside the `ClientSession` context so the connection stays open while you use it.
+
+```python
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+
+async with streamable_http_client("https://mcp.example.com/mcp") as (
+    read_stream,
+    write_stream,
+):
+    async with ClientSession(
+        read_stream,
+        write_stream,
+        extensions={
+            "io.modelcontextprotocol/ui": {
+                "mimeTypes": ["text/html;profile=mcp-app"],
+            },
+        },
+    ) as client:
+        await client.initialize()
+```
+
+- `streamable_http_client` opens the connection to your MCP server. Replace `https://mcp.example.com/mcp` with your MCP server URL.
+- `extensions` declares the widget formats your MCP client supports. Set `io.modelcontextprotocol/ui.mimeTypes` to `["text/html;profile=mcp-app"]` so the server can return MCP App widgets.
+
+::: zone-end
 
 ### Call the tool and create the widget
 

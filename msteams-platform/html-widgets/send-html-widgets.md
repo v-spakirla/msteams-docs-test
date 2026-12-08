@@ -4,12 +4,13 @@ description: Learn how to build and send HTML widgets for your Teams bots
 ms.localizationpriority: high
 author: nickwalkmsft
 ms.topic: reference
-ms.date: 11/03/2026
+ms.date: 12/08/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Send HTML widgets
 
-HTML Widgets are a type of rich content bots and agents can send in Teams messages. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx). This guide shows how a Teams agent written in TypeScript with the [Teams SDK](https://github.com/microsoft/teams.ts) can:
+HTML Widgets are a type of rich content bots and agents can send in Teams messages. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx). You can build your agent in TypeScript, C#, or Python with the [Teams SDK](https://microsoft.github.io/teams-sdk/). This guide shows how your agent and widget work together to:
 
 1. **Send** an interactive HTML widget into a chat.
 2. **Size the widget correctly**, so that Teams always shows all of its content.
@@ -17,7 +18,24 @@ HTML Widgets are a type of rich content bots and agents can send in Teams messag
 
 ## Prerequisites
 
-- A working TypeScript agent built with the Teams SDK.
+::: zone pivot="teams-sdk-typescript"
+
+- A working TypeScript agent built with the [Teams SDK for TypeScript](https://microsoft.github.io/teams-sdk/typescript/).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+- A working C# agent built with the [Teams SDK for C#](https://microsoft.github.io/teams-sdk/csharp/).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+- A working Python agent built with the [Teams SDK for Python](https://microsoft.github.io/teams-sdk/python/).
+
+::: zone-end
+
 - A public HTTPS endpoint for your agent.
 
 > [!NOTE]
@@ -46,21 +64,63 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | Piece      | What it is                                                         | Responsibilities                                                              |
 | ---------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
-| **Agent**    | TypeScript code in your existing Teams SDK agent.                    | Sends the widget in an extended Markdown message, and answers its tool calls. |
+| **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
+
+The widget's HTML and JavaScript are the same for all three languages. The agent-side implementation snippets later in this walkthrough currently use TypeScript.
 
 ## Project layout
+
+Keep the shared widget file in `widgets/dice-widget.html`:
 
 ```text
 widgets/
   dice-widget.html     # The widget: HTML, CSS, and JavaScript in one file
+```
+
+Use the following suggested layout for your agent code.
+
+::: zone pivot="teams-sdk-typescript"
+
+```text
 src/
-  agent/
+  bot/
     widget-markdown.ts # Puts a widget in a fenced code block, for extended markdown messages
     dice-widget.ts     # Builds the dice widget's payload from dice-widget.html
     dice-tool.ts       # Handles tool calls from the widget
     correlation.ts     # Optional: identifies which widget made a tool call
     mcp-widgets.ts     # Optional: shows widgets from MCP servers
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+```text
+Program.cs            # Configures your Teams SDK agent
+Bot/
+  WidgetMarkdown.cs   # Puts a widget in a fenced code block
+  DiceWidget.cs       # Builds the payload from widgets/dice-widget.html
+  DiceTool.cs         # Handles tool calls from the widget
+  Correlation.cs      # Optional: identifies which widget made a tool call
+  McpWidgets.cs       # Optional: shows widgets from MCP servers
+```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```text
+app.py                # Configures your Teams SDK agent
+bot/
+  __init__.py
+  widget_markdown.py  # Puts a widget in a fenced code block
+  dice_widget.py      # Builds the payload from widgets/dice-widget.html
+  dice_tool.py        # Handles tool calls from the widget
+  correlation.py      # Optional: identifies which widget made a tool call
+  mcp_widgets.py      # Optional: shows widgets from MCP servers
+```
+
+::: zone-end
 
 ---
 
