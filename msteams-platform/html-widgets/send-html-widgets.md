@@ -66,7 +66,7 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
 | **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
 
-The widget's HTML and JavaScript are the same for all three languages. The agent-side implementation snippets later in this walkthrough currently use TypeScript.
+The widget's HTML and JavaScript are the same for all three languages. The payload-building examples cover TypeScript, C#, and Python; the remaining agent-side implementation snippets currently use TypeScript.
 
 ## Project layout
 
@@ -191,6 +191,10 @@ The payload has these fields:
 
 ### Build the widget's payload
 
+Read the shared `widgets/dice-widget.html` file once and reuse it when you build a payload. Deploy the file with your agent and adjust the path to match its location.
+
+::: zone pivot="teams-sdk-typescript"
+
 Create `src/bot/dice-widget.ts`:
 
 ```ts
@@ -234,6 +238,91 @@ export function createDiceWidget(botOrigin: string): IHtmlWidgetPayload {
   };
 }
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/DiceWidget.cs`:
+
+```csharp
+using System.IO;
+using System.Text;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class DiceWidget
+{
+    private static readonly string DiceWidgetHtml = File.ReadAllText(
+        Path.GetFullPath("widgets/dice-widget.html"),
+        Encoding.UTF8);
+
+    public static HtmlWidgetPayload CreateDiceWidget(string botOrigin)
+    {
+        return new HtmlWidgetPayload
+        {
+            Type = "widget/mcp-ui",
+            Name = "Dice roller",
+            Description = "Rolls dice on the bot.",
+            Domain = botOrigin,
+            Html = DiceWidgetHtml,
+            SecurityPolicy = new HtmlWidgetSecurityPolicy
+            {
+                ConnectDomains = [],
+                ResourceDomains = [],
+                FrameDomains = [],
+                BaseUriDomains = [],
+            },
+        };
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `botOrigin` supplies the HTTPS origin associated with your widget. Pass your agent's public origin, such as `https://mybot.example.com`, to set `Domain`.
+- `SecurityPolicy` controls the origins your widget can access. Set all four lists to `[]` because the dice widget is self-contained.
+
+The `#pragma` directives opt in to the experimental widget APIs for this example.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/dice_widget.py`:
+
+```python
+from pathlib import Path
+
+from microsoft_teams.api.models.html_widget import (
+    HtmlWidgetPayload,
+    HtmlWidgetSecurityPolicy,
+)
+
+DICE_WIDGET_HTML = Path("widgets/dice-widget.html").read_text(encoding="utf-8")
+
+
+def create_dice_widget(bot_origin: str) -> HtmlWidgetPayload:
+    return HtmlWidgetPayload(
+        type="widget/mcp-ui",
+        name="Dice roller",
+        description="Rolls dice on the bot.",
+        domain=bot_origin,
+        html=DICE_WIDGET_HTML,
+        security_policy=HtmlWidgetSecurityPolicy(
+            connect_domains=[],
+            resource_domains=[],
+            frame_domains=[],
+            base_uri_domains=[],
+        ),
+    )
+```
+
+- `bot_origin` supplies the HTTPS origin associated with your widget. Pass your agent's public origin, such as `https://mybot.example.com`, to set `domain`.
+- `security_policy` controls the origins your widget can access. Set all four lists to `[]` because the dice widget is self-contained.
+
+::: zone-end
 
 ### Put the widget in a fenced code block
 
