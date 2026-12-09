@@ -71,9 +71,9 @@ The **Conversational agents or bots in Teams** column covers Teams SDK conversat
 
 > [!NOTE]
 >
-> * For Adaptive Cards in Incoming Webhooks, all native Adaptive Card schema elements, except `Action.Submit`, are fully supported. The supported actions are [**Action.OpenURL**](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl), [**Action.ShowCard**](https://adaptivecards.microsoft.com/?topic=Action.ShowCard), [**Action.ToggleVisibility**](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility), and [**Action.Execute**](/adaptive-cards/authoring-cards/universal-action-model#actionexecute).
+> * Incoming Webhooks and connectors are separate delivery paths from Teams SDK bot messaging. The Incoming Webhooks and Connectors for Microsoft 365 Groups columns describe legacy connector-based support, not Workflows webhook support. Connector-based Incoming Webhooks were retired in May 2026; for current alternatives, see [Create and send actionable messages](../../webhooks-and-connectors/how-to/connectors-using.md).
 >
-> * Adaptive Card supports only Incoming Webhook connectors for Microsoft 365 groups type. For the payload format used to send Adaptive Cards through these connectors, see [Send Adaptive Cards using an Incoming Webhook](../../webhooks-and-connectors/how-to/connectors-using.md#send-adaptive-cards-using-an-incoming-webhook).
+> * The legacy Incoming Webhook guidance lists [**Action.OpenUrl**](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl), [**Action.ShowCard**](https://adaptivecards.microsoft.com/?topic=Action.ShowCard), and [**Action.ToggleVisibility**](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility) as supported actions, and excludes `Action.Submit`. Don't assume that `Action.Execute` or every feature in the Adaptive Card schema is supported through a webhook because it is available in bot messaging. For the legacy payload format, see [Send Adaptive Cards using an Incoming Webhook](../../webhooks-and-connectors/how-to/connectors-using.md#send-adaptive-cards-using-an-incoming-webhook).
 
 ## Common properties for all cards
 
@@ -83,6 +83,8 @@ You can go through some common properties that are applicable to all cards.
 > Hero and thumbnail cards with multiple actions are automatically split into multiple cards in a carousel layout.
 
 ### Inline card images
+
+Image properties differ between card formats. The following guidance and property table describe legacy card image objects, such as those in hero and thumbnail cards, rather than Adaptive Card `Image` elements.
 
 The card can contain an inline image by including a link to the publicly available image. For performance purposes, it's highly recommended you host the image on a public Content Delivery Network (CDN).
 
@@ -100,6 +102,8 @@ The following table provides the properties of inline card images:
 > [!NOTE]
 > If a card includes an image URL that is redirected before the final image, the redirect in image URL is not supported. This occurs for images shared on the public cloud.
 
+For Adaptive Cards, use the [`Image` element](https://adaptivecards.microsoft.com/?topic=Image) and its `altText` property, not the legacy image object's `alt` property. The Adaptive Card reference documents public URLs, Base64-encoded data URIs, and image sizing and fitting properties. It also lists SVG as a format, but schema support alone doesn't establish support in every Teams client or delivery path. Verify image formats in your target host and prefer public URLs for large images to avoid increasing the card payload size.
+
 ### Buttons
 
 Buttons are shown stacked at the bottom of the card. Button text is always on a single line and is truncated if the text exceeds the button width. Any additional buttons beyond the maximum number supported by the card aren't shown.
@@ -116,7 +120,7 @@ After identifying the common properties for all cards, you can now work with Ada
 
 [!INCLUDE [adaptive-card-redirect](../../includes/adaptive-card-redirect.md)]
 
-An Adaptive Card is a customizable card that can contain any combination of text, speech, images, buttons, and input fields. For more information, see [Adaptive Cards](https://github.com/microsoft/AdaptiveCards/releases/tag/2020.07).
+An Adaptive Card is a customizable card that can contain any combination of text, speech, images, buttons, and input fields. For more information, see the [AdaptiveCard reference](https://adaptivecards.microsoft.com/?topic=AdaptiveCard).
 
 To explore Adaptive Card templates, see [Adaptive Card starter collection](design-effective-cards.md#adaptive-card-starter-collection).
 
@@ -128,10 +132,10 @@ Adaptive Cards are supported in conversational agents or bots in Teams. They are
 >
 > * Teams platform supports v1.6 or earlier of Adaptive Card features for bot sent cards and action based message extensions.
 > * Teams platform supports v1.6 or earlier of Adaptive Card features for other capabilities, such as cards sent by user (search based message extensions and link unfurling), and dialogs.
-> * Positive or destructive action styling is not supported in Adaptive Cards on the Teams platform.
+> * The Adaptive Card schema defines `positive` and `destructive` action styles. Their visual presentation depends on the host and client; don't rely on color alone to communicate an action's purpose.
 > * Test your full width Adaptive Card in narrow form factors such as mobile and meeting side panels to ensure that content is not truncated.
 > * Adaptive Cards within Teams don't provide support for file or image uploads.
-> * The `isEnabled` property for `Action.Submit` type in an Adaptive Card isn't supported in Teams.
+> * The [`Action.Submit` reference](https://adaptivecards.microsoft.com/?topic=Action.Submit) defines `isEnabled` in schema version 1.5. Check enabled-state behavior in your target Teams clients and delivery path. Disabling an action in the card isn't a substitute for server-side validation. For Teams action guidance, see [Conditional enablement of action buttons](cards-actions.md#conditional-enablement-of-action-buttons).
 > * Microsoft Teams mobile app supports Adaptive Cards up to version 1.6. Cards that use schema versions later than 1.6 might not render correctly or might have limited or inconsistent functionality on mobile devices. For best results, use Adaptive Cards within the version 1.6.
 
 ### Example of Adaptive Card
@@ -277,6 +281,10 @@ The following code shows an example of an Adaptive Card:
 
 Adaptive Cards must not display a horizontal scroll. To avoid horizontal scrolls, don’t specify a fixed width.
 
+For layouts that adapt to chats, channels, mobile devices, and meeting side panels, see [Build responsive layouts](https://adaptivecards.microsoft.com/?topic=responsive-layout). The guide describes container layouts and `targetWidth`-based visibility. Check feature availability in the target host rather than assuming a schema version guarantees support for every layout feature.
+
+Provide meaningful `altText` for Adaptive Card images and accessible labels for inputs. For properties and version requirements, see the [Image reference](https://adaptivecards.microsoft.com/?topic=Image) and [Input.Text reference](https://adaptivecards.microsoft.com/?topic=Input.Text).
+
 * **ColumnSets**
 
   * Avoid defining ColumnSets with more than three columns.
@@ -294,11 +302,11 @@ Adaptive Cards must not display a horizontal scroll. To avoid horizontal scrolls
 #### Additional information on Adaptive Cards
 
 > [!Note]
-> The `speak` property in an Adaptive Card for Teams bots is supported for immersive readers only.
+> Set `speak` to provide a spoken description of the card for accessibility. The [AdaptiveCard reference](https://adaptivecards.microsoft.com/?topic=AdaptiveCard) also documents its use as preview text in Teams Activity notifications, Mentions, and Followed threads. Verify the presentation in the Teams surfaces your app targets.
 
-You can pass dynamic values in an Adaptive Card using the dollar symbol ($) and curly braces. For more information, see [Adaptive Cards Templating](/adaptive-cards/templating/).
+Adaptive Card templates use expressions such as `${titleText}` to bind data to the card layout. Expand the template with your data before sending the resulting card payload through Teams SDK; sending a template as an attachment doesn't itself perform template expansion. For more information, see [Adaptive Cards Templating](/adaptive-cards/templating/).
 
-Example:
+The following template fragment requires expansion before it is included in a card payload:
 
 ```json
 { 
@@ -309,6 +317,8 @@ Example:
 }
 
 ```
+
+Template expansion is separate from the client-side dynamic properties described as Preview in the [Adaptive Cards release history](https://adaptivecards.microsoft.com/?topic=release-history). Don't assume those preview features are available in every Teams host.
 
 Teams SDK resources:
 
@@ -754,6 +764,8 @@ Use the thumbnail card content type, `application/vnd.microsoft.card.thumbnail`,
 
 Card collections contain multiple Adaptive, hero, or thumbnail card attachments in one message. Set the message's `attachmentLayout` property to `carousel` for a horizontal carousel or `list` for a vertically stacked list.
 
+An attachment collection is different from the Adaptive Card [`Carousel` element](https://adaptivecards.microsoft.com/?topic=Carousel), which contains pages inside a single Adaptive Card. The attachment layout APIs and collection limits in this section don't configure or define the limits of that element. Check host support before using the element.
+
 ### Carousel collection
 
 The carousel layout shows a carousel of cards, optionally with associated action buttons. For Teams SDK layout APIs, see [Syntax for carousel collections](#syntax-for-carousel-collections).
@@ -773,7 +785,7 @@ Properties of a carousel card are same as the hero and thumbnail cards.
 
 :::image type="content" source="../../assets/images/Cards/carousel.png" alt-text="Screenshot shows an example of a carousel collection.":::
 
-The following code shows an example of a carousel collection:
+The following code shows an example of a carousel collection. Cards that use `height: "stretch"` declare schema version 1.1 or later, because the element `height` property was introduced in version 1.1.
 
 ```json
 {
@@ -783,7 +795,7 @@ The following code shows an example of a carousel collection:
       "contentType": "application/vnd.microsoft.card.adaptive",
       "content": {
         "type": "AdaptiveCard",
-        "version": "1.0",
+        "version": "1.1",
         "body": [
           {
             "type": "Container",
@@ -895,7 +907,7 @@ The following code shows an example of a carousel collection:
       "contentType": "application/vnd.microsoft.card.adaptive",
       "content": {
         "type": "AdaptiveCard",
-        "version": "1.0",
+        "version": "1.1",
         "body": [
           {
             "type": "Container",
