@@ -1633,6 +1633,11 @@ The following examples show how to capture the meeting start and end events:
     teams.OnMeetingStart(async (context, cancellationToken) =>
     {
         var activity = context.Activity.Value;
+        if (activity is null)
+        {
+            return;
+        }
+
         var card = new AdaptiveCard
         {
             Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
@@ -1652,15 +1657,19 @@ The following examples show how to capture the meeting start and end events:
                 {
                     Wrap = true
                 }
-            },
-            Actions = new List<Microsoft.Teams.Cards.Action>
+            }
+        };
+
+        if (activity.JoinUrl is Uri joinUrl)
+        {
+            card.Actions = new List<Microsoft.Teams.Cards.Action>
             {
-                new OpenUrlAction(activity.JoinUrl)
+                new OpenUrlAction(joinUrl.ToString())
                 {
                     Title = "Join Meeting"
                 }
-            }
-        };
+            };
+        }
 
         TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
           .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
@@ -1773,12 +1782,19 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
     * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
 
+    This example uses an authenticated Microsoft Graph SDK v5 client named `graphClient` and the `GetMeetingTranscriptAsync` and `ParseVtt` helpers from the sample. For app-only authentication, configure the `OnlineMeetings.Read.All` and `OnlineMeetingTranscript.Read.All` application permissions and an [application access policy](/graph/cloud-communication-online-meeting-application-access-policy) for the organizer. The example [looks up the Graph online meeting by its join URL](/graph/api/onlinemeeting-get?view=graph-rest-1.0&preserve-view=true) and uses the returned ID to [retrieve transcripts](/graph/api/onlinemeeting-list-transcripts?view=graph-rest-1.0&preserve-view=true).
+
     ```csharp
     // Register meeting end handler with transcript support
     teams.OnMeetingEnd(async (context, cancellationToken) =>
     {
         var activity = context.Activity.Value;
-        var meetingId = context.Activity.ChannelData?.Properties.Get("meeting") is JsonElement meeting
+        if (activity is null)
+        {
+            return;
+        }
+
+        var meetingId = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting") is JsonElement meeting
             && meeting.TryGetProperty("id", out var idProp)
                 ? idProp.GetString()
                 : null;
@@ -1792,14 +1808,21 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
         var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
 
         // Retrieve the user ID of the organizer for the transcript API
-        var userId = "";
-        if (meetingInfo?.Organizer != null)
-        {
-            userId = meetingInfo.Organizer.AadObjectId ?? "";
-        }
+        var userId = TeamsChannelAccount.FromChannelAccount(meetingInfo?.Organizer)?.AadObjectId;
 
-        // Get MS Graph Resource ID from meeting details
-        var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
+        // Resolve the Graph online meeting ID from the join URL
+        var joinUrl = (activity.JoinUrl ?? meetingInfo?.Details?.JoinUrl)?.ToString();
+        string? msGraphResourceId = null;
+        if (!string.IsNullOrEmpty(joinUrl) && !string.IsNullOrEmpty(userId))
+        {
+            var escapedJoinUrl = joinUrl.Replace("'", "''", StringComparison.Ordinal);
+            var meetings = await graphClient.Users[userId].OnlineMeetings.GetAsync(config =>
+            {
+                config.QueryParameters.Filter = $"JoinWebUrl eq '{escapedJoinUrl}'";
+            }, cancellationToken);
+
+            msGraphResourceId = meetings?.Value?.FirstOrDefault()?.Id;
+        }
 
         // Wait 30 seconds for the transcript to become available
         await Task.Delay(30000);
