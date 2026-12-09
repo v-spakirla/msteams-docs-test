@@ -6,6 +6,7 @@ ms.localizationpriority: medium
 ms.author: nickwalk
 ms.owner: kanchankaur
 ms.date: 12/09/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Meeting apps APIs
@@ -605,6 +606,8 @@ The following table includes the query parameters:
 
 ### Example
 
+::: zone pivot="teams-sdk-csharp"
+
 # [C# SDK v2.1](#tab/dotnet3)
 
 ```csharp
@@ -628,7 +631,7 @@ teams.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet3-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet3-legacy)
 
 ```csharp
 app.OnMessage(async (context, cancellationToken) =>
@@ -648,7 +651,11 @@ app.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [TypeScript](#tab/javascript3)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -668,7 +675,9 @@ app.on('message', async ({ activity, api, send }) => {
 });
 ```
 
-# [Python](#tab/python3)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -687,7 +696,9 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
         await ctx.send(f"The participant role is: {participant.meeting.role}")
 ```
 
-# [JSON](#tab/json3)
+::: zone-end
+
+**Request and response**
 
 ```http
 GET /v1/meetings/{meetingId}/participants/{participantId}?tenantId={tenantId}
@@ -717,8 +728,6 @@ GET /v1/meetings/{meetingId}/participants/{participantId}?tenantId={tenantId}
    }
 }
 ```
-
----
 
 | Property name | Description |
 | --- | --- |
@@ -777,6 +786,8 @@ The following table includes the query parameter:
 > * The `externalResourceUrl` width and height parameters must be in pixels. For more information, see [design guidelines](design/designing-apps-in-meetings.md).
 > * The URL is the page, which loads as `<iframe>` in the in-meeting notification. The domain must be in the apps' `validDomains` array in your app manifest.
 
+::: zone pivot="teams-sdk-csharp"
+
 # [C# SDK v2.1](#tab/dotnet2)
 
 * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-proactive-messaging/csharp/proactive-cmd/Program.cs#L178)
@@ -789,7 +800,7 @@ teams.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet2-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet2-legacy)
 
 ```csharp
 app.OnMessage(async (context, cancellationToken) =>
@@ -811,7 +822,11 @@ app.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [TypeScript](#tab/javascript2)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-conversation/nodejs/bots/teamsConversationBot.js#L74)
 
@@ -831,7 +846,9 @@ app.on('message', async ({ send }) => {
 });
 ```
 
-# [JSON](#tab/json2)
+::: zone-end
+
+**Request and response**
 
 ```http
 POST /v3/conversations/{conversationId}/activities
@@ -852,8 +869,6 @@ POST /v3/conversations/{conversationId}/activities
     "replyToId": "1493070356924"
 }
 ```
-
----
 
 | Property name | Description |
 | --- | --- |
@@ -1128,6 +1143,8 @@ The following table lists the query parameter:
 
 ### Example
 
+::: zone pivot="teams-sdk-csharp"
+
 # [C# SDK v2.1](#tab/dotnet)
 
 ```csharp
@@ -1149,7 +1166,7 @@ teams.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet-legacy)
 
 ```csharp
 app.OnMessage(async (context, cancellationToken) =>
@@ -1167,7 +1184,11 @@ app.OnMessage(async (context, cancellationToken) =>
 });
 ```
 
-# [TypeScript](#tab/javascript)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1183,7 +1204,9 @@ app.on('message', async ({ activity, api, send }) => {
 });
 ```
 
-# [Python](#tab/python)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -1197,6 +1220,8 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
         meeting_info = await ctx.api.meetings.get_by_id(meeting_id)
         await ctx.send(str(meeting_info))
 ```
+
+::: zone-end
 
 **Calling extensibility**:
 
@@ -1292,7 +1317,7 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
     }
     ```
 
-# [JSON](#tab/json)
+**Request and response**
 
 ```http
 GET /v1/meetings/{meetingId}
@@ -1429,8 +1454,6 @@ The JSON response body for meeting details API is as follows:
     }
     
     ```
-
----
 
 | Property name | Description |
 | --- | --- |
@@ -1605,6 +1628,8 @@ The following examples show how to capture the meeting start and end events:
 
 #### Meeting start event
 
+::: zone pivot="teams-sdk-csharp"
+
 # [C# SDK v2.1](#tab/dotnet4)
 
 * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
@@ -1652,7 +1677,7 @@ teams.OnMeetingStart(async (context, cancellationToken) =>
 
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet4-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet4-legacy)
 
 ```csharp
 // Register meeting start handler
@@ -1693,7 +1718,11 @@ teamsApp.OnMeetingStart(async (context, cancellationToken) =>
 
 ```
 
-# [TypeScript](#tab/typescript4)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingstarteventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1719,7 +1748,9 @@ app.on('meetingStart', async ({ activity, send }) => {
 * `meetingStart` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting starts.
 * `JoinUrl` - Supplies the destination for the join action. Add the action only when this value is present.
 
-# [Python](#tab/python4)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -1740,9 +1771,11 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
 ```
 
----
+::: zone-end
 
 #### Meeting end event
+
+::: zone pivot="teams-sdk-csharp"
 
 # [C# SDK v2.1](#tab/dotnet5)
 
@@ -1842,7 +1875,7 @@ teams.OnMeetingEnd(async (context, cancellationToken) =>
 
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet5-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet5-legacy)
 
 ```csharp
 // Register meeting end handler with transcript support
@@ -1926,7 +1959,11 @@ teamsApp.OnMeetingEnd(async context =>
 
 ```
 
-# [TypeScript](#tab/typescript5)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingendeventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1986,7 +2023,9 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 * `meetingEnd` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting ends.
 * `meetingId` - Identifies the meeting for the details request. Set it to `activity.channelData?.meeting?.id`, not `value.Id`.
 
-# [Python](#tab/python5)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -2036,7 +2075,7 @@ async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> N
 
 ```
 
----
+::: zone-end
 
 ### Example of meeting start event payload
 
@@ -2176,6 +2215,8 @@ The following examples show how to capture the participant join and leave events
 
 #### Participant join event
 
+::: zone pivot="teams-sdk-csharp"
+
 # [C# SDK v2.1](#tab/dotnet6)
 
 * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
@@ -2212,7 +2253,7 @@ teams.OnMeetingJoin(async (context, cancellationToken) =>
 
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet6-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet6-legacy)
 
 ```csharp
 // Register meeting participant join handler
@@ -2242,7 +2283,11 @@ teamsApp.OnMeetingJoin(async context =>
 
 ```
 
-# [TypeScript](#tab/typescript6)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingparticipantjoineventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -2269,7 +2314,9 @@ app.on('meetingParticipantJoin', async ({ activity, send }) => {
 
 ```
 
-# [Python](#tab/python6)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -2300,9 +2347,11 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
 ```
 
----
+::: zone-end
 
 #### Participant leave event
+
+::: zone pivot="teams-sdk-csharp"
 
 # [C# SDK v2.1](#tab/dotnet7)
 
@@ -2337,7 +2386,7 @@ teams.OnMeetingLeave(async (context, cancellationToken) =>
 
 ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet7-legacy)
+# [C# SDK <2.1 (legacy)](#tab/dotnet7-legacy)
 
 ```csharp
 // Register meeting participant leave handler
@@ -2364,7 +2413,11 @@ teamsApp.OnMeetingLeave(async context =>
 
 ```
 
-# [TypeScript](#tab/typescript7)
+---
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingparticipantleaveeventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -2390,7 +2443,9 @@ app.on('meetingParticipantLeave', async ({ activity, send }) => {
 
 ```
 
-# [Python](#tab/python7)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -2414,7 +2469,7 @@ async def handle_meeting_participant_leave(ctx: ActivityContext[MeetingParticipa
 
 ```
 
----
+::: zone-end
 
 Following are the examples of the participant join and leave event payloads:
 
