@@ -788,15 +788,7 @@ The following table includes the query parameter:
 
 * **C# SDK v2.1**
 
-    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-proactive-messaging/csharp/proactive-cmd/Program.cs#L178)
-
-    ```csharp
-    teams.OnMessage(async (context, cancellationToken) =>
-    {
-        // Send an in-meeting notification with an external resource URL.
-      // Not supported by the typed 2.1 outbound activity; use the Bot Connector REST API.
-    });
-    ```
+    The typed C# SDK v2.1 outbound activity doesn't expose the `alertInMeeting` and `externalResourceUrl` notification fields used by this example. Use the Bot Connector REST API instead: send an authenticated `POST {serviceUrl}/v3/conversations/{conversationId}/activities` request with a bot access token and the JSON payload in **Request and response** below. Use the incoming activity's `serviceUrl` and conversation ID.
 
 * **C# SDK <2.1 (legacy)**
 
@@ -1614,9 +1606,9 @@ In TypeScript, the [meeting start](/javascript/api/teams-sdk-typescript/@microso
 
 > [!NOTE]
 >
-> * Get meeting ID from `context.Activity.ChannelData`.
-> * Do not use conversation ID as meeting ID.
-> * Do not use meeting ID from meeting events payload `activity.value`.
+> * The examples below get the Teams meeting ID from `channelData.meeting.id` (`context.Activity.ChannelData` in C#).
+> * Meeting start and end events also expose an encoded Teams meeting ID in the payload's `Id` field (`context.Activity.Value.Id` in C#, `activity.value.Id` in TypeScript, and `ctx.activity.value.id` in Python). The linked C# meeting-end sample uses this field for its meeting-details request.
+> * Don't use the conversation ID or the top-level activity ID as the meeting ID. The Microsoft Graph online meeting ID is a separate identifier.
 
 The following examples show how to capture the meeting start and end events:
 
@@ -1766,8 +1758,10 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
             TextBlock(text=f"**Title:** {value.title}", wrap=True),
             TextBlock(text=f"**Start Time:** {value.start_time}", wrap=True)
         ],
-        actions=[OpenUrlAction(url=value.join_url, title="Join Meeting")],
     )
+    if value.join_url:
+        card.actions = [OpenUrlAction(url=value.join_url, title="Join Meeting")]
+
     await ctx.send(card)
 
 ```
@@ -2034,7 +2028,7 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 ```
 
 * `meetingEnd` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting ends.
-* `meetingId` - Identifies the meeting for the details request. Set it to `activity.channelData?.meeting?.id`, not `value.Id`.
+* `meetingId` - Identifies the Teams meeting for the details request. This example reads it from `activity.channelData?.meeting?.id`; the meeting-end event payload also exposes it as `value.Id`.
 
 ::: zone-end
 
