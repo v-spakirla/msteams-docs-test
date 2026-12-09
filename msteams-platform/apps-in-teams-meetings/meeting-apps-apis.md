@@ -5,7 +5,7 @@ ms.topic: article
 ms.localizationpriority: medium
 ms.author: nickwalk
 ms.owner: kanchankaur
-ms.date: 06/18/2026
+ms.date: 12/09/2026
 ---
 
 # Meeting apps APIs
@@ -992,7 +992,7 @@ POST /v1/meetings/{meetingId}/notification
 | `surface` | A type of surface. The supported surface types are `meetingStage` and `meetingTabIcon`. |
 | `surfaces` | List of surfaces where notifications can be rendered. |
 | `contentType` | Type of content that the targeted in-meeting notification renders. The supported value is `task`. |
-| `content` | [TaskModuleContinueResponse](/dotnet/api/microsoft.bot.schema.teams.taskmodulecontinueresponse?view=botbuilder-dotnet-stable&preserve-view=true) |
+| `content` | [TaskModuleContinueResponse](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/taskmodulecontinueresponse?view=msteams-sdk-ts-latest&preserve-view=true) |
 | `content.value.height` | **Optional**; requested height of the notification. |
 | `content.value.width` | **Optional**; requested width of the notification. |
 | `content.value.title` | **Optional**; title of the notification. |
@@ -1584,7 +1584,16 @@ Your app manifest must have the `webApplicationInfo` property to receive the mee
 
 ### Example of getting meeting start or end events
 
-The bot receives the meeting start and meeting end events through the `OnTeamsMeetingStartAsync` and `OnTeamsMeetingEndAsync` handlers. The information related to the meeting event is part of the `MeetingStartEventDetails` object, which includes the metadata fields such as, `meetingType`, `title`, `id`, `joinUrl`, `startTime`, and `EndTime`.
+Use the Teams SDK to register handlers for meeting start and end events:
+
+| Event | C# | TypeScript | Python |
+| --- | --- | --- | --- |
+| Meeting start | `OnMeetingStart` | `app.on('meetingStart', ...)` | `@app.on_meeting_start` |
+| Meeting end | `OnMeetingEnd` | `app.on('meetingEnd', ...)` | `@app.on_meeting_end` |
+
+Read the meeting metadata from `context.Activity.Value` in C#, `activity.value` in TypeScript, or `ctx.activity.value` in Python. The start event includes the actual start time, and the end event includes the actual end time. Both events include the meeting type, title, ID, and join URL, which can be `null`.
+
+In TypeScript, the [meeting start](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingstarteventactivity?view=msteams-sdk-ts-latest&preserve-view=true) and [meeting end](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingendeventactivity?view=msteams-sdk-ts-latest&preserve-view=true) payload properties use PascalCase: `MeetingType`, `Title`, `Id`, `JoinUrl`, and either `StartTime` or `EndTime`. Use these property names rather than camelCase names.
 
 > [!NOTE]
 >
@@ -1598,7 +1607,7 @@ The following examples show how to capture the meeting start and end events:
 
 # [C# SDK v2.1](#tab/dotnet4)
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L34)
+* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
 
 ```csharp
 // Register meeting start handler
@@ -1694,16 +1703,21 @@ app.on('meetingStart', async ({ activity, send }) => {
 
   const card = new AdaptiveCard(
     new TextBlock('The meeting has started.', { weight: 'Bolder', size: 'Large', wrap: true }),
-    new TextBlock(`**Title:** ${value.title || 'N/A'}`, { wrap: true }),
-    new TextBlock(`**Start Time:** ${value.startTime || 'N/A'}`, { wrap: true })
-  ).withActions(
-    new OpenUrlAction(value.joinUrl, { title: 'Join Meeting' })
+    new TextBlock(`**Title:** ${value.Title}`, { wrap: true }),
+    new TextBlock(`**Start Time:** ${value.StartTime}`, { wrap: true })
   );
+
+  if (value.JoinUrl) {
+    card.withActions(new OpenUrlAction(value.JoinUrl, { title: 'Join Meeting' }));
+  }
   
   await send(card);
 });
 
 ```
+
+* `meetingStart` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting starts.
+* `JoinUrl` - Supplies the destination for the join action. Add the action only when this value is present.
 
 # [Python](#tab/python4)
 
@@ -1732,7 +1746,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
 # [C# SDK v2.1](#tab/dotnet5)
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L51)
+* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
 
 ```csharp
 // Register meeting end handler with transcript support
@@ -1959,7 +1973,7 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 
   const card = new AdaptiveCard(
     new TextBlock('The meeting has ended.', { weight: 'Bolder', size: 'Large', wrap: true }),
-    new TextBlock(`**End Time:** ${value.endTime}`, { wrap: true }),
+    new TextBlock(`**End Time:** ${value.EndTime}`, { wrap: true }),
     new TextBlock('**Transcript:**', { weight: 'Bolder', wrap: true }),
     ...transcriptBlocks
   );
@@ -1968,6 +1982,9 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 });
 
 ```
+
+* `meetingEnd` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting ends.
+* `meetingId` - Identifies the meeting for the details request. Set it to `activity.channelData?.meeting?.id`, not `value.Id`.
 
 # [Python](#tab/python5)
 
@@ -2152,11 +2169,16 @@ To subscribe to participant events, follow these steps:
 
 The following examples show how to capture the participant join and leave events:
 
+| Event | C# | TypeScript | Python |
+| --- | --- | --- | --- |
+| Participant join | `OnMeetingJoin` | `app.on('meetingParticipantJoin', ...)` | `@app.on_meeting_participant_join` |
+| Participant leave | `OnMeetingLeave` | `app.on('meetingParticipantLeave', ...)` | `@app.on_meeting_participant_leave` |
+
 #### Participant join event
 
 # [C# SDK v2.1](#tab/dotnet6)
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L35)
+* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
 
 ```csharp
 // Register meeting participant join handler
@@ -2284,7 +2306,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
 # [C# SDK v2.1](#tab/dotnet7)
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L48)
+* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L269)
 
 ```csharp
 // Register meeting participant leave handler
@@ -2511,7 +2533,7 @@ The following is an example of the participant leave event payload:
 ## See also
 
 * [Teams SDK overview](/microsoftteams/platform/teams-sdk/teams/overview)
-* [Teams SDK Meeting Events](/microsoftteams/platform/teams-sdk/in-depth-guides/meeting-events)
+* [Receive real-time Teams meeting events](#receive-real-time-teams-meeting-events)
 * [Teams SDK API Client](/microsoftteams/platform/teams-sdk/essentials/api)
 * [Teams authentication flow for tabs](../tabs/how-to/authentication/auth-flow-tab.md)
 * [Apps for Teams meetings](teams-apps-in-meetings.md)
