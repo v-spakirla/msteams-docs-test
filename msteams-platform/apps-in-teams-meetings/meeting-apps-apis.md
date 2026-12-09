@@ -24,12 +24,12 @@ The following table provides a list of APIs available across the Teams SDK and t
 
 | Method | Description | Source |
 | --- | --- | --- |
-| [**Get participant**](#get-participant-api) | Fetch participant information by meeting ID and participant ID. | Teams SDK |
-| [**Send in-meeting notification**](#send-an-in-meeting-notification) | Provides meeting signals using the conversation notification API for user-bot chat and allows the bot to notify user action that shows an in-meeting notification. | Teams SDK |
-| [**Get meeting details**](#get-meeting-details-api) | Get a meeting's static metadata. | Teams SDK |
+| [**Get participant**](#get-participant-api) | Fetch participant information by meeting ID and participant ID. | [Teams SDK](../teams-sdk-overview.md) |
+| [**Send in-meeting notification**](#send-an-in-meeting-notification) | Provides meeting signals using the conversation notification API for user-bot chat and allows the bot to notify user action that shows an in-meeting notification. | [Teams SDK](../teams-sdk-overview.md) |
+| [**Get meeting details**](#get-meeting-details-api) | Get a meeting's static metadata. | [Teams SDK](../teams-sdk-overview.md) |
 | [**Send real-time captions**](#send-real-time-captions-api) | Send real-time captions to an ongoing meeting. | [TeamsJS library](/azure/cognitive-services/speech-service/speech-sdk?tabs=nodejs%2Cubuntu%2Cios-xcode%2Cmac-xcode%2Candroid-studio#get-the-speech-sdk&preserve-view=true) |
 | [**Share app content to stage**](build-apps-for-teams-meeting-stage.md#share-to-stage) | Share specific parts of the app to meeting stage from the app side panel in a meeting. | [TeamsJS library](/javascript/api/@microsoft/teams-js/meeting) |
-| [**Receive real-time Teams meeting events**](#receive-real-time-teams-meeting-events) | Receive real-time meeting events, such as meeting start and end or participant join and leave. | Teams SDK |
+| [**Receive real-time Teams meeting events**](#receive-real-time-teams-meeting-events) | Receive real-time meeting events, such as meeting start and end or participant join and leave. | [Teams SDK](../teams-sdk-overview.md) |
 
 ## Get user context API
 
@@ -608,50 +608,48 @@ The following table includes the query parameters:
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet3)
+* **C# SDK v2.1**
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-  var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-  var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-    ? idProp.GetString()
-    : null;
-    var tenantId = context.Activity.ChannelData?.Tenant?.Id;
-    var userId = context.Activity.From?.AadObjectId;
-
-    if (meetingId != null && tenantId != null && userId != null)
+    ```csharp
+    teams.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the details for the given meeting participant.
-        var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId, cancellationToken);
+      var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
+      var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+        ? idProp.GetString()
+        : null;
+        var tenantId = context.Activity.ChannelData?.Tenant?.Id;
+        var userId = context.Activity.From?.AadObjectId;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.SendAsync($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
-    }
-});
-```
+        if (meetingId != null && tenantId != null && userId != null)
+        {
+            // Gets the details for the given meeting participant.
+            var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId, cancellationToken);
 
-# [C# SDK <2.1 (legacy)](#tab/dotnet3-legacy)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.SendAsync($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
+        }
+    });
+    ```
 
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
-    var tenantId = context.Activity.ChannelData?.Tenant?.Id;
-    var userId = context.Activity.From?.AadObjectId;
+* **C# SDK <2.1 (legacy)**
 
-    if (meetingId != null && tenantId != null && userId != null)
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the details for the given meeting participant.
-        var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId);
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+        var tenantId = context.Activity.ChannelData?.Tenant?.Id;
+        var userId = context.Activity.From?.AadObjectId;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.Send($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
-    }
-});
-```
+        if (meetingId != null && tenantId != null && userId != null)
+        {
+            // Gets the details for the given meeting participant.
+            var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId);
 
----
+            // Sends a message activity to the sender of the incoming activity.
+            await context.Send($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
+        }
+    });
+    ```
 
 ::: zone-end
 
@@ -788,41 +786,39 @@ The following table includes the query parameter:
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet2)
+* **C# SDK v2.1**
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-proactive-messaging/csharp/proactive-cmd/Program.cs#L178)
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-proactive-messaging/csharp/proactive-cmd/Program.cs#L178)
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-    // Send an in-meeting notification with an external resource URL.
-  // Not supported by the typed 2.1 outbound activity; use the Bot Connector REST API.
-});
-```
-
-# [C# SDK <2.1 (legacy)](#tab/dotnet2-legacy)
-
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    // Send an in-meeting notification with an external resource URL.
-    await context.Send(new Activity
+    ```csharp
+    teams.OnMessage(async (context, cancellationToken) =>
     {
-        Type = "message",
-        Text = "This is a meeting signal test",
-        ChannelData = new
-        {
-            notification = new
-            {
-                alertInMeeting = true,
-                externalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
-            }
-        }
-    }, cancellationToken);
-});
-```
+        // Send an in-meeting notification with an external resource URL.
+      // Not supported by the typed 2.1 outbound activity; use the Bot Connector REST API.
+    });
+    ```
 
----
+* **C# SDK <2.1 (legacy)**
+
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
+    {
+        // Send an in-meeting notification with an external resource URL.
+        await context.Send(new Activity
+        {
+            Type = "message",
+            Text = "This is a meeting signal test",
+            ChannelData = new
+            {
+                notification = new
+                {
+                    alertInMeeting = true,
+                    externalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
+                }
+            }
+        }, cancellationToken);
+    });
+    ```
 
 ::: zone-end
 
@@ -1145,46 +1141,44 @@ The following table lists the query parameter:
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet)
+* **C# SDK v2.1**
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-  var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-  var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-    ? idProp.GetString()
-    : null;
-
-    if (meetingId != null)
+    ```csharp
+    teams.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the information for the given meeting id.
-        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
+      var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
+      var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+        ? idProp.GetString()
+        : null;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.SendAsync(JsonSerializer.Serialize(meetingInfo), cancellationToken);
-    }
-});
-```
+        if (meetingId != null)
+        {
+            // Gets the information for the given meeting id.
+            var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
 
-# [C# SDK <2.1 (legacy)](#tab/dotnet-legacy)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.SendAsync(JsonSerializer.Serialize(meetingInfo), cancellationToken);
+        }
+    });
+    ```
 
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+* **C# SDK <2.1 (legacy)**
 
-    if (meetingId != null)
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the information for the given meeting id.
-        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.Send(JsonConvert.SerializeObject(meetingInfo), cancellationToken);
-    }
-});
-```
+        if (meetingId != null)
+        {
+            // Gets the information for the given meeting id.
+            var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
 
----
+            // Sends a message activity to the sender of the incoming activity.
+            await context.Send(JsonConvert.SerializeObject(meetingInfo), cancellationToken);
+        }
+    });
+    ```
 
 ::: zone-end
 
@@ -1630,95 +1624,93 @@ The following examples show how to capture the meeting start and end events:
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet4)
+* **C# SDK v2.1**
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
 
-```csharp
-// Register meeting start handler
-teams.OnMeetingStart(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var card = new AdaptiveCard
+    ```csharp
+    // Register meeting start handler
+    teams.OnMeetingStart(async (context, cancellationToken) =>
     {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = new List<CardElement>
+        var activity = context.Activity.Value;
+        var card = new AdaptiveCard
         {
-            new TextBlock("The meeting has started.")
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = new List<CardElement>
             {
-                Wrap = true,
-                Weight = TextWeight.Bolder,
-                Size = TextSize.Large
+                new TextBlock("The meeting has started.")
+                {
+                    Wrap = true,
+                    Weight = TextWeight.Bolder,
+                    Size = TextSize.Large
+                },
+                new TextBlock($"**Title:** {activity.Title}")
+                {
+                    Wrap = true
+                },
+                new TextBlock($"**Start Time:** {activity.StartTime}")
+                {
+                    Wrap = true
+                }
             },
-            new TextBlock($"**Title:** {activity.Title}")
+            Actions = new List<Microsoft.Teams.Cards.Action>
             {
-                Wrap = true
-            },
-            new TextBlock($"**Start Time:** {activity.StartTime}")
-            {
-                Wrap = true
+                new OpenUrlAction(activity.JoinUrl)
+                {
+                    Title = "Join Meeting"
+                }
             }
-        },
-        Actions = new List<Microsoft.Teams.Cards.Action>
-        {
-            new OpenUrlAction(activity.JoinUrl)
-            {
-                Title = "Join Meeting"
-            }
-        }
-    };
+        };
 
-    TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-      .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-      .Build();
+        TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+          .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+          .Build();
 
-    await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+        await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```
+    ```
 
-# [C# SDK <2.1 (legacy)](#tab/dotnet4-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-// Register meeting start handler
-teamsApp.OnMeetingStart(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var card = new AdaptiveCard
+    ```csharp
+    // Register meeting start handler
+    teamsApp.OnMeetingStart(async (context, cancellationToken) =>
     {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = new List<CardElement>
+        var activity = context.Activity.Value;
+        var card = new AdaptiveCard
         {
-            new TextBlock("The meeting has started.")
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = new List<CardElement>
             {
-                Wrap = true,
-                Weight = TextWeight.Bolder,
-                Size = TextSize.Large
+                new TextBlock("The meeting has started.")
+                {
+                    Wrap = true,
+                    Weight = TextWeight.Bolder,
+                    Size = TextSize.Large
+                },
+                new TextBlock($"**Title:** {activity.Title}")
+                {
+                    Wrap = true
+                },
+                new TextBlock($"**Start Time:** {activity.StartTime}")
+                {
+                    Wrap = true
+                }
             },
-            new TextBlock($"**Title:** {activity.Title}")
+            Actions = new List<Microsoft.Teams.Cards.Action>
             {
-                Wrap = true
-            },
-            new TextBlock($"**Start Time:** {activity.StartTime}")
-            {
-                Wrap = true
+                new OpenUrlAction(activity.JoinUrl)
+                {
+                    Title = "Join Meeting"
+                }
             }
-        },
-        Actions = new List<Microsoft.Teams.Cards.Action>
-        {
-            new OpenUrlAction(activity.JoinUrl)
-            {
-                Title = "Join Meeting"
-            }
-        }
-    };
+        };
 
-    await context.Send(card, cancellationToken);
-});
+        await context.Send(card, cancellationToken);
+    });
 
-```
-
----
+    ```
 
 ::: zone-end
 
@@ -1777,189 +1769,187 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet5)
+* **C# SDK v2.1**
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
 
-```csharp
-// Register meeting end handler with transcript support
-teams.OnMeetingEnd(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var meetingId = context.Activity.ChannelData?.Properties.Get("meeting") is JsonElement meeting
-        && meeting.TryGetProperty("id", out var idProp)
-            ? idProp.GetString()
-            : null;
-
-    if (meetingId == null)
+    ```csharp
+    // Register meeting end handler with transcript support
+    teams.OnMeetingEnd(async (context, cancellationToken) =>
     {
-        return;
-    }
+        var activity = context.Activity.Value;
+        var meetingId = context.Activity.ChannelData?.Properties.Get("meeting") is JsonElement meeting
+            && meeting.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
 
-    // Get meeting info from API
-    var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
-
-    // Retrieve the user ID of the organizer for the transcript API
-    var userId = "";
-    if (meetingInfo?.Organizer != null)
-    {
-        userId = meetingInfo.Organizer.AadObjectId ?? "";
-    }
-
-    // Get MS Graph Resource ID from meeting details
-    var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
-
-    // Wait 30 seconds for the transcript to become available
-    await Task.Delay(30000);
-    
-    // Retrieve transcript
-    var transcript = "";
-    if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
-    {
-        var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
-        if (!string.IsNullOrEmpty(vttTranscript))
+        if (meetingId == null)
         {
-            transcript = ParseVtt(vttTranscript);
+            return;
         }
-    }
 
-    // Build card body with transcript
-    var cardBody = new List<CardElement>
-    {
-        new TextBlock("The meeting has ended.")
+        // Get meeting info from API
+        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
+
+        // Retrieve the user ID of the organizer for the transcript API
+        var userId = "";
+        if (meetingInfo?.Organizer != null)
         {
-            Wrap = true,
-            Weight = TextWeight.Bolder,
-            Size = TextSize.Large
-        },
-        new TextBlock($"**End Time:** {activity.EndTime}")
-        {
-            Wrap = true
-        },
-        new TextBlock("**Transcript:**")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder
+            userId = meetingInfo.Organizer.AadObjectId ?? "";
         }
-    };
 
-    // Add transcript lines or fallback message
-    if (!string.IsNullOrEmpty(transcript))
-    {
-        var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        foreach (var line in transcriptLines)
+        // Get MS Graph Resource ID from meeting details
+        var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
+
+        // Wait 30 seconds for the transcript to become available
+        await Task.Delay(30000);
+
+        // Retrieve transcript
+        var transcript = "";
+        if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
         {
-            if (!string.IsNullOrWhiteSpace(line))
+            var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
+            if (!string.IsNullOrEmpty(vttTranscript))
             {
-                cardBody.Add(new TextBlock(line) { Wrap = true });
+                transcript = ParseVtt(vttTranscript);
             }
         }
-    }
-    else
-    {
-        cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
-    }
 
-    var card = new AdaptiveCard
-    {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = cardBody
-    };
-
-    TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-      .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-      .Build();
-
-    await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
-
-```
-
-# [C# SDK <2.1 (legacy)](#tab/dotnet5-legacy)
-
-```csharp
-// Register meeting end handler with transcript support
-teamsApp.OnMeetingEnd(async context =>
-{
-    var activity = context.Activity.Value;
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
-    
-    // Get meeting info from API
-    var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
-
-    // Retrieve the user ID of the organizer for the transcript API
-    var userId = "";
-    if (meetingInfo?.Organizer != null)
-    {
-        userId = meetingInfo.Organizer.AadObjectId ?? "";
-    }
-
-    // Get MS Graph Resource ID from meeting details
-    var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
-
-    // Wait 30 seconds for the transcript to become available
-    await Task.Delay(30000);
-    
-    // Retrieve transcript
-    var transcript = "";
-    if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
-    {
-        var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
-        if (!string.IsNullOrEmpty(vttTranscript))
+        // Build card body with transcript
+        var cardBody = new List<CardElement>
         {
-            transcript = ParseVtt(vttTranscript);
-        }
-    }
-
-    // Build card body with transcript
-    var cardBody = new List<CardElement>
-    {
-        new TextBlock("The meeting has ended.")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder,
-            Size = TextSize.Large
-        },
-        new TextBlock($"**End Time:** {activity.EndTime}")
-        {
-            Wrap = true
-        },
-        new TextBlock("**Transcript:**")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder
-        }
-    };
-
-    // Add transcript lines or fallback message
-    if (!string.IsNullOrEmpty(transcript))
-    {
-        var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        foreach (var line in transcriptLines)
-        {
-            if (!string.IsNullOrWhiteSpace(line))
+            new TextBlock("The meeting has ended.")
             {
-                cardBody.Add(new TextBlock(line) { Wrap = true });
+                Wrap = true,
+                Weight = TextWeight.Bolder,
+                Size = TextSize.Large
+            },
+            new TextBlock($"**End Time:** {activity.EndTime}")
+            {
+                Wrap = true
+            },
+            new TextBlock("**Transcript:**")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder
+            }
+        };
+
+        // Add transcript lines or fallback message
+        if (!string.IsNullOrEmpty(transcript))
+        {
+            var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var line in transcriptLines)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    cardBody.Add(new TextBlock(line) { Wrap = true });
+                }
             }
         }
-    }
-    else
+        else
+        {
+            cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
+        }
+
+        var card = new AdaptiveCard
+        {
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = cardBody
+        };
+
+        TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+          .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+          .Build();
+
+        await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
+
+    ```
+
+* **C# SDK <2.1 (legacy)**
+
+    ```csharp
+    // Register meeting end handler with transcript support
+    teamsApp.OnMeetingEnd(async context =>
     {
-        cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
-    }
+        var activity = context.Activity.Value;
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
 
-    var card = new AdaptiveCard
-    {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = cardBody
-    };
+        // Get meeting info from API
+        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
 
-    await context.Send(card);
-});
+        // Retrieve the user ID of the organizer for the transcript API
+        var userId = "";
+        if (meetingInfo?.Organizer != null)
+        {
+            userId = meetingInfo.Organizer.AadObjectId ?? "";
+        }
 
-```
+        // Get MS Graph Resource ID from meeting details
+        var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
 
----
+        // Wait 30 seconds for the transcript to become available
+        await Task.Delay(30000);
+
+        // Retrieve transcript
+        var transcript = "";
+        if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
+        {
+            var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
+            if (!string.IsNullOrEmpty(vttTranscript))
+            {
+                transcript = ParseVtt(vttTranscript);
+            }
+        }
+
+        // Build card body with transcript
+        var cardBody = new List<CardElement>
+        {
+            new TextBlock("The meeting has ended.")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder,
+                Size = TextSize.Large
+            },
+            new TextBlock($"**End Time:** {activity.EndTime}")
+            {
+                Wrap = true
+            },
+            new TextBlock("**Transcript:**")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder
+            }
+        };
+
+        // Add transcript lines or fallback message
+        if (!string.IsNullOrEmpty(transcript))
+        {
+            var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var line in transcriptLines)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    cardBody.Add(new TextBlock(line) { Wrap = true });
+                }
+            }
+        }
+        else
+        {
+            cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
+        }
+
+        var card = new AdaptiveCard
+        {
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = cardBody
+        };
+
+        await context.Send(card);
+    });
+
+    ```
 
 ::: zone-end
 
@@ -2217,73 +2207,71 @@ The following examples show how to capture the participant join and leave events
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet6)
+* **C# SDK v2.1**
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
 
-```csharp
-// Register meeting participant join handler
-teams.OnMeetingJoin(async (context, cancellationToken) =>
-{
-  var activity = context.Activity.Value;
-  if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
-
-  var member = activity.Members[0].User.Name;
-  var role = activity.Members[0].Meeting?.Role ?? "a participant";
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant join handler
+    teams.OnMeetingJoin(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has joined the meeting as {role}.")
+      var activity = context.Activity.Value;
+      if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
+
+      var member = activity.Members[0].User.Name;
+      var role = activity.Members[0].Meeting?.Role ?? "a participant";
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has joined the meeting as {role}.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-    .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-    .Build();
+      TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+        .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+        .Build();
 
-  await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+      await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```
+    ```
 
-# [C# SDK <2.1 (legacy)](#tab/dotnet6-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-// Register meeting participant join handler
-teamsApp.OnMeetingJoin(async context =>
-{
-  var activity = context.Activity.Value;
-  if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
-
-  var member = activity.Members[0].User.Name;
-  var role = activity.Members[0].Meeting?.Role ?? "a participant";
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant join handler
+    teamsApp.OnMeetingJoin(async context =>
     {
-      new TextBlock($"{member} has joined the meeting as {role}.")
+      var activity = context.Activity.Value;
+      if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
+
+      var member = activity.Members[0].User.Name;
+      var role = activity.Members[0].Meeting?.Role ?? "a participant";
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has joined the meeting as {role}.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  await context.Send(card);
-});
+      await context.Send(card);
+    });
 
-```
-
----
+    ```
 
 ::: zone-end
 
@@ -2353,67 +2341,65 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
 ::: zone pivot="teams-sdk-csharp"
 
-# [C# SDK v2.1](#tab/dotnet7)
+* **C# SDK v2.1**
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L269)
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L269)
 
-```csharp
-// Register meeting participant leave handler
-teams.OnMeetingLeave(async (context, cancellationToken) =>
-{
-  var activity = context.Activity.Value;
-  var member = activity.Members[0].User.Name;
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant leave handler
+    teams.OnMeetingLeave(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has left the meeting.")
+      var activity = context.Activity.Value;
+      var member = activity.Members[0].User.Name;
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has left the meeting.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-    .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-    .Build();
+      TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+        .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+        .Build();
 
-  await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+      await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```
+    ```
 
-# [C# SDK <2.1 (legacy)](#tab/dotnet7-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-// Register meeting participant leave handler
-teamsApp.OnMeetingLeave(async context =>
-{
-  var activity = context.Activity.Value;
-  var member = activity.Members[0].User.Name;
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant leave handler
+    teamsApp.OnMeetingLeave(async context =>
     {
-      new TextBlock($"{member} has left the meeting.")
+      var activity = context.Activity.Value;
+      var member = activity.Members[0].User.Name;
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has left the meeting.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  await context.Send(card);
-});
+      await context.Send(card);
+    });
 
-```
-
----
+    ```
 
 ::: zone-end
 
