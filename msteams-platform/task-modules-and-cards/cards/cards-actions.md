@@ -3,33 +3,30 @@ title: Adaptive Card actions in Teams SDK
 description: Learn about Adaptive Card action types such as Action.Execute, Action.OpenUrl, Action.ShowCard, and Action.ToggleVisibility, and how to handle card actions using the Teams SDK.
 ms.localizationpriority: medium
 ms.topic: article
-ms.date: 06/10/2026
+ms.date: 12/10/2026
 ---
 
 <!-- markdownlint-disable MD024 -->
 
 # Card actions
 
-[!INCLUDE [adaptive-card-redirect](../../includes/adaptive-card-redirect.md)]
+Adaptive Card actions are buttons, links, and input submission triggers that respond to user interaction. You can use them to collect form input, trigger workflows, and open URLs. This article explains how to build and handle these actions with the Teams SDK.
 
-Adaptive Cards support interactive elements through actions buttons, links, and input submission triggers that respond to user interaction. You can use these to collect form input, trigger workflows, open URLs, and more.
+For action schemas, JSON examples, and shared authoring guidance, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/). Use this article for Teams SDK examples, server handlers, and Teams-specific behavior.
 
 The Teams SDK provides builder helpers and server-side handlers that simplify working with card actions. The following action types are supported:
 
 | Action type | Use case | Description |
 | --- | --- | --- |
-| `Action.Execute` | Server-side processing | Sends data to your bot for processing. Best for forms and multi-step workflows. |
-| `Action.Submit` | Simple data submission | Legacy action type. Prefer `Action.Execute` for new projects. |
-| `Action.OpenUrl` | External navigation | Opens a URL in the user's browser. |
-| `Action.ShowCard` | Progressive disclosure | Displays a nested card when selected. |
-| `Action.ToggleVisibility` | UI state management | Shows or hides card elements dynamically. |
-
-> [!NOTE]
-> For complete reference on action types, see the [Adaptive Cards documentation](https://adaptivecards.microsoft.com/?topic=Action.Execute).
+| [`Action.Execute`](https://adaptivecards.microsoft.com/?topic=Action.Execute) | Server-side processing | Sends data to your bot for processing. Best for forms and multi-step workflows. |
+| [`Action.Submit`](https://adaptivecards.microsoft.com/?topic=Action.Submit) | Simple data submission | Legacy action type. Prefer `Action.Execute` for new projects. |
+| [`Action.OpenUrl`](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl) | External navigation | Opens a URL in the user's browser. |
+| [`Action.ShowCard`](https://adaptivecards.microsoft.com/?topic=Action.ShowCard) | Progressive disclosure | Displays a nested card when selected. |
+| [`Action.ToggleVisibility`](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility) | UI state management | Shows or hides card elements dynamically. |
 
 ## Create actions with the SDK
 
-The SDK provides builder helpers that abstract the underlying JSON. You can create actions using strongly typed classes from the `Microsoft.Teams.Cards` namespace.
+The Teams SDK provides builder helpers that abstract the underlying JSON. Use `Microsoft.Teams.Cards` in C#, `@microsoft/teams.cards` in TypeScript, or `microsoft-teams-cards` in Python to create actions.
 
 ### Action.Execute
 
@@ -294,7 +291,7 @@ action_json = {
 
 ### Associate data with cards
 
-You can send a card and have it be associated with specific data. Set the `data` value to be sent back to the client so you can associate it with a particular entity.
+You can send a card and have it be associated with specific data. Set the `data` value to be sent back to the client so you can associate it with a particular entity. For the shared rules for collecting input values with `associatedInputs`, see [input validation](https://adaptivecards.microsoft.com/?topic=input-validation).
 
 # [C#](#tab/csharp5)
 
@@ -744,6 +741,10 @@ The following card payload shows a conditionally enabled button:
 ## Server handlers
 
 Universal Action submissions are delivered to your bot as `invoke` activities named `adaptiveCard/action`. In the Teams SDK, these are surfaced to your app as `card.action` activities, which give you access to the validated input values plus any `data` values you configured to be sent back to you.
+
+A message sent through the Teams SDK context from an `Action.Execute` or `Action.Submit` handler is placed relative to the card the user selected. In a one-on-one chat, a response to a card inside a thread goes into that thread. A response to a top-level card stays at the top level.
+
+In a channel, a card action arriving as a `message`, such as `Action.Submit`, routes the response through the thread's reply chain. Responses to other card action activity types go to the incoming conversation. For more information about response placement and message IDs, see [Choose where a message goes](../../bots/how-to/conversations/agent-chat-threads.md#choose-where-a-message-goes) and [Identify the incoming activity's level](../../bots/how-to/conversations/agent-chat-threads.md#identify-the-incoming-activitys-level).
 
 Use the `OnAdaptiveCardAction` handler to process card actions:
 
@@ -1274,22 +1275,21 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
 
 ## Code samples
 
-|S.No.|Card| Description|.NET|Node.js|Python|Java|Manifest|
-|:--|:--|:--------------------------------------------------------|-----|------------|-----|----------------------------|------|
-|1|Adaptive Card actions|This sample shows how to send Adaptive Cards with multiple action types using a Teams bot.|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards)|NA|NA|
-|2|Using cards|Introduces all card types including thumbnail, audio, media etc. Builds on Welcoming user + multi-prompt bot by presenting a card with buttons in welcome message that route to appropriate dialog.|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/csharp_dotnetcore/06.using-cards)|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/javascript_nodejs/06.using-cards)|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/python/06.using-cards)|NA|NA|
-|3|Adaptive Cards|Demonstrates how the multi-turn dialog can use a card to get user input for name and age.|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/csharp_dotnetcore/07.using-adaptive-cards)|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/javascript_nodejs/07.using-adaptive-cards)|[View](https://github.com/microsoft/BotBuilder-Samples/blob/main/samples/python/07.using-adaptive-cards)|NA|NA|
-|4|Card Formatting|This sample demonstrates a conditionally enabled button.|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp)|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs)|NA|NA|NA|
+Use the following Teams SDK sample to send cards and handle action submissions. It includes examples of opening URLs, showing nested cards, and toggling element visibility.
+
+| Sample name | Description | C# | TypeScript | Python |
+| --- | --- | --- | --- | --- |
+| Adaptive Card actions | Build interactive Adaptive Cards and handle submissions with the Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards) |
 
 ## Next step
 
 > [!div class="nextstepaction"]
-> [Building Adaptive Cards](/microsoftteams/platform/teams-sdk/in-depth-guides/adaptive-cards/building-adaptive-cards)
+> [Building Adaptive Cards](build-with-teams-sdk.md)
 
 ## See also
 
-* [Adaptive Cards overview](/microsoftteams/platform/teams-sdk/in-depth-guides/adaptive-cards/overview)
-* [Executing Actions](/microsoftteams/platform/teams-sdk/in-depth-guides/adaptive-cards/executing-actions)
-* [Listening to Activities](/microsoftteams/platform/teams-sdk/essentials/on-activity/overview)
+* [Support for Adaptive Cards in Teams](cards-reference.md#support-for-adaptive-cards)
+* [Executing Actions](executing-actions.md)
+* [Teams agent activities and handlers](../../bots/activities-handlers.md)
 * [Adaptive Cards documentation](https://adaptivecards.microsoft.com/)
 * [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer.html)

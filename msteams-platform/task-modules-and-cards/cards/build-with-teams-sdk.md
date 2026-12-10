@@ -2,7 +2,7 @@
 title: Building Adaptive Cards
 description: "Build Adaptive Cards for Microsoft Teams with type-safe builder helpers in C#, TypeScript, or Python. Learn to create interactive, schema-validated cards today."
 ms.topic: article
-ms.date: 11/04/2026
+ms.date: 12/10/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -11,6 +11,11 @@ zone_pivot_groups: teams-sdk-languages
 # Building Adaptive Cards
 
 Adaptive Cards are JSON payloads that describe rich, interactive UI fragments.
+
+> [!TIP]
+> Use the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/) for the schema reference, JSON examples, design best practices, and release history. Use the [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer.html) to prototype your card visually.
+
+This article explains how to build and send cards with the Teams SDK. For Teams-specific capabilities and limitations, see [Support for Adaptive Cards](cards-reference.md#support-for-adaptive-cards). To handle user interactions, see [Card actions](cards-actions.md).
 
 :::zone pivot="teams-sdk-csharp"
 
