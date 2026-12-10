@@ -44,6 +44,8 @@ To identify and retrieve contextual information for your tab content, see [get c
 
 The following are the TeamsJS v2 responses for Get user context API based on meeting type, user type, and call type:
 
+These examples show JSON-serialized context objects. Properties with `undefined` values are omitted.
+
 * Meeting type
 
   # [Channel meeting](#tab/channel-meeting)
@@ -87,8 +89,6 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
          "user": {
           "id": "57efa5f3-273c-47e2-a871-4879e5d849cf",
           "displayName": "",
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -98,13 +98,7 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           }
          },
          "channel": {
-          "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2",
-          "displayName": undefined,
-          "relativeUrl": undefined,
-          "membershipType": undefined,
-          "defaultOneNoteSectionId": undefined,
-          "ownerGroupId": undefined,
-          "ownerTenantId": undefined
+          "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2"
          },
          "chat": {
           "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2"
@@ -112,23 +106,15 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
          "meeting": {
           "id": "MCMxOTo0OTY4MzgwN2ZmY2U0MzE4YWQ2ZDZkN2EyNGRiZGU0NUB0aHJlYWQudGFjdjIjMTY3ODEwOTM1NDAyMg=="
          },
-         "sharepoint": undefined,
          "team": {
           "internalId": "19:b34aeec3f8e54240a5c283e86bfc4878@thread.tacv2",
-          "displayName": undefined,
-          "type": undefined,
-          "groupId": undefined,
-          "templateId": undefined,
-          "isArchived": undefined,
           "userRole": 1
          },
          "sharePointSite": {
           "teamSiteUrl": "",
           "teamSiteDomain": "microsoft.sharepoint.com",
           "teamSitePath": "",
-          "teamSiteId": "",
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteId": ""
          }
         }
   ```
@@ -162,7 +148,7 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "subPageId": "",
            "isFullScreen": false,
            "isMultiWindow": false,
-           "sourceOrigin": NULL
+           "sourceOrigin": null
           },
           "user": {
            "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
@@ -292,13 +278,10 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "subPageId": "",
            "isFullScreen": false,
            "isMultiWindow": false,
-           "sourceOrigin": NULL
+           "sourceOrigin": null
           },
           "user": {
            "id": "57efa5f3-273c-47e2-a871-4879e5d849cf",
-           "displayName": undefined,
-           "isCallingAllowed": undefined,
-           "isPSTNCallingAllowed": undefined,
            "licenseType": "Unknown",
            "loginHint": "user@microsoft.com",
            "userPrincipalName": "user@microsoft.com",
@@ -307,20 +290,16 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
             "teamsSku": "enterprise"
            }
           },
-          "channel": undefined,
           "chat": {
            "id": "19:meeting_YmU5NWM3NGEtZjMyMi00ZDg4LTk4OGUtMjUzMGJkZjRhMDhm@thread.v2"
           },
           "meeting": {
            "id": "MCMxOTptZWV0aW5nX1ltVTVOV00zTkdFdFpqTXlNaTAwWkRnNExUazRPR1V0TWpVek1HSmtaalJoTURobUB0aHJlYWQudjIjMA=="
           },
-          "sharepoint": undefined,
-          "team": undefined,
           "sharePointSite": {
            "teamSiteUrl": "",
            "teamSiteDomain": "microsoft.sharepoint.com",
            "teamSitePath": "",
-           "teamSiteId": undefined,
            "mySitePath": "/personal/user_microsoft_com",
            "mySiteDomain": "microsoft-my.sharepoint.com"
           }
@@ -334,37 +313,37 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
 
   ```json
         {
-            "app": {
-                "locale": "en-us",
-                "sessionId": "a57af773-73b1-480c-a525-0c9487a51792",
-                "theme": "dark",
-                "parentMessageId": "",
-                "userClickTime": 1678369341888,
-                "host": {
-                    "name": "Teams",
-                    "clientType": "web",
-                    "sessionId": "",
-                    "ringId": "general"
-                }
-            },
-            "page": {
-                "frameContext": "meetingStage",
-                "subPageId": "",
-                "isMultiWindow": false,
-                "sourceOrigin": ""
-            },
-            "user": {
-                "id": "",
-                "licenseType": "Anonymous",
-                "loginHint": "",
-                "userPrincipalName": ""
-            },
-            "chat": {
-                "id": "19:meeting_NTZmNTI3ODgtOWZkOS00NjgzLWJhNTMtMDhlNjE5ZjAwYWYx@thread.v2"
-            },
-            "meeting": {
-                "id": "MCMxOTptZWV0aW5nX05UWm1OVEkzT0RndE9XWmtPUzAwTmpnekxXSmhOVE10TURobE5qRTVaakF3WVdZeEB0aHJlYWQudjIjMA=="
-            }
+            "app": {
+                "locale": "en-us",
+                "sessionId": "a57af773-73b1-480c-a525-0c9487a51792",
+                "theme": "dark",
+                "parentMessageId": "",
+                "userClickTime": 1678369341888,
+                "host": {
+                    "name": "Teams",
+                    "clientType": "web",
+                    "sessionId": "",
+                    "ringId": "general"
+                }
+            },
+            "page": {
+                "frameContext": "meetingStage",
+                "subPageId": "",
+                "isMultiWindow": false,
+                "sourceOrigin": ""
+            },
+            "user": {
+                "id": "",
+                "licenseType": "Anonymous",
+                "loginHint": "",
+                "userPrincipalName": ""
+            },
+            "chat": {
+                "id": "19:meeting_NTZmNTI3ODgtOWZkOS00NjgzLWJhNTMtMDhlNjE5ZjAwYWYx@thread.v2"
+            },
+            "meeting": {
+                "id": "MCMxOTptZWV0aW5nX05UWm1OVEkzT0RndE9XWmtPUzAwTmpnekxXSmhOVE10TURobE5qRTVaakF3WVdZeEB0aHJlYWQudjIjMA=="
+            }
         }
 
    ```
@@ -457,28 +436,22 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           },
           "parentMessageId": "",
           "userClickTime": 1678088052473,
-          "userFileOpenPreference": undefined,
           "host": {
            "name": "Teams",
            "clientType": "desktop",
            "sessionId": "",
            "ringId": "general"
-          },
-          "appLaunchId": undefined
+          }
          },
          "page": {
           "id": "Test",
           "frameContext": "sidePanel",
           "subPageId": "",
-          "isFullScreen": undefined,
           "isMultiWindow": true,
           "sourceOrigin": ""
          },
          "user": {
           "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
-          "displayName": undefined,
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -487,22 +460,14 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "teamsSku": "unknown"
           }
          },
-         "channel": undefined,
          "chat": {
           "id": "19:a74d8489-4455-4670-9581-7b38a8017c58_e652dd92-dd63-4fcc-b5b2-2005681e8e9f@unq.gbl.spaces"
          },
          "meeting": {
           "id": "MCMxOTphNzRkODQ4OS00NDU1LTQ2NzAtOTU4MS03YjM4YTgwMTdjNThfZTY1MmRkOTItZGQ2My00ZmNjLWI1YjItMjAwNTY4MWU4ZTlmQHVucS5nYmwuc3BhY2VzIzA="
          },
-         "sharepoint": undefined,
-         "team": undefined,
          "sharePointSite": {
-          "teamSiteUrl": undefined,
-          "teamSiteDomain": "microsoft.sharepoint.com",
-          "teamSitePath": undefined,
-          "teamSiteId": undefined,
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteDomain": "microsoft.sharepoint.com"
          }
         }
     
@@ -518,7 +483,6 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           "locale": "en-us",
           "sessionId": "cbc005c1-8c10-4dfb-a7c6-711353009cc3",
           "theme": "dark",
-          "iconPositionVertical": undefined,
           "osLocaleInfo": {
            "platform": "windows",
            "regionalFormat": "en-in",
@@ -529,28 +493,22 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           },
           "parentMessageId": "",
           "userClickTime": 1678087909562,
-          "userFileOpenPreference": undefined,
           "host": {
            "name": "Teams",
            "clientType": "desktop",
            "sessionId": "",
            "ringId": "general"
-          },
-          "appLaunchId": undefined
+          }
          },
          "page": {
           "id": "Test",
           "frameContext": "sidePanel",
           "subPageId": "",
-          "isFullScreen": undefined,
           "isMultiWindow": true,
           "sourceOrigin": ""
          },
          "user": {
           "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
-          "displayName": undefined,
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -559,22 +517,14 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "teamsSku": "unknown"
           }
          },
-         "channel": undefined,
          "chat": {
           "id": "19:a91b5c5f7dbc4eb58e8592240db70299@thread.v2"
          },
          "meeting": {
           "id": "MCMxOTphOTFiNWM1ZjdkYmM0ZWI1OGU4NTkyMjQwZGI3MDI5OUB0aHJlYWQudjIjMA=="
          },
-         "sharepoint": undefined,
-         "team": undefined,
          "sharePointSite": {
-          "teamSiteUrl": undefined,
-          "teamSiteDomain": "microsoft.sharepoint.com",
-          "teamSitePath": undefined,
-          "teamSiteId": undefined,
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteDomain": "microsoft.sharepoint.com"
          }
         }
   ```
@@ -853,7 +803,6 @@ POST /v3/conversations/{conversationId}/activities
 ```
 
 ```json
-// In-meeting notification response
 {
     "type": "message",
     "text": "John Phillips assigned you a weekly todo",
@@ -962,6 +911,8 @@ Following is an example of request payload for targeted in-meeting notification 
 POST /v1/meetings/{meetingId}/notification
 ```
 
+The `channelData.onBehalfOf` property is optional and enables user attribution.
+
 ```json
 {
 
@@ -985,7 +936,7 @@ POST /v1/meetings/{meetingId}/notification
       } 
     ] 
   },
-  "channelData": { // optional if a developer doesn't want to support user attributes.
+  "channelData": {
     "onBehalfOf": [ 
       { 
         "itemid": 0, 
@@ -1055,7 +1006,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
+    "resource": "https://RscPermission"
 },
 "authorization": {
     "permissions": {
@@ -1074,7 +1025,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
+    "resource": "https://RscPermission"
 },
 "authorization": {
     "permissions": {
@@ -1564,8 +1515,8 @@ Your app manifest must have the `webApplicationInfo` property to receive the mee
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
-    }
+    "resource": "https://RscPermission"
+},
 "authorization": {
     "permissions": {
         "resourceSpecific": [
@@ -2521,6 +2472,8 @@ Following are the examples of the participant join and leave event payloads:
 
 The following is an example of the participant join event payload:
 
+The participant's `role` can be `Attendee`, `Organizer`, or `Presenter`.
+
 ```json
 { 
 
@@ -2552,9 +2505,9 @@ The following is an example of the participant join event payload:
         },   
         "meeting": { 
             "inMeeting": true, 
-            "role": "Organizer" //Attendee, Organizer, Presenter 
-        },  
-        }], 
+            "role": "Organizer"
+        }
+        }]
     }, 
     "channelData": { 
         "tenant": { 
@@ -2602,8 +2555,8 @@ The following is an example of the participant leave event payload:
         },   
         "meeting": { 
             "inMeeting": false
-        },  
-       }], 
+        }
+       }]
     }, 
     "channelData": { 
         "tenant": { 
