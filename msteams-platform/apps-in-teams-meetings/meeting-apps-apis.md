@@ -5,7 +5,7 @@ ms.topic: article
 ms.localizationpriority: medium
 ms.author: nickwalk
 ms.owner: kanchankaur
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -633,10 +633,17 @@ The following table includes the query parameters:
 
 * **C# SDK <2.1 (legacy)**
 
+    The compatibility examples use Teams SDK for .NET 2.0.8 and the `System.Text.Json` namespace.
+
     ```csharp
     app.OnMessage(async (context, cancellationToken) =>
     {
-        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
         var tenantId = context.Activity.ChannelData?.Tenant?.Id;
         var userId = context.Activity.From?.AadObjectId;
 
@@ -682,8 +689,9 @@ app.on('message', async ({ activity, api, send }) => {
 ```python
 @app.on_message
 async def handle_message(ctx: ActivityContext[MessageActivity]):
-    meeting_id = ctx.activity.channel_data.meeting.id
-    tenant_id = ctx.activity.channel_data.tenant.id
+    channel_data = ctx.activity.channel_data
+    meeting_id = channel_data.meeting.id if channel_data and channel_data.meeting else None
+    tenant_id = channel_data.tenant.id if channel_data and channel_data.tenant else None
     user_id = ctx.activity.from_.aad_object_id
 
     if meeting_id and tenant_id and user_id:
@@ -691,7 +699,10 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
         participant = await ctx.api.meetings.get_participant(meeting_id, user_id, tenant_id)
 
         # Sends a message activity to the sender of the incoming activity.
-        await ctx.send(f"The participant role is: {participant.meeting.role}")
+        if participant.meeting:
+            await ctx.send(f"The participant role is: {participant.meeting.role}")
+        else:
+            ctx.logger.warning("The participant response does not include meeting details.")
 ```
 
 ::: zone-end
@@ -796,16 +807,15 @@ The following table includes the query parameter:
     app.OnMessage(async (context, cancellationToken) =>
     {
         // Send an in-meeting notification with an external resource URL.
-        await context.Send(new Activity
+        await context.Send(new Microsoft.Teams.Api.Activities.MessageActivity
         {
-            Type = "message",
             Text = "This is a meeting signal test",
-            ChannelData = new
+            ChannelData = new Microsoft.Teams.Api.ChannelData
             {
-                notification = new
+                Notification = new Microsoft.Teams.Api.Notification
                 {
-                    alertInMeeting = true,
-                    externalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
+                    AlertInMeeting = true,
+                    ExternalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
                 }
             }
         }, cancellationToken);
@@ -1159,7 +1169,12 @@ The following table lists the query parameter:
     ```csharp
     app.OnMessage(async (context, cancellationToken) =>
     {
-        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
 
         if (meetingId != null)
         {
@@ -1167,7 +1182,7 @@ The following table lists the query parameter:
             var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
 
             // Sends a message activity to the sender of the incoming activity.
-            await context.Send(JsonConvert.SerializeObject(meetingInfo), cancellationToken);
+            await context.Send(JsonSerializer.Serialize(meetingInfo), cancellationToken);
         }
     });
     ```
@@ -1199,7 +1214,8 @@ app.on('message', async ({ activity, api, send }) => {
 ```python
 @app.on_message
 async def handle_message(ctx: ActivityContext[MessageActivity]):
-    meeting_id = ctx.activity.channel_data.meeting.id
+    channel_data = ctx.activity.channel_data
+    meeting_id = channel_data.meeting.id if channel_data and channel_data.meeting else None
 
     if meeting_id:
         # Gets the information for the given meeting id.
@@ -1698,15 +1714,19 @@ The following examples show how to capture the meeting start and end events:
                 {
                     Wrap = true
                 }
-            },
-            Actions = new List<Microsoft.Teams.Cards.Action>
+            }
+        };
+
+        if (!string.IsNullOrEmpty(activity.JoinUrl))
+        {
+            card.Actions = new List<Microsoft.Teams.Cards.Action>
             {
                 new OpenUrlAction(activity.JoinUrl)
                 {
                     Title = "Join Meeting"
                 }
-            }
-        };
+            };
+        }
 
         await context.Send(card, cancellationToken);
     });
@@ -1888,13 +1908,24 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
     ```csharp
     // Register meeting end handler with transcript support
-    teamsApp.OnMeetingEnd(async context =>
+    teamsApp.OnMeetingEnd(async (context, cancellationToken) =>
     {
         var activity = context.Activity.Value;
-        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
+
+        if (string.IsNullOrEmpty(meetingId))
+        {
+            context.Log.Error("Meeting end event received without a valid meeting ID.");
+            return;
+        }
 
         // Get meeting info from API
-        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
+        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
 
         // Retrieve the user ID of the organizer for the transcript API
         var userId = "";
@@ -1907,7 +1938,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
         var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
 
         // Wait 30 seconds for the transcript to become available
-        await Task.Delay(30000);
+        await Task.Delay(30000, cancellationToken);
 
         // Retrieve transcript
         var transcript = "";
@@ -1963,7 +1994,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
             Body = cardBody
         };
 
-        await context.Send(card);
+        await context.Send(card, cancellationToken);
     });
 
     ```
@@ -1997,7 +2028,7 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
   await new Promise(resolve => setTimeout(resolve, 30000));
 
   let transcript = '';
-  if (msGraphResourceId) {
+  if (msGraphResourceId && userId) {
     for (let attempt = 1; attempt <= 3; attempt++) {
       const vttTranscript = await getMeetingTranscript(msGraphResourceId, userId);
       if (vttTranscript) {
@@ -2040,8 +2071,18 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 @app.on_meeting_end
 async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> None:
     value = ctx.activity.value
-    meeting_id = ctx.activity.channel_data.meeting.id
-    ms_graph_resource_id = getattr(ctx.activity.channel_data.meeting.details, 'ms_graph_resource_id', None)
+    channel_data = ctx.activity.channel_data
+    channel_meeting = channel_data.meeting if channel_data else None
+    meeting_id = (channel_meeting.id if channel_meeting else None) or value.id
+    if not meeting_id:
+        ctx.logger.error("Meeting end event received without a valid meeting ID.")
+        return
+
+    ms_graph_resource_id = (
+        channel_meeting.details.ms_graph_resource_id
+        if channel_meeting and channel_meeting.details
+        else None
+    )
     meeting_info = await ctx.api.meetings.get_by_id(meeting_id)
 
     # Retrieve the user ID of the organizer for the transcript API
@@ -2056,7 +2097,7 @@ async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> N
     await asyncio.sleep(30)
 
     transcript = ''
-    if ms_graph_resource_id:
+    if ms_graph_resource_id and user_id:
         for attempt in range(1, 4):
             vtt_transcript = await get_meeting_transcript(ms_graph_resource_id, user_id)
             if vtt_transcript:
@@ -2264,7 +2305,7 @@ The following examples show how to capture the participant join and leave events
 
     ```csharp
     // Register meeting participant join handler
-    teamsApp.OnMeetingJoin(async context =>
+    teamsApp.OnMeetingJoin(async (context, cancellationToken) =>
     {
       var activity = context.Activity.Value;
       if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
@@ -2285,7 +2326,7 @@ The following examples show how to capture the participant join and leave events
         }
       };
 
-      await context.Send(card);
+      await context.Send(card, cancellationToken);
     });
 
     ```
@@ -2395,7 +2436,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
     ```csharp
     // Register meeting participant leave handler
-    teamsApp.OnMeetingLeave(async context =>
+    teamsApp.OnMeetingLeave(async (context, cancellationToken) =>
     {
       var activity = context.Activity.Value;
       var member = activity.Members[0].User.Name;
@@ -2413,7 +2454,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
         }
       };
 
-      await context.Send(card);
+      await context.Send(card, cancellationToken);
     });
 
     ```
