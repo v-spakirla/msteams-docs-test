@@ -550,9 +550,9 @@ The following table includes the query parameters:
 
 |Value|Type|Required|Description|
 |---|---|----|---|
-|**meetingId**| String | Yes | The meeting identifier is available through Bot Invoke and TeamsJS library. |
-|**participantId**| String | Yes | The participant ID is the user ID. It's available in Tab SSO, Bot Invoke, and TeamsJS library. It's recommended to get a participant ID from the Tab SSO. |
-|**tenantId**| String | Yes | The tenant ID is required for the tenant users. It's available in Tab SSO, Bot Invoke, and TeamsJS library. It's recommended to get a tenant ID from the Tab SSO. |
+|**meetingId**| String | Yes | The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. |
+|**participantId**| String | Yes | The participant ID is the user ID. It's available through tab SSO, the activity context received by your agent, and the TeamsJS library. We recommend getting the participant ID through tab SSO. |
+|**tenantId**| String | Yes | The tenant ID is required for tenant users. It's available through tab SSO, the activity context received by your agent, and the TeamsJS library. We recommend getting the tenant ID through tab SSO. |
 
 ### Example
 
@@ -733,11 +733,11 @@ The following table includes the query parameter:
 
 |Value|Type|Required|Description|
 |---|---|----|---|
-|**conversationId**|String|Yes|The conversation identifier is available as part of Bot Invoke.|
+|**conversationId**|String|Yes|The conversation identifier is available in the activity context received by your agent.|
 
 ### Examples
 
-`Bot ID` is declared in the manifest and the bot receives a result object.
+The bot app ID is declared in the app manifest, and the agent receives a result object.
 
 > [!NOTE]
 >
@@ -950,7 +950,7 @@ The `channelData.onBehalfOf` property is optional and enables user attribution.
 
 | Property name | Description |
 | --- | --- |
-| `meetingId` | The meeting ID is available through bot invoke and TeamsJS library. |
+| `meetingId` | The meeting ID is available in the activity context received by your agent and through the TeamsJS library. |
 | `type` | `targetedMeetingNotification` |
 | `recipients` | List of user IDs. Get user IDs for meeting participants through [Get participant API](#get-participant-api). Get the entire list of chat roster using [Get members API](../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile). An empty or null recipients list returns 400. |
 | `surface` | A type of surface. The supported surface types are `meetingStage` and `meetingTabIcon`. |
@@ -976,7 +976,7 @@ The `channelData.onBehalfOf` property is optional and enables user attribution.
 
 The meeting details API enables your app to get a meeting's static metadata. The metadata provides data points that don't change dynamically. The API is available through the Teams SDK. Both private scheduled or recurring meetings and channel scheduled or recurring meetings support API with different RSC permissions respectively.
 
-The meeting details API must have a bot registration and bot ID. To use the meeting details API, you must obtain different RSC permission based on the scope of any meeting, such as private meeting or channel meeting.
+Your agent requires a bot registration and bot app ID to use the meeting details API. To use the meeting details API, you must obtain different RSC permission based on the scope of any meeting, such as private meeting or channel meeting.
 
 **Use `getMeetingDetailsVerbose` for one-to-one calling extensibility**
 
@@ -1079,7 +1079,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 
 > [!NOTE]
 >
-> * If the `ChannelMeeting.ReadBasic.Group` permission is added to the manifest, the bot receives the meeting start or end events automatically from the channel meetings created in all the teams where the bot is added.
+> * If the `ChannelMeeting.ReadBasic.Group` permission is added to the manifest, the agent receives the meeting start or end events automatically from the channel meetings created in all the teams where the agent is added.
 > * For a one-on-one call `organizer` is the initiator of the chat and for group calls `organizer` is the call initiator. For public channel meetings `organizer` is the person who created the channel post.
 
 ### Query parameter
@@ -1088,7 +1088,7 @@ The following table lists the query parameter:
 
 | Value | Type | Required | Description |
 | --- | --- | --- | --- |
-| **meetingId** | String | Yes | The meeting identifier is available through Bot Invoke and the TeamsJS library. |
+| **meetingId** | String | Yes | The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. |
 
 ### Example
 
@@ -1447,7 +1447,7 @@ The CART URL includes the following query parameters:
 
 |Value|Type|Required|Description|
 |---|---|----|----|
-|**meetingId**|String|Yes|The meeting identifier is available through Bot Invoke and the TeamsJS library. <br/>For example, meetingid=%7b%22tId%22%3a%2272f234bf-86f1-41af-91ab-2d7cd0321b47%22%2c%22oId%22%3a%22e071f268-4241-47f8-8cf3-fc6b84437f23%22%2c%22thId%22%3a%2219%3ameeting_NzJiMjNkMGQtYzk3NS00ZDI1LWJjN2QtMDgyODVhZmI3NzJj%40thread.v2%22%2c%22mId%22%3a%220%22%7d|
+|**meetingId**|String|Yes|The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. <br/>For example, meetingid=%7b%22tId%22%3a%2272f234bf-86f1-41af-91ab-2d7cd0321b47%22%2c%22oId%22%3a%22e071f268-4241-47f8-8cf3-fc6b84437f23%22%2c%22thId%22%3a%2219%3ameeting_NzJiMjNkMGQtYzk3NS00ZDI1LWJjN2QtMDgyODVhZmI3NzJj%40thread.v2%22%2c%22mId%22%3a%220%22%7d|
 |**token**|String|Yes|Authorization token.<br/> For example, token=04751eac|
 
 #### Example
@@ -1498,9 +1498,9 @@ You can receive real-time meeting events such as meeting start and end or partic
 > [!NOTE]
 > Meeting start and end events are supported for scheduled and channel meetings.
 
-The user can receive real-time meeting events. As soon as any app is associated with a meeting, the actual meeting start and end time are shared with the bot. The actual start and end time of a meeting are different from scheduled start and end time. The meeting details API provides the scheduled start and end time. The event provides the actual start and end time.
+Your agent can receive real-time meeting events. As soon as any app is associated with a meeting, the actual meeting start and end time are shared with the agent. The actual start and end time of a meeting are different from scheduled start and end time. The meeting details API provides the scheduled start and end time. The event provides the actual start and end time.
 
-If the `ChannelMeeting.ReadBasic.Group` and `OnlineMeeting.ReadBasic.Chat` permissions are added in the manifest, the bot automatically starts receiving the meeting start or end events for the scheduled and channel meeting types.
+If the `ChannelMeeting.ReadBasic.Group` and `OnlineMeeting.ReadBasic.Chat` permissions are added in the manifest, the agent automatically starts receiving the meeting start or end events for the scheduled and channel meeting types.
 
 ### Prerequisite
 
@@ -2185,16 +2185,16 @@ The following code provides an example of meeting end event payload:
 
 ### Receive meeting participant events
 
-Your bot can receive real-time meeting events such as participant join and leave events. A bot can receive the participant events only if subscribed to these events in Developer Portal.
+Your agent can receive real-time meeting events such as participant join and leave events. An agent can receive these participant events only if it subscribes to them in Developer Portal.
 
 > [!NOTE]
 >
 > * Participant events are supported only for scheduled meetings.
-> * For a bot to receive participant events, ensure that you add the bot to the meeting before a participant joins or leaves the meeting.
+> * To receive participant events, add your agent to the meeting before a participant joins or leaves the meeting.
 
 To subscribe to participant events, follow these steps:
 
-1. In [Developer Portal](https://dev.teams.microsoft.com/) open your bot app or import an existing app.
+1. In [Developer Portal](https://dev.teams.microsoft.com/) open your agent's app or import an existing app.
 1. In the **Meeting event subscriptions** section, select the events:
     * Participant join
     * Participant leave
