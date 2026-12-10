@@ -841,7 +841,7 @@ The following table includes the response codes:
 
 ## Targeted meeting notification and app icon badging API
 
-The `targetedMeetingNotification` API allows apps to send targeted in-meeting notifications and shows app icon badging to specific participants in a meeting. Apps send targeted in-meeting notifications and app icon badging based on user action. The API is available through bot API.
+The `targetedMeetingNotification` API allows apps to send targeted in-meeting notifications and shows app icon badging to specific participants in a meeting. Apps send targeted in-meeting notifications and app icon badging based on user action. Your agent calls this API by sending a `POST` request to `/v1/meetings/{meetingId}/notification`.
 
 ### Prerequisite
 
@@ -2293,7 +2293,7 @@ app.on('meetingParticipantJoin', async ({ activity, send }) => {
   const meetingData = activity.value;
   const participant = meetingData.members[0];
 
-  // Skip bot's own join event (no aadObjectId)
+  // Skip the agent's own join event (no aadObjectId).
   if (!participant.user?.aadObjectId) return;
 
   const member = participant.user.name || 'A participant';
@@ -2323,7 +2323,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
   meeting_data = ctx.activity.value
   participant = meeting_data.members[0]
 
-  # Skip bot's own join event if no aadObjectId is present.
+  # Skip the agent's own join event if no aadObjectId is present.
   if not getattr(participant.user, "aad_object_id", None):
     return
 
@@ -2421,7 +2421,7 @@ app.on('meetingParticipantLeave', async ({ activity, send }) => {
   const meetingData = activity.value;
   const participant = meetingData.members[0];
 
-  // Skip bot's own leave event (no aadObjectId)
+  // Skip the agent's own leave event (no aadObjectId).
   if (!participant.user?.aadObjectId) return;
 
   const member = participant.user.name || 'A participant';
@@ -2578,10 +2578,10 @@ The following is an example of the participant leave event payload:
 | Sample name | Description | .NET | Manifest |
 | --- | --- | --- | --- |
 | Meetings extensibility | Demonstrates how to pass tokens using Teams meeting extensibility. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-token-app/csharp/M365Agent/appPackage/manifest.json) |
-| In-meeting notification | Demonstrates how to implement an in-meeting notification using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
+| In-meeting notification | Demonstrates how to implement an in-meeting notification using an app. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
 | Meeting side panel | Demonstrates how to interact with the side panel during a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/csharp) | |
 | Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-details-tab/csharp/M365Agent/appPackage/manifest.json) |
-| Meeting events sample | Demonstrates real-time Teams meeting events using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings) | NA |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings) | NA |
 | Meeting recruitment sample | Demonstrates a meeting experience for a recruitment scenario using apps in Teams meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meeting-recruitment-app/csharp/M365Agent/appPackage/manifest.json) |
 
 ::: zone-end
@@ -2591,10 +2591,10 @@ The following is an example of the participant leave event payload:
 | Sample name | Description | Node.js | Manifest |
 | --- | --- | --- | --- |
 | Meetings extensibility | Demonstrates how to pass tokens using Teams meeting extensibility. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-token-app/csharp/M365Agent/appPackage/manifest.json) |
-| In-meeting notification | Demonstrates how to implement an in-meeting notification using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
+| In-meeting notification | Demonstrates how to implement an in-meeting notification using an app. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
 | Meeting side panel | Demonstrates how to interact with the side panel during a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/nodejs) | |
 | Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-details-tab/csharp/M365Agent/appPackage/manifest.json) |
-| Meeting events sample | Demonstrates real-time Teams meeting events using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/nodejs/bot-meetings) | NA |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/nodejs/bot-meetings) | NA |
 | Meeting recruitment sample | Demonstrates a meeting experience for a recruitment scenario using apps in Teams meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meeting-recruitment-app/csharp/M365Agent/appPackage/manifest.json) |
 
 ::: zone-end
@@ -2606,14 +2606,14 @@ The following is an example of the participant leave event payload:
 | Sample name | Description | Python |
 | --- | --- | --- |
 | Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/python) |
-| Meeting events sample | Demonstrates real-time Teams meeting events using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/python/bot-meetings) |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/python/bot-meetings) |
 
 **Manifest samples**
 
 | Sample name | Description | Manifest |
 | --- | --- | --- |
 | Meetings extensibility | Demonstrates how to pass tokens using Teams meeting extensibility. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-token-app/csharp/M365Agent/appPackage/manifest.json) |
-| In-meeting notification | Demonstrates how to implement an in-meeting notification using a bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
+| In-meeting notification | Demonstrates how to implement an in-meeting notification using an app. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-notification/csharp/M365Agent/appPackage/manifest.json) |
 | Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meetings-details-tab/csharp/M365Agent/appPackage/manifest.json) |
 | Meeting recruitment sample | Demonstrates a meeting experience for a recruitment scenario using apps in Teams meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsJS/meeting-recruitment-app/csharp/M365Agent/appPackage/manifest.json) |
 
