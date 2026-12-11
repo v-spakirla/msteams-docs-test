@@ -3,18 +3,10 @@ title: Search Users with People Picker Control
 description: In this module, learn how to use the People Picker control in Adaptive Cards, its scenarios and implement people picker.
 ms.localizationpriority: medium
 ms.topic: reference
-ms.date: 10/13/2026
+ms.date: 12/11/2026
 ---
 
 # People Picker in Adaptive Cards
-
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to People Picker in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=people-picker).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
 
 People Picker helps users to search and select users in Adaptive Card. You can add People Picker as input control to Adaptive Card, which works across chats, channels, dialogs (referred as task modules in TeamsJS v1.x), and tabs. People Picker supports the following features:
 
@@ -305,6 +297,8 @@ You can implement People Picker for efficient task management in different scena
 
 ## Code sample
 
+The following sample is archived and retained as a historical People Picker reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK card authoring and action handling, see [Build Adaptive Cards](build-with-teams-sdk.md) and [Card actions](cards-actions.md).
+
 | Sample Name           | Description | .NET    | Node.js   | Manifest
 |:---------------------|:--------------|:---------|:--------|:--------|
 |People picker control in Adaptive Cards| This bot showcases how to use the people picker control within Adaptive Cards on Teams.|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-people-picker-adaptive-card/csharp)|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-people-picker-adaptive-card/nodejs) |[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-people-picker-adaptive-card/csharp/demo-manifest/People-picker-adaptive-card.zip)
@@ -314,6 +308,6 @@ You can implement People Picker for efficient task management in different scena
 * [Types of cards](cards-reference.md)
 * [Bots and SDKs](../../bots/bot-features.md)
 * [Build message extensions for Teams](../../messaging-extensions/what-are-messaging-extensions.md)
-* [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
+* [Create webhooks using Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows)
 * [Media elements in Adaptive Card](media-elements-in-adaptive-cards.md)
 * [Tag mention](../../bots/how-to/conversations/channel-and-group-conversations.md#tag-mention)

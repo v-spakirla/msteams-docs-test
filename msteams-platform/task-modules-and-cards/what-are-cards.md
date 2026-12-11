@@ -3,7 +3,7 @@ title: Types of Cards & their Usage
 description: Learn about card types, cards specific to bots, connectors, and message extensions, Adaptive Cards overflow menu and Object ID, UPN in user mentions.
 ms.localizationpriority: high
 ms.topic: overview
-ms.date: 01/08/2023
+ms.date: 12/11/2026
 ---
 
 # Cards
@@ -24,21 +24,25 @@ The bots for Microsoft Teams support the following types of cards:
 
 You can add rich text formatting to your cards using either Markdown or HTML, depending on the card type. Cards used by bots and message extensions in Teams, add and respond to these card actions, `openUrl`, `messageBack`, `imBack`, `invoke`, and `signin`.
 
-Teams uses cards in three different places:
+You can use cards in Teams through:
 
-- Connectors
+- Workflows
 - Bots
 - Message extensions
+
+## Cards in Workflows
+
+Use the Workflows app to receive webhook requests and post cards to Teams chats or channels. Workflows webhooks support Adaptive Card and MessageCard payloads. MessageCard payloads render content but don't support interactive HTTP POST action buttons. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses. For more information, see [Create webhooks using Workflows](../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows).
 
 ## Cards in connectors
 
 [!INCLUDE [deprecation-note](~/includes/deprecation-note.md)]
 
-Cards were first defined as part of Outlook and Microsoft 365 and are now used as part of connectors for Microsoft 365 Groups. Like many Microsoft 365 applications, Teams supports connectors. For more information, see [create connectors for Microsoft 365 Groups](../webhooks-and-connectors/how-to/connectors-creating.md). You can find the specification for cards in connectors in [actionable message card reference](/outlook/actionable-messages/card-reference).
+This section is retained for migration from retired Office 365 connectors. Migrate connector-based Incoming Webhooks to [Workflows webhooks](../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows). For existing MessageCard payloads, see the [message card reference](/outlook/actionable-messages/message-card-reference); don't use connector creation as a path for new Teams integrations.
 
 ## Cards in bots
 
-The Microsoft Bot Framework extends the cards specification by adding a set of predefined cards that bots can use as part of bot messages. Teams supports bots using the Bot Framework, but it supports a different set of these cards. General information on cards in Bot Framework can be found in [add rich card attachments to messages](/bot-framework/nodejs/bot-builder-nodejs-send-rich-cards). These cards are called simple cards in Teams.
+Use the Teams SDK to [build and send Adaptive Cards](cards/build-with-teams-sdk.md) and [handle card actions](cards/cards-actions.md). Teams also supports predefined card formats, such as hero and thumbnail cards, which are called simple cards in Teams. If you're updating an existing Bot Framework SDK implementation, see [Migrate from BotBuilder](/microsoftteams/platform/teams-sdk/migrations/botbuilder/overview).
 
 Bots in Teams can use simple cards, connector cards, or Adaptive Cards. [Types of cards](~/task-modules-and-cards/cards/cards-reference.md) provides information on cards, supported by bots in Teams.
 
@@ -52,14 +56,16 @@ All cards used by Teams are listed in [types of cards](~/task-modules-and-cards/
 
 ## Adaptive Cards
 
-[!INCLUDE [adaptive-card-redirect](../includes/adaptive-card-redirect.md)]
+[Adaptive Cards](cards/cards-reference.md#adaptive-card) are JSON payloads that describe rich, interactive UI. They're the recommended card type for new Teams development.
 
-[Adaptive Cards](~/task-modules-and-cards/cards/cards-reference.md#adaptive-card) are a new cross product specification for cards in Microsoft products including bots, Cortana, Outlook, and Windows. They're the recommended card type for new Teams development. For general information from the Adaptive Cards team, see [Adaptive Cards overview](/adaptive-cards). You can use Adaptive Cards anywhere you use existing hero cards, Microsoft 365 cards, and thumbnail cards.
+[!INCLUDE [adaptive-card-resources](../includes/adaptive-card-redirect.md)]
+
+Use the Teams documentation for [supported capabilities and limitations](cards/cards-reference.md#support-for-adaptive-cards), [building cards with the Teams SDK](cards/build-with-teams-sdk.md), and [handling card actions](cards/cards-actions.md).
 
 In addition to Adaptive Cards, Teams supports two other types of cards:
 
-- Connector cards: Used as part of connectors for Microsoft 365 Groups.
-- Simple cards: Used from the Bot Framework, such as the thumbnail and hero cards.
+- Connector cards: The MessageCard payload format, retained for existing implementations and migration. The Office 365 connector service is retired.
+- Simple cards: Predefined formats such as thumbnail and hero cards.
 
 ### People Picker in Adaptive Cards
 
@@ -85,10 +91,9 @@ Media elements in Adaptive Card provide enhanced media experience and increases 
 
 > [!NOTE]
 >
-> - All native Adaptive Card schema elements, except `Action.Submit`, are fully supported.
-> - The supported actions are [**Action.OpenURL**](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl), [**Action.ShowCard**](https://adaptivecards.microsoft.com/?topic=Action.ShowCard), [**Action.ToggleVisibility**](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility), and [**Action.Execute**](/adaptive-cards/authoring-cards/universal-action-model#actionexecute).
+> Connector-based Incoming Webhooks are retired. Use Workflows webhooks for new integrations and migration. Workflows support Adaptive Card and MessageCard payloads, but MessageCard HTTP POST action buttons aren't supported. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses.
 
-Adaptive Cards with Incoming Webhooks enable you to use the rich and flexible capabilities of Adaptive Cards. It sends data using Incoming Webhooks in Teams from their web service.
+To post Adaptive Cards from an external service, see [Create webhooks using Workflows](../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows).
 
 ### CodeBlock in Adaptive Cards
 

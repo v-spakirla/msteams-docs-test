@@ -3,7 +3,7 @@ title: SSO for Adaptive Card Universal Actions
 description: Learn how to enable SSO for Adaptive Cards Universal Actions, add code to handle access token and receive token, and consent dialog to get access token.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 05/25/2026
+ms.date: 12/11/2026
 ---
 
 # Add code to enable SSO for Adaptive Cards Universal Actions
@@ -121,6 +121,8 @@ When the app user selects **View and accept**, the existing Microsoft Entra perm
 > To handle the access token in case the app user signs out, see [handle app user sign out](../../../bots/how-to/authentication/bot-sso-code.md#handle-app-user-sign-out).
 
 ## Code sample
+
+The following sample is archived and retained as a historical Universal Actions SSO reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK action handling, see [Card actions](../cards-actions.md); this sample's archived status doesn't mean that Teams SSO is retired.
 
 | **Sample name** | **Description** | **.NET** | **Node.js** | **Manifest** |
 | --- | --- | --- | --- | --- |

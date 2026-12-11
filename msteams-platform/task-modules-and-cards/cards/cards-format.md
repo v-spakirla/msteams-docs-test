@@ -3,18 +3,10 @@ title: Format Text in Cards
 description: Learn about card text formatting with Markdown and HTML, how to design responsive Adaptive Cards, and other elements to create actionable Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 10/22/2026
+ms.date: 12/11/2026
 ---
 
 # Format cards in Teams
-
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to text formatting in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
 
 Following are the two ways to add rich text formatting to your cards:
 
@@ -28,6 +20,8 @@ Formatting support differs between card types. Rendering of the card can differ 
 You can include an inline image with any Teams card. Supported image formats are .png, .jpg, or .gif formats. Keep the dimensions within 1024 x 1024 pixels and file size less than 1 MB. Animated .gif images aren't supported. For more information, see [types of cards](./cards-reference.md#inline-card-images).
 
 You can format Adaptive Cards and connector cards for Microsoft 365 Groups with Markdown that include certain supported styles.
+
+Office 365 connectors are retired. For new webhook integrations, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows). The connector-card formatting examples in this article are retained for existing MessageCard payloads and migration; they don't recommend creating connectors. Workflows can render MessageCard content but don't support its interactive HTTP POST action buttons. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses.
 
 ## Format cards with Markdown
 
@@ -763,6 +757,8 @@ In the Stageview, users can zoom in and zoom out of the image. You can select th
 > * For Teams mobile apps, Stageview functionality for images in Adaptive Cards is available by default. Users can view Adaptive Card images in Stageview by simply tapping on the image, irrespective of whether the `allowExpand` attribute is present or not.
 
 # [Markdown format for connector cards for Microsoft 365 Groups](#tab/connector-md)
+
+The following formatting reference is retained for existing MessageCard payloads and migration from retired connectors. For new webhook integrations, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows).
 
 Connector cards support limited Markdown and HTML formatting.
 
@@ -1547,6 +1543,8 @@ Formatting is different between the desktop and the mobile versions of Teams for
 
 # [HTML format for connector cards for Microsoft 365 Groups](#tab/connector-html)
 
+The following formatting reference is retained for existing MessageCard payloads and migration from retired connectors. For new interactive cards, use Adaptive Cards with Markdown; Adaptive Cards don't support HTML.
+
 Connector cards support limited Markdown and HTML formatting.
 
 | Style | Example | HTML |
@@ -1682,6 +1680,8 @@ You can test formatting in your own cards by modifying this code, where the text
 
 ## Code samples
 
+The following sample is archived and retained as a historical reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK card authoring and action handling, see [Build Adaptive Cards](build-with-teams-sdk.md) and [Card actions](cards-actions.md).
+
 | S.No. | Description |.NET | Node.js | Manifest |
 |:--|:--|:--|---|---|
 | 1 | This sample demonstrates how to use various formatting styles in Adaptive Cards such as mentions, persona icons, and responsive layout. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp/demo-manifest/bot-formatting-cards.zip) |
@@ -1691,6 +1691,6 @@ You can test formatting in your own cards by modifying this code, where the text
 * [Cards and dialogs](../cards-and-task-modules.md)
 * [Use dialogs from bots](~/task-modules-and-cards/task-modules/task-modules-bots.md)
 * [Schema explorer for Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard)
-* [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
+* [Create webhooks using Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows)
 * [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md)
 * [Adaptive Card Templating SDKs](/adaptive-cards/templating/sdk)

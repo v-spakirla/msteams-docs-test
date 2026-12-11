@@ -2,12 +2,10 @@
 title: Charts in Adaptive Cards
 description: Learn how to create charts in Adaptive Cards including donut, gauge, vertical bar, horizontal bar, line, and pie charts.
 ms.topic: article
-ms.date: 06/10/2026
+ms.date: 12/11/2026
 ---
 
 # Charts in Adaptive Cards
-
-[!INCLUDE [adaptive-card-redirect](../../includes/adaptive-card-redirect.md)]
 
 You can visually represent data through charts in Adaptive Cards. You can use charts for performance dashboards, budget allocations, project management, customer insights, and more. Teams supports the following types of charts:
 
@@ -1329,6 +1327,8 @@ Here are the properties of the `data` array:
 | `y` | | Number | The y axis value of the data point. |
 
 ## Code sample
+
+The following sample is archived and retained as a historical formatting reference for existing implementations. It isn't a maintained Teams SDK quickstart. Use the chart payloads in this article for chart-specific examples and see [Build Adaptive Cards](build-with-teams-sdk.md) for SDK card authoring.
 
 | Name | Description |.Node.js | .NET |
 |---|---|---|---|

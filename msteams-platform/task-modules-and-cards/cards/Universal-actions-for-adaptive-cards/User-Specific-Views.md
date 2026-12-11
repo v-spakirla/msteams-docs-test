@@ -3,7 +3,7 @@ title: User Specific Views in Adaptive Cards
 description: In this module, learn about User Specific Views using Universal Actions with Code Sample and adaptiveCard/action invoke response card
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 10/01/2026
+ms.date: 12/11/2026
 ---
 
 # User Specific Views
@@ -259,6 +259,8 @@ The following list provides card design guidelines for User Specific Views:
 > The User Specific Card returned by the bot is sent only to the specific client that requested for it. For example, if a user switches to a different client, such as from desktop to mobile, then another invoke event is triggered to fetch the refreshed card.
 
 ## Code sample
+
+The following sample is archived and retained as a historical Universal Actions reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK action handling, see [Card actions](../cards-actions.md); the user-specific-view behavior described in this article remains relevant.
 
 |Sample name | Description | .NET | Node.js | Manifest
 |----------------|-----------------|--------------|--------------|--------------|

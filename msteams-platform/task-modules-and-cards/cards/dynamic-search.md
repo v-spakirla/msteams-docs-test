@@ -3,18 +3,10 @@ title: Search Types & Usage in Adaptive Cards
 description: In this module, learn how to use Input.ChoiceSet to implement static and dynamic typeahead search and dependent inputs in Adaptive Cards.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 01/23/2025
+ms.date: 12/11/2026
 ---
 
 # Typeahead search in Adaptive Cards
-
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to typahead search in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=dynamic-typeahead).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
 
 Typeahead search functionality in Adaptive Cards gives an enhanced search experience on `Input.ChoiceSet` component. It provides a list of choices to enter text in the search field. You can incorporate typeahead search with Adaptive Cards to search and select data.
 
@@ -576,6 +568,8 @@ The following code snippet shows an example of a bot invoke request for the card
 ```
 
 ## Code sample
+
+The following sample is archived and retained as a historical typeahead-search reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK card authoring and action handling, see [Build Adaptive Cards](build-with-teams-sdk.md) and [Card actions](cards-actions.md).
 
 |**Sample name** | **Description** | **.NET** | **Node.js** | **Manifest**
 |----------------|-----------------|--------------|----------------|----------------|

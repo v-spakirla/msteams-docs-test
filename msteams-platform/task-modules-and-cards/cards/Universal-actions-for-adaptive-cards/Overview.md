@@ -3,7 +3,7 @@ title: Universal Actions for Cards - Overview
 description: Learn Universal Actions for Adaptive Cards, such as user-specific views, sequential workflow support, and more for desktop and mobile environments
 ms.topic: overview
 ms.localizationpriority: medium
-ms.date: 09/30/2026
+ms.date: 12/11/2026
 ---
 
 # Universal Actions for Adaptive Cards
@@ -13,6 +13,8 @@ Universal Actions for Adaptive Cards evolved from developer feedback that even t
 Universal Actions for Adaptive Cards bring the bot as the common backend for handling actions and introduces a new action type, `Action.Execute`, which works across apps, such as Teams and Outlook.
 
 This document helps you to understand how you can use Universal Actions model to enhance user experience of interacting with Adaptive Cards across platforms and applications.
+
+For shared card schemas and authoring guidance, see [Adaptive Card Documentation](https://adaptivecards.microsoft.com/). For the action schema, see [`Action.Execute`](https://adaptivecards.microsoft.com/?topic=Action.Execute). Use this article for Teams scenarios and [Card actions](../cards-actions.md#server-handlers) for Teams SDK action handling.
 
 ## Enhance user experiences with Universal Actions for Adaptive Cards
 
