@@ -3,7 +3,7 @@ title: Types of Cards & their Usage
 description: Learn about card types, cards specific to bots, connectors, and message extensions, Adaptive Cards overflow menu and Object ID, UPN in user mentions.
 ms.localizationpriority: high
 ms.topic: overview
-ms.date: 12/10/2026
+ms.date: 12/11/2026
 ---
 
 # Cards
@@ -54,8 +54,7 @@ All cards used by Teams are listed in [types of cards](~/task-modules-and-cards/
 
 [Adaptive Cards](cards/cards-reference.md#adaptive-card) are JSON payloads that describe rich, interactive UI. They're the recommended card type for new Teams development.
 
-> [!TIP]
-> Start with the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/) for the schema reference, JSON examples, design best practices, and release history. Use the [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer.html) to build and preview card layouts.
+[!INCLUDE [adaptive-card-resources](../includes/adaptive-card-redirect.md)]
 
 Use the Teams documentation for [supported capabilities and limitations](cards/cards-reference.md#support-for-adaptive-cards), [building cards with the Teams SDK](cards/build-with-teams-sdk.md), and [handling card actions](cards/cards-actions.md).
 

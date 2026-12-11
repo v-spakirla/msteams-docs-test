@@ -3,7 +3,7 @@ title: Adaptive Card actions in Teams SDK
 description: Learn about Adaptive Card action types such as Action.Execute, Action.OpenUrl, Action.ShowCard, and Action.ToggleVisibility, and how to handle card actions using the Teams SDK.
 ms.localizationpriority: medium
 ms.topic: article
-ms.date: 12/10/2026
+ms.date: 12/11/2026
 ---
 
 <!-- markdownlint-disable MD024 -->
@@ -19,7 +19,7 @@ The Teams SDK provides builder helpers and server-side handlers that simplify wo
 | Action type | Use case | Description |
 | --- | --- | --- |
 | [`Action.Execute`](https://adaptivecards.microsoft.com/?topic=Action.Execute) | Server-side processing | Sends data to your bot for processing. Best for forms and multi-step workflows. |
-| [`Action.Submit`](https://adaptivecards.microsoft.com/?topic=Action.Submit) | Simple data submission | Legacy action type. Prefer `Action.Execute` for new projects. |
+| [`Action.Submit`](https://adaptivecards.microsoft.com/?topic=Action.Submit) | Simple data submission | Submits input values and action data. Prefer `Action.Execute` for new bot workflows where supported. |
 | [`Action.OpenUrl`](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl) | External navigation | Opens a URL in the user's browser. |
 | [`Action.ShowCard`](https://adaptivecards.microsoft.com/?topic=Action.ShowCard) | Progressive disclosure | Displays a nested card when selected. |
 | [`Action.ToggleVisibility`](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility) | UI state management | Shows or hides card elements dynamically. |

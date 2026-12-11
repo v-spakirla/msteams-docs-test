@@ -2,7 +2,7 @@
 title: Executing Actions
 description: Adaptive Card actions in the Teams SDK let users submit forms, open URLs, and trigger workflows. Learn how to build, validate, and handle actions in your bot.
 ms.topic: article
-ms.date: 11/04/2026
+ms.date: 12/11/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -18,7 +18,7 @@ The Teams SDK supports several action types for different interaction patterns:
 | Action Type               | Purpose                | Description                                                                  |
 | ------------------------- | ---------------------- | ---------------------------------------------------------------------------- |
 | `Action.Execute`          | Server‑side processing | Send data to your bot for processing. Best for forms & multi‑step workflows. |
-| `Action.Submit`           | Simple data submission | Legacy action type. Prefer `Execute` for new projects.                       |
+| `Action.Submit`           | Simple data submission | Submits input values and action data. Prefer `Action.Execute` for new bot workflows where supported. |
 | `Action.OpenUrl`          | External navigation    | Open a URL in the user's browser.                                            |
 | `Action.ShowCard`         | Progressive disclosure | Display a nested card when clicked.                                          |
 | `Action.ToggleVisibility` | UI state management    | Show/hide card elements dynamically.                                         |
