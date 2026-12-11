@@ -10,6 +10,8 @@ ms.date: 12/11/2026
 
 Cards provide users with various visual, audio, and selectable messages and help in conversation flow.
 
+For Adaptive Card schemas, JSON examples, and shared authoring guidance, see [Adaptive Card Documentation](https://adaptivecards.microsoft.com/). For Teams-specific capabilities and implementation guidance, see [Cards](what-are-cards.md).
+
 With dialogs (referred as task modules in TeamsJS v1.x), you can create modal pop-up experiences in Microsoft Teams. They're useful for starting and completing the tasks, or displaying rich information like videos or Power business intelligence (BI) dashboards.
 
 The following types of cards are supported in bots for Teams:
