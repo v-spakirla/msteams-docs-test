@@ -558,15 +558,14 @@ The following table includes the query parameters:
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
+
+    These examples target Teams SDK for .NET 2.2.1. In v2.2.0 and later, use the typed `ChannelData.Meeting` property instead of looking up `meeting` in `ChannelData.Properties`.
 
     ```csharp
     teams.OnMessage(async (context, cancellationToken) =>
     {
-      var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-      var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-        ? idProp.GetString()
-        : null;
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
         var tenantId = context.Activity.ChannelData?.Tenant?.Id;
         var userId = context.Activity.From?.AadObjectId;
 
@@ -747,9 +746,9 @@ The bot app ID is declared in the app manifest, and the agent receives a result 
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
-    The typed C# SDK v2.1 outbound activity doesn't expose the `alertInMeeting` and `externalResourceUrl` notification fields used by this example. Use the Bot Connector REST API instead: send an authenticated `POST {serviceUrl}/v3/conversations/{conversationId}/activities` request with a bot access token and the JSON payload in **Request and response** below. Use the incoming activity's `serviceUrl` and conversation ID.
+    The typed C# SDK v2.2 outbound activity doesn't expose the `alertInMeeting` and `externalResourceUrl` notification fields used by this example. Use the Bot Connector REST API instead: send an authenticated `POST {serviceUrl}/v3/conversations/{conversationId}/activities` request with a bot access token and the JSON payload in **Request and response** below. Use the incoming activity's `serviceUrl` and conversation ID.
 
 * **C# SDK <2.1 (legacy)**
 
@@ -790,6 +789,31 @@ app.on('message', async ({ send }) => {
     }
   });
 });
+```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.api import ChannelData, MessageActivity, MessageActivityInput, NotificationInfo
+from microsoft_teams.apps import ActivityContext
+
+
+@app.on_message
+async def handle_message(ctx: ActivityContext[MessageActivity]) -> None:
+    # Send an in-meeting notification with an external resource URL.
+    await ctx.send(
+        MessageActivityInput(
+            text="This is a meeting signal test",
+            channel_data=ChannelData(
+                notification=NotificationInfo(
+                    alert_in_meeting=True,
+                    external_resource_url="https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID",
+                )
+            ),
+        )
+    )
 ```
 
 ::: zone-end
@@ -1092,15 +1116,12 @@ The following table lists the query parameter:
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
     ```csharp
     teams.OnMessage(async (context, cancellationToken) =>
     {
-      var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-      var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-        ? idProp.GetString()
-        : null;
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
 
         if (meetingId != null)
         {
@@ -1581,7 +1602,7 @@ The following examples show how to capture the meeting start and end events:
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
     * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
 
@@ -1741,7 +1762,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
     * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
 
@@ -1757,10 +1778,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
             return;
         }
 
-        var meetingId = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting") is JsonElement meeting
-            && meeting.TryGetProperty("id", out var idProp)
-                ? idProp.GetString()
-                : null;
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
 
         if (meetingId == null)
         {
@@ -1788,7 +1806,7 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
         }
 
         // Wait 30 seconds for the transcript to become available
-        await Task.Delay(30000);
+        await Task.Delay(30000, cancellationToken);
 
         // Retrieve transcript
         var transcript = "";
@@ -2214,7 +2232,7 @@ The following examples show how to capture the participant join and leave events
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
     * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
 
@@ -2348,7 +2366,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
 ::: zone pivot="teams-sdk-csharp"
 
-* **C# SDK v2.1**
+* **C# SDK v2.2**
 
     * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L269)
 
