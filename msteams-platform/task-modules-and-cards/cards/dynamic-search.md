@@ -569,6 +569,8 @@ The following code snippet shows an example of a bot invoke request for the card
 
 ## Code sample
 
+The following sample is archived and retained as a historical typeahead-search reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK card authoring and action handling, see [Build Adaptive Cards](build-with-teams-sdk.md) and [Card actions](cards-actions.md).
+
 |**Sample name** | **Description** | **.NET** | **Node.js** | **Manifest**
 |----------------|-----------------|--------------|----------------|----------------|
 | Typeahead search control on Adaptive Cards |Demonstrating the feature of typeahead search (static, dynamic and dependant) control in Adaptive Cards using sent bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp/demo-manifest/Typeahead-search-adaptive-cards.zip)

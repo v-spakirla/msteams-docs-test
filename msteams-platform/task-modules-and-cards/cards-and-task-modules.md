@@ -3,7 +3,7 @@ title: Introduction to Cards and Dialogs
 description: Learn about card types such as Adaptive Card, Hero and Thumbnail cards supported in bots for Teams and their actions, format cards, and invoke dialogs.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 01/09/2023
+ms.date: 12/11/2026
 ---
 
 # Cards and dialogs
@@ -40,4 +40,4 @@ You can provide [dynamic search](cards/dynamic-search.md#dynamic-typeahead-searc
 * [Cards](~/task-modules-and-cards/what-are-cards.md)
 * [Dialogs](~/task-modules-and-cards/what-are-task-modules.md)
 * [Authenticate users in Microsoft Teams](../concepts/authentication/authentication.md)
-* [Create connectors for Microsoft 365 Groups](../webhooks-and-connectors/how-to/connectors-creating.md)
+* [Create webhooks using Workflows](../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows)

@@ -4,7 +4,7 @@ description: Learn how to create a modal pop-up experience and embed a webpage t
 ms.localizationpriority: medium
 ms.topic: overview
 ms.author: anclear
-ms.date: 04/17/2026
+ms.date: 12/11/2026
 ---
 
 # Dialogs
@@ -47,7 +47,7 @@ A dialog includes the following as shown in the previous image:
 
 ## Using dialogs in Bot Framework
 
-You can integrate dialogs into Microsoft Bot Framework Web Chat to improve user experience. However, with the primary focus on chat interactions, Web Chat doesn't support opening dialogs. To create custom events or components within Web Chat, use [Bot Framework Web Chat](https://github.com/microsoft/BotFramework-WebChat). For more information, see [Bot Framework documentation](/azure/bot-service).
+Teams dialogs are a Teams client capability, not Bot Framework Web Chat dialogs. To open a dialog from a Teams bot, see [Use dialogs with bots](task-modules/task-modules-bots.md).
 
 ## Next step
 

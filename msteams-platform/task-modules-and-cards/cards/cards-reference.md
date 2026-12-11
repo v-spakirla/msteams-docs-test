@@ -29,15 +29,13 @@ To create a hero card, thumbnail card, or Adaptive Card from Developer Portal fo
 
 ## Card examples
 
-You can find additional information on how to use cards in the documentation for the Bot Builder SDK v3. Code samples are also available in the **Microsoft/BotBuilder-Samples** repository on GitHub. Following are a few card examples:
+Use the Teams SDK to [build and send Adaptive Cards](build-with-teams-sdk.md) and [handle card actions](cards-actions.md). The following samples demonstrate Adaptive Card actions with the Teams SDK:
 
-* .NET
-  * [Add cards as attachments to messages](/azure/bot-service/bot-builder-howto-add-media-attachments?view=azure-bot-service-4.0&tabs=csharp&preserve-view=true#send-an-adaptive-card).
-  * [Cards sample code Bot Builder v4](https://github.com/microsoft/BotBuilder-Samples/tree/main/samples/csharp_dotnetcore/06.using-cards).
+* [C# card actions sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards).
+* [TypeScript card actions sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards).
+* [Python card actions sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards).
 
-* Node.js
-  * [Add cards as attachments to messages](/azure/bot-service/bot-builder-howto-add-media-attachments?view=azure-bot-service-4.0&tabs=javascript&preserve-view=true#send-an-adaptive-card).
-  * [Cards sample code Bot Builder v4](https://github.com/microsoft/BotBuilder-Samples/tree/main/samples/javascript_nodejs/06.using-cards).
+For existing Bot Framework SDK implementations, see [Migrate from BotBuilder](/microsoftteams/platform/teams-sdk/migrations/botbuilder/overview). The predefined card-format references later in this article are retained for existing implementations.
 
 ## Card types
 
@@ -56,7 +54,7 @@ You can identify and use different types of cards based on your application requ
 
 ## Features that support different card types
 
-| Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks | Connectors for Microsoft 365 Groups |
+| Card type | Bots | Message extension previews | Message extension results | Dialogs (referred as task modules in TeamsJS v1.x) | Outgoing Webhooks | Incoming Webhooks (retired connectors) | Connectors for Microsoft 365 Groups (retired) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Adaptive Card | ✔️ | ❌ | ✔️ | ✔️ | ✔️ | ✔️ | ❌ |
 | Connector card for Microsoft 365 Groups | ✔️ | ❌ | ✔️ | ❌ | ✔️ | ✔️ | ✔️ |
@@ -68,9 +66,9 @@ You can identify and use different types of cards based on your application requ
 
 > [!NOTE]
 >
-> * For Adaptive Cards in Incoming Webhooks, all native Adaptive Card schema elements, except `Action.Submit`, are fully supported. The supported actions are [**Action.OpenURL**](https://adaptivecards.microsoft.com/?topic=Action.OpenUrl), [**Action.ShowCard**](https://adaptivecards.microsoft.com/?topic=Action.ShowCard), [**Action.ToggleVisibility**](https://adaptivecards.microsoft.com/?topic=Action.ToggleVisibility), and [**Action.Execute**](/adaptive-cards/authoring-cards/universal-action-model#actionexecute).
+> * The connector columns describe historical support for migration reference, not current Workflows capabilities. Office 365 connectors, including connector-based Incoming Webhooks, were retired. For new integrations, see [Create webhooks using Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows).
 >
-> * Adaptive Card supports only Incoming Webhook connectors for Microsoft 365 groups type. For these connectors, you can send the Adaptive Card using the following [format](../../webhooks-and-connectors/how-to/connectors-using.md#send-adaptive-cards-using-an-incoming-webhook).
+> * Workflows webhooks support Adaptive Card and MessageCard payloads. MessageCard payloads render content but don't support interactive HTTP POST action buttons. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses.
 
 ## Common properties for all cards
 
@@ -111,7 +109,7 @@ After identifying the common properties for all cards, you can now work with Ada
 
 ## Adaptive Card
 
-An Adaptive Card is a customizable card that can contain any combination of text, speech, images, buttons, and input fields. For more information, see [Adaptive Cards](https://github.com/microsoft/AdaptiveCards/releases/tag/2020.07).
+An Adaptive Card is a customizable card that can contain any combination of text, speech, images, buttons, and input fields. For more information, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/).
 
 To explore Adaptive Card templates, see [Adaptive Card starter collection](design-effective-cards.md#adaptive-card-starter-collection).
 
@@ -467,13 +465,15 @@ The following code shows an example of a list card:
 
 ## Connector card for Microsoft 365 Groups
 
-You can work with a connector card for Microsoft 365 Groups that provides a flexible layout and is a great way to get useful information. The connector card for Microsoft 365 Groups is supported in Teams, not in Bot Framework. This card provides a flexible layout with multiple sections, fields, images, and actions. This card contains a connector card so that it can be used by bots. For differences between connector cards and the connector card for Microsoft 365 Groups, see [Connector card for Microsoft 365 Groups](#additional-information-on-the-connector-card-for-microsoft-365-groups).
+Connector cards use the MessageCard payload format, which provides a flexible layout with multiple sections, fields, images, and actions. The following reference is retained for existing bot implementations and migration from retired Office 365 connectors; it isn't a recommendation to create connectors.
+
+Office 365 connector disabling completed on May 22, 2026. For new webhook integrations and migration, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows). Workflows can render MessageCard content, but don't support its interactive HTTP POST action buttons. For interactive scenarios, use Adaptive Cards and configure the workflow to handle card responses. For details, see [Retirement of Office 365 connectors within Microsoft Teams](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/).
 
 ### Support for connector cards for Microsoft 365 Groups
 
-The following table provides the features that support connector cards for Microsoft 365 Groups:
+The following table describes existing bot and message extension support and historical connector support. It isn't a Workflows support matrix.
 
-| Bots in Teams | Message extensions | Connectors | Bot Framework |
+| Bots in Teams | Message extensions | Connectors (retired) | Bot Framework |
 | --- | --- | --- | --- |
 | ✔️ | ✔️ | ✔️ | ❌ |
 
@@ -492,7 +492,7 @@ For more information on the properties of the connector card for Microsoft 365 G
 
 ### Additional information on the connector card for Microsoft 365 Groups
 
-Connector cards for Microsoft 365 Groups function properly in Microsoft Teams, including [`ActionCard` actions](/outlook/actionable-messages/card-reference#actioncard-action).
+The following [`ActionCard` action](/outlook/actionable-messages/card-reference#actioncard-action) behavior describes existing bot and retired connector implementations, not Workflows. Workflows MessageCard payloads don't support interactive HTTP POST action buttons.
 
 The important difference between using connector cards from a connector and using connector cards in your bot is the handling of card actions. The following table lists the difference:
 
@@ -763,11 +763,11 @@ Bot Framework reference:
 
 ## Card collections
 
-You can work with card collections that include carousel and list collections. Teams supports card collections. Card collections include `builder.AttachmentLayout.carousel` and `builder.AttachmentLayout.list`. These collections contain Adaptive, hero, or thumbnail cards.
+Teams supports carousel and list collections containing Adaptive, hero, or thumbnail cards. In the Teams SDK, add cards to the outgoing message's `attachments` collection and set its `attachmentLayout` to `carousel` or `list`. The layout is a message property, not an Adaptive Card schema property.
 
 ### Carousel collection
 
-The [carousel layout](/azure/bot-service/bot-builder-howto-add-media-attachments?view=azure-bot-service-4.0&tabs=csharp&preserve-view=true#send-a-carousel-of-cards) shows a carousel of cards, optionally with associated action buttons.
+The carousel layout shows a horizontally scrollable collection of cards, optionally with associated action buttons.
 
 #### Support for carousel collections
 
@@ -957,7 +957,7 @@ The following code shows an example of a carousel collection:
 
 #### Syntax for carousel collections
 
-`builder.AttachmentLayoutTypes.Carousel` is the syntax for carousel collections.
+In the Teams SDK for TypeScript, import `MessageActivity` from `@microsoft/teams.api` and use `new MessageActivity().withAttachmentLayout('carousel')`. Add card attachments with `addCard('adaptive', card)` or `addAttachments(...)` before sending the message. For card-authoring examples, see [Build Adaptive Cards with the Teams SDK](build-with-teams-sdk.md).
 
 ### List collection
 
@@ -984,7 +984,7 @@ A list can display a maximum of 10 cards per message.
 
 #### Syntax for list collections
 
-`builder.AttachmentLayout.list` is the syntax for list collections.
+In the Teams SDK for TypeScript, use `new MessageActivity().withAttachmentLayout('list')`, where `MessageActivity` is imported from `@microsoft/teams.api`. Add card attachments as described in [Syntax for carousel collections](#syntax-for-carousel-collections).
 
 ## Cards not supported in Teams
 
@@ -996,9 +996,12 @@ The following cards are implemented by the Bot Framework, but aren't supported b
 
 ## Code samples
 
-|S.No.|Description|.NET|Node.js|Manifest
-|--|--|--------------------------------------------------------|-----|-----|
-|1|This sample demonstrates using a bot to send multiple card types in Microsoft Teams, including Adaptive, Hero, Thumbnail, and OAuth cards. It covers setup, deployment, and app installation instructions.|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp)|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/nodejs)|[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp/demo-manifest/bot-all-cards.zip)
+Use the Teams SDK card actions sample for current Adaptive Card development. The archived multiple-card-types sample is retained as a historical reference for existing implementations; it isn't a maintained Teams SDK quickstart.
+
+| Sample | Description | .NET | Node.js | Python | Manifest |
+| --- | --- | --- | --- | --- | --- |
+| Teams SDK card actions | Build Adaptive Cards and handle action submissions with the Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards) | NA |
+| Multiple card types (archived) | Historical example of sending Adaptive, hero, thumbnail, and OAuth cards using older SDK APIs. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/nodejs) | NA | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp/demo-manifest/bot-all-cards.zip) |
 
 ## See also
 
@@ -1006,4 +1009,4 @@ The following cards are implemented by the Bot Framework, but aren't supported b
 * [Up to date cards](~/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views.md)
 * [Work with Universal Actions for Adaptive Cards](~/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/work-with-universal-actions-for-adaptive-cards.md)
 * [Adaptive Cards overflow menu](~/task-modules-and-cards/cards/cards-format.md#adaptive-cards-overflow-menu)
-* [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
+* [Create webhooks using Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md#create-webhooks-using-workflows)

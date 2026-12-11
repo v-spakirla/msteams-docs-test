@@ -1328,6 +1328,8 @@ Here are the properties of the `data` array:
 
 ## Code sample
 
+The following sample is archived and retained as a historical formatting reference for existing implementations. It isn't a maintained Teams SDK quickstart. Use the chart payloads in this article for chart-specific examples and see [Build Adaptive Cards](build-with-teams-sdk.md) for SDK card authoring.
+
 | Name | Description |.Node.js | .NET |
 |---|---|---|---|
 | Cards Formatting | Sample which demonstrates different formatting supported in cards using bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp) |

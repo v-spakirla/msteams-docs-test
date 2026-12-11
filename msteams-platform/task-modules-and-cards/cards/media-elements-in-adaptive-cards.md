@@ -186,9 +186,11 @@ For Teams desktop clients, Adaptive Card supports inline and full screen playbac
 
 ## Code samples
 
+The following samples are archived and retained as historical card-formatting references for existing implementations. They aren't maintained Teams SDK quickstarts. Use the media payload in this article for a media-specific example and see [Build Adaptive Cards](build-with-teams-sdk.md) for SDK card authoring.
+
 |Sample name| Description|.NET|Node.js|
 |-------|------------------|-----|-----|
-| Media elements in Adaptive Card | This sample demonstrates using a bot to send multiple card types in Microsoft Teams, including Adaptive, Hero, Thumbnail, and OAuth cards. It covers setup, deployment, and app installation instructions. |[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp)|NA|
+| Multiple card types (archived) | Historical example of sending multiple card types using older SDK APIs. |[View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-all-cards/csharp)|NA|
 |Bot Formatting|Sample which demonstrates different formatting supported in cards using bot.| [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs) |
 
 ## See also
