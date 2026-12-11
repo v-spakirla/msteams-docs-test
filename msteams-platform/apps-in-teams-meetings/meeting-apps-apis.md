@@ -5,7 +5,8 @@ ms.topic: article
 ms.localizationpriority: medium
 ms.author: nickwalk
 ms.owner: kanchankaur
-ms.date: 06/18/2026
+ms.date: 12/11/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Meeting apps APIs
@@ -23,12 +24,12 @@ The following table provides a list of APIs available across the Teams SDK and t
 
 | Method | Description | Source |
 | --- | --- | --- |
-| [**Get participant**](#get-participant-api) | Fetch participant information by meeting ID and participant ID. | Teams SDK |
-| [**Send in-meeting notification**](#send-an-in-meeting-notification) | Provides meeting signals using the conversation notification API for user-bot chat and allows the bot to notify user action that shows an in-meeting notification. | Teams SDK |
-| [**Get meeting details**](#get-meeting-details-api) | Get a meeting's static metadata. | Teams SDK |
+| [**Get participant**](#get-participant-api) | Fetch participant information by meeting ID and participant ID. | [Teams SDK](../teams-sdk-overview.md) |
+| [**Send in-meeting notification**](#send-an-in-meeting-notification) | Provides meeting signals using the conversation notification API for user-bot chat and allows the bot to notify user action that shows an in-meeting notification. | [Teams SDK](../teams-sdk-overview.md) |
+| [**Get meeting details**](#get-meeting-details-api) | Get a meeting's static metadata. | [Teams SDK](../teams-sdk-overview.md) |
 | [**Send real-time captions**](#send-real-time-captions-api) | Send real-time captions to an ongoing meeting. | [TeamsJS library](/azure/cognitive-services/speech-service/speech-sdk?tabs=nodejs%2Cubuntu%2Cios-xcode%2Cmac-xcode%2Candroid-studio#get-the-speech-sdk&preserve-view=true) |
 | [**Share app content to stage**](build-apps-for-teams-meeting-stage.md#share-to-stage) | Share specific parts of the app to meeting stage from the app side panel in a meeting. | [TeamsJS library](/javascript/api/@microsoft/teams-js/meeting) |
-| [**Receive real-time Teams meeting events**](#receive-real-time-teams-meeting-events) | Receive real-time meeting events, such as meeting start and end or participant join and leave. | Teams SDK |
+| [**Receive real-time Teams meeting events**](#receive-real-time-teams-meeting-events) | Receive real-time meeting events, such as meeting start and end or participant join and leave. | [Teams SDK](../teams-sdk-overview.md) |
 
 ## Get user context API
 
@@ -42,6 +43,8 @@ To identify and retrieve contextual information for your tab content, see [get c
 ### Examples
 
 The following are the TeamsJS v2 responses for Get user context API based on meeting type, user type, and call type:
+
+These examples show JSON-serialized context objects. Properties with `undefined` values are omitted.
 
 * Meeting type
 
@@ -86,8 +89,6 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
          "user": {
           "id": "57efa5f3-273c-47e2-a871-4879e5d849cf",
           "displayName": "",
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -97,13 +98,7 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           }
          },
          "channel": {
-          "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2",
-          "displayName": undefined,
-          "relativeUrl": undefined,
-          "membershipType": undefined,
-          "defaultOneNoteSectionId": undefined,
-          "ownerGroupId": undefined,
-          "ownerTenantId": undefined
+          "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2"
          },
          "chat": {
           "id": "19:49683807ffce4318ad6d6d7a24dbde45@thread.tacv2"
@@ -111,23 +106,15 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
          "meeting": {
           "id": "MCMxOTo0OTY4MzgwN2ZmY2U0MzE4YWQ2ZDZkN2EyNGRiZGU0NUB0aHJlYWQudGFjdjIjMTY3ODEwOTM1NDAyMg=="
          },
-         "sharepoint": undefined,
          "team": {
           "internalId": "19:b34aeec3f8e54240a5c283e86bfc4878@thread.tacv2",
-          "displayName": undefined,
-          "type": undefined,
-          "groupId": undefined,
-          "templateId": undefined,
-          "isArchived": undefined,
           "userRole": 1
          },
          "sharePointSite": {
           "teamSiteUrl": "",
           "teamSiteDomain": "microsoft.sharepoint.com",
           "teamSitePath": "",
-          "teamSiteId": "",
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteId": ""
          }
         }
   ```
@@ -161,7 +148,7 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "subPageId": "",
            "isFullScreen": false,
            "isMultiWindow": false,
-           "sourceOrigin": NULL
+           "sourceOrigin": null
           },
           "user": {
            "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
@@ -291,13 +278,10 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "subPageId": "",
            "isFullScreen": false,
            "isMultiWindow": false,
-           "sourceOrigin": NULL
+           "sourceOrigin": null
           },
           "user": {
            "id": "57efa5f3-273c-47e2-a871-4879e5d849cf",
-           "displayName": undefined,
-           "isCallingAllowed": undefined,
-           "isPSTNCallingAllowed": undefined,
            "licenseType": "Unknown",
            "loginHint": "user@microsoft.com",
            "userPrincipalName": "user@microsoft.com",
@@ -306,20 +290,16 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
             "teamsSku": "enterprise"
            }
           },
-          "channel": undefined,
           "chat": {
            "id": "19:meeting_YmU5NWM3NGEtZjMyMi00ZDg4LTk4OGUtMjUzMGJkZjRhMDhm@thread.v2"
           },
           "meeting": {
            "id": "MCMxOTptZWV0aW5nX1ltVTVOV00zTkdFdFpqTXlNaTAwWkRnNExUazRPR1V0TWpVek1HSmtaalJoTURobUB0aHJlYWQudjIjMA=="
           },
-          "sharepoint": undefined,
-          "team": undefined,
           "sharePointSite": {
            "teamSiteUrl": "",
            "teamSiteDomain": "microsoft.sharepoint.com",
            "teamSitePath": "",
-           "teamSiteId": undefined,
            "mySitePath": "/personal/user_microsoft_com",
            "mySiteDomain": "microsoft-my.sharepoint.com"
           }
@@ -333,37 +313,37 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
 
   ```json
         {
-            "app": {
-                "locale": "en-us",
-                "sessionId": "a57af773-73b1-480c-a525-0c9487a51792",
-                "theme": "dark",
-                "parentMessageId": "",
-                "userClickTime": 1678369341888,
-                "host": {
-                    "name": "Teams",
-                    "clientType": "web",
-                    "sessionId": "",
-                    "ringId": "general"
-                }
-            },
-            "page": {
-                "frameContext": "meetingStage",
-                "subPageId": "",
-                "isMultiWindow": false,
-                "sourceOrigin": ""
-            },
-            "user": {
-                "id": "",
-                "licenseType": "Anonymous",
-                "loginHint": "",
-                "userPrincipalName": ""
-            },
-            "chat": {
-                "id": "19:meeting_NTZmNTI3ODgtOWZkOS00NjgzLWJhNTMtMDhlNjE5ZjAwYWYx@thread.v2"
-            },
-            "meeting": {
-                "id": "MCMxOTptZWV0aW5nX05UWm1OVEkzT0RndE9XWmtPUzAwTmpnekxXSmhOVE10TURobE5qRTVaakF3WVdZeEB0aHJlYWQudjIjMA=="
-            }
+            "app": {
+                "locale": "en-us",
+                "sessionId": "a57af773-73b1-480c-a525-0c9487a51792",
+                "theme": "dark",
+                "parentMessageId": "",
+                "userClickTime": 1678369341888,
+                "host": {
+                    "name": "Teams",
+                    "clientType": "web",
+                    "sessionId": "",
+                    "ringId": "general"
+                }
+            },
+            "page": {
+                "frameContext": "meetingStage",
+                "subPageId": "",
+                "isMultiWindow": false,
+                "sourceOrigin": ""
+            },
+            "user": {
+                "id": "",
+                "licenseType": "Anonymous",
+                "loginHint": "",
+                "userPrincipalName": ""
+            },
+            "chat": {
+                "id": "19:meeting_NTZmNTI3ODgtOWZkOS00NjgzLWJhNTMtMDhlNjE5ZjAwYWYx@thread.v2"
+            },
+            "meeting": {
+                "id": "MCMxOTptZWV0aW5nX05UWm1OVEkzT0RndE9XWmtPUzAwTmpnekxXSmhOVE10TURobE5qRTVaakF3WVdZeEB0aHJlYWQudjIjMA=="
+            }
         }
 
    ```
@@ -456,28 +436,22 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           },
           "parentMessageId": "",
           "userClickTime": 1678088052473,
-          "userFileOpenPreference": undefined,
           "host": {
            "name": "Teams",
            "clientType": "desktop",
            "sessionId": "",
            "ringId": "general"
-          },
-          "appLaunchId": undefined
+          }
          },
          "page": {
           "id": "Test",
           "frameContext": "sidePanel",
           "subPageId": "",
-          "isFullScreen": undefined,
           "isMultiWindow": true,
           "sourceOrigin": ""
          },
          "user": {
           "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
-          "displayName": undefined,
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -486,22 +460,14 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "teamsSku": "unknown"
           }
          },
-         "channel": undefined,
          "chat": {
           "id": "19:a74d8489-4455-4670-9581-7b38a8017c58_e652dd92-dd63-4fcc-b5b2-2005681e8e9f@unq.gbl.spaces"
          },
          "meeting": {
           "id": "MCMxOTphNzRkODQ4OS00NDU1LTQ2NzAtOTU4MS03YjM4YTgwMTdjNThfZTY1MmRkOTItZGQ2My00ZmNjLWI1YjItMjAwNTY4MWU4ZTlmQHVucS5nYmwuc3BhY2VzIzA="
          },
-         "sharepoint": undefined,
-         "team": undefined,
          "sharePointSite": {
-          "teamSiteUrl": undefined,
-          "teamSiteDomain": "microsoft.sharepoint.com",
-          "teamSitePath": undefined,
-          "teamSiteId": undefined,
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteDomain": "microsoft.sharepoint.com"
          }
         }
     
@@ -517,7 +483,6 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           "locale": "en-us",
           "sessionId": "cbc005c1-8c10-4dfb-a7c6-711353009cc3",
           "theme": "dark",
-          "iconPositionVertical": undefined,
           "osLocaleInfo": {
            "platform": "windows",
            "regionalFormat": "en-in",
@@ -528,28 +493,22 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
           },
           "parentMessageId": "",
           "userClickTime": 1678087909562,
-          "userFileOpenPreference": undefined,
           "host": {
            "name": "Teams",
            "clientType": "desktop",
            "sessionId": "",
            "ringId": "general"
-          },
-          "appLaunchId": undefined
+          }
          },
          "page": {
           "id": "Test",
           "frameContext": "sidePanel",
           "subPageId": "",
-          "isFullScreen": undefined,
           "isMultiWindow": true,
           "sourceOrigin": ""
          },
          "user": {
           "id": "e652dd92-dd63-4fcc-b5b2-2005681e8e9f",
-          "displayName": undefined,
-          "isCallingAllowed": undefined,
-          "isPSTNCallingAllowed": undefined,
           "licenseType": "Unknown",
           "loginHint": "user@microsoft.com",
           "userPrincipalName": "user@microsoft.com",
@@ -558,22 +517,14 @@ The following are the TeamsJS v2 responses for Get user context API based on mee
            "teamsSku": "unknown"
           }
          },
-         "channel": undefined,
          "chat": {
           "id": "19:a91b5c5f7dbc4eb58e8592240db70299@thread.v2"
          },
          "meeting": {
           "id": "MCMxOTphOTFiNWM1ZjdkYmM0ZWI1OGU4NTkyMjQwZGI3MDI5OUB0aHJlYWQudjIjMA=="
          },
-         "sharepoint": undefined,
-         "team": undefined,
          "sharePointSite": {
-          "teamSiteUrl": undefined,
-          "teamSiteDomain": "microsoft.sharepoint.com",
-          "teamSitePath": undefined,
-          "teamSiteId": undefined,
-          "mySitePath": undefined,
-          "mySiteDomain": undefined
+          "teamSiteDomain": "microsoft.sharepoint.com"
          }
         }
   ```
@@ -599,56 +550,66 @@ The following table includes the query parameters:
 
 |Value|Type|Required|Description|
 |---|---|----|---|
-|**meetingId**| String | Yes | The meeting identifier is available through Bot Invoke and TeamsJS library. |
-|**participantId**| String | Yes | The participant ID is the user ID. It's available in Tab SSO, Bot Invoke, and TeamsJS library. It's recommended to get a participant ID from the Tab SSO. |
-|**tenantId**| String | Yes | The tenant ID is required for the tenant users. It's available in Tab SSO, Bot Invoke, and TeamsJS library. It's recommended to get a tenant ID from the Tab SSO. |
+|**meetingId**| String | Yes | The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. |
+|**participantId**| String | Yes | The participant ID is the user ID. It's available through tab SSO, the activity context received by your agent, and the TeamsJS library. We recommend getting the participant ID through tab SSO. |
+|**tenantId**| String | Yes | The tenant ID is required for tenant users. It's available through tab SSO, the activity context received by your agent, and the TeamsJS library. We recommend getting the tenant ID through tab SSO. |
 
 ### Example
 
-# [C# SDK v2.1](#tab/dotnet3)
+::: zone pivot="teams-sdk-csharp"
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-  var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-  var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-    ? idProp.GetString()
-    : null;
-    var tenantId = context.Activity.ChannelData?.Tenant?.Id;
-    var userId = context.Activity.From?.AadObjectId;
+* **C# SDK v2.2**
 
-    if (meetingId != null && tenantId != null && userId != null)
+    These examples target Teams SDK for .NET 2.2.1. In v2.2.0 and later, use the typed `ChannelData.Meeting` property instead of looking up `meeting` in `ChannelData.Properties`.
+
+    ```csharp
+    teams.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the details for the given meeting participant.
-        var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId, cancellationToken);
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+        var tenantId = context.Activity.ChannelData?.Tenant?.Id;
+        var userId = context.Activity.From?.AadObjectId;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.SendAsync($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
-    }
-});
-```
+        if (meetingId != null && tenantId != null && userId != null)
+        {
+            // Gets the details for the given meeting participant.
+            var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId, cancellationToken);
 
-# [C# SDK<2.1(legacy)](#tab/dotnet3-legacy)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.SendAsync($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
+        }
+    });
+    ```
 
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
-    var tenantId = context.Activity.ChannelData?.Tenant?.Id;
-    var userId = context.Activity.From?.AadObjectId;
+* **C# SDK <2.1 (legacy)**
 
-    if (meetingId != null && tenantId != null && userId != null)
+    The compatibility examples use Teams SDK for .NET 2.0.8 and the `System.Text.Json` namespace.
+
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the details for the given meeting participant.
-        var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId);
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
+        var tenantId = context.Activity.ChannelData?.Tenant?.Id;
+        var userId = context.Activity.From?.AadObjectId;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.Send($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
-    }
-});
-```
+        if (meetingId != null && tenantId != null && userId != null)
+        {
+            // Gets the details for the given meeting participant.
+            var participant = await context.Api.Meetings.GetParticipantAsync(meetingId, userId, tenantId);
 
-# [TypeScript](#tab/javascript3)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.Send($"The participant role is: {participant.Meeting?.Role}", cancellationToken);
+        }
+    });
+    ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -668,15 +629,18 @@ app.on('message', async ({ activity, api, send }) => {
 });
 ```
 
-# [Python](#tab/python3)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
 ```python
 @app.on_message
 async def handle_message(ctx: ActivityContext[MessageActivity]):
-    meeting_id = ctx.activity.channel_data.meeting.id
-    tenant_id = ctx.activity.channel_data.tenant.id
+    channel_data = ctx.activity.channel_data
+    meeting_id = channel_data.meeting.id if channel_data and channel_data.meeting else None
+    tenant_id = channel_data.tenant.id if channel_data and channel_data.tenant else None
     user_id = ctx.activity.from_.aad_object_id
 
     if meeting_id and tenant_id and user_id:
@@ -684,10 +648,15 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
         participant = await ctx.api.meetings.get_participant(meeting_id, user_id, tenant_id)
 
         # Sends a message activity to the sender of the incoming activity.
-        await ctx.send(f"The participant role is: {participant.meeting.role}")
+        if participant.meeting:
+            await ctx.send(f"The participant role is: {participant.meeting.role}")
+        else:
+            ctx.logger.warning("The participant response does not include meeting details.")
 ```
 
-# [JSON](#tab/json3)
+::: zone-end
+
+**Request and response**
 
 ```http
 GET /v1/meetings/{meetingId}/participants/{participantId}?tenantId={tenantId}
@@ -717,8 +686,6 @@ GET /v1/meetings/{meetingId}/participants/{participantId}?tenantId={tenantId}
    }
 }
 ```
-
----
 
 | Property name | Description |
 | --- | --- |
@@ -765,11 +732,11 @@ The following table includes the query parameter:
 
 |Value|Type|Required|Description|
 |---|---|----|---|
-|**conversationId**|String|Yes|The conversation identifier is available as part of Bot Invoke.|
+|**conversationId**|String|Yes|The conversation identifier is available in the activity context received by your agent.|
 
 ### Examples
 
-`Bot ID` is declared in the manifest and the bot receives a result object.
+The bot app ID is declared in the app manifest, and the agent receives a result object.
 
 > [!NOTE]
 >
@@ -777,43 +744,36 @@ The following table includes the query parameter:
 > * The `externalResourceUrl` width and height parameters must be in pixels. For more information, see [design guidelines](design/designing-apps-in-meetings.md).
 > * The URL is the page, which loads as `<iframe>` in the in-meeting notification. The domain must be in the apps' `validDomains` array in your app manifest.
 
-# [C# SDK v2.1](#tab/dotnet2)
+::: zone pivot="teams-sdk-csharp"
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-proactive-messaging/csharp/proactive-cmd/Program.cs#L178)
+* **C# SDK v2.2**
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-    // Send an in-meeting notification with an external resource URL.
-  // Not supported by the typed 2.1 outbound activity; use the Bot Connector REST API.
-});
-```
+    The typed C# SDK v2.2 outbound activity doesn't expose the `alertInMeeting` and `externalResourceUrl` notification fields used by this example. Use the Bot Connector REST API instead: send an authenticated `POST {serviceUrl}/v3/conversations/{conversationId}/activities` request with a bot access token and the JSON payload in **Request and response** below. Use the incoming activity's `serviceUrl` and conversation ID.
 
-# [C# SDK<2.1(legacy)](#tab/dotnet2-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    // Send an in-meeting notification with an external resource URL.
-    await context.Send(new Activity
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
     {
-        Type = "message",
-        Text = "This is a meeting signal test",
-        ChannelData = new
+        // Send an in-meeting notification with an external resource URL.
+        await context.Send(new Microsoft.Teams.Api.Activities.MessageActivity
         {
-            notification = new
+            Text = "This is a meeting signal test",
+            ChannelData = new Microsoft.Teams.Api.ChannelData
             {
-                alertInMeeting = true,
-                externalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
+                Notification = new Microsoft.Teams.Api.Notification
+                {
+                    AlertInMeeting = true,
+                    ExternalResourceUrl = "https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID"
+                }
             }
-        }
-    }, cancellationToken);
-});
-```
+        }, cancellationToken);
+    });
+    ```
 
-# [TypeScript](#tab/javascript2)
+::: zone-end
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-conversation/nodejs/bots/teamsConversationBot.js#L74)
+::: zone pivot="teams-sdk-typescript"
 
 ```typescript
 app.on('message', async ({ send }) => {
@@ -831,14 +791,40 @@ app.on('message', async ({ send }) => {
 });
 ```
 
-# [JSON](#tab/json2)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.api import ChannelData, MessageActivity, MessageActivityInput, NotificationInfo
+from microsoft_teams.apps import ActivityContext
+
+
+@app.on_message
+async def handle_message(ctx: ActivityContext[MessageActivity]) -> None:
+    # Send an in-meeting notification with an external resource URL.
+    await ctx.send(
+        MessageActivityInput(
+            text="This is a meeting signal test",
+            channel_data=ChannelData(
+                notification=NotificationInfo(
+                    alert_in_meeting=True,
+                    external_resource_url="https://teams.microsoft.com/l/bubble/APP_ID?url=<url>&height=<height>&width=<width>&title=<title>&completionBotId=BOT_APP_ID",
+                )
+            ),
+        )
+    )
+```
+
+::: zone-end
+
+**Request and response**
 
 ```http
 POST /v3/conversations/{conversationId}/activities
 ```
 
 ```json
-// In-meeting notification response
 {
     "type": "message",
     "text": "John Phillips assigned you a weekly todo",
@@ -852,8 +838,6 @@ POST /v3/conversations/{conversationId}/activities
     "replyToId": "1493070356924"
 }
 ```
-
----
 
 | Property name | Description |
 | --- | --- |
@@ -879,7 +863,7 @@ The following table includes the response codes:
 
 ## Targeted meeting notification and app icon badging API
 
-The `targetedMeetingNotification` API allows apps to send targeted in-meeting notifications and shows app icon badging to specific participants in a meeting. Apps send targeted in-meeting notifications and app icon badging based on user action. The API is available through bot API.
+The `targetedMeetingNotification` API allows apps to send targeted in-meeting notifications and shows app icon badging to specific participants in a meeting. Apps send targeted in-meeting notifications and app icon badging based on user action. Your agent calls this API by sending a `POST` request to `/v1/meetings/{meetingId}/notification`.
 
 ### Prerequisite
 
@@ -949,6 +933,8 @@ Following is an example of request payload for targeted in-meeting notification 
 POST /v1/meetings/{meetingId}/notification
 ```
 
+The `channelData.onBehalfOf` property is optional and enables user attribution.
+
 ```json
 {
 
@@ -972,7 +958,7 @@ POST /v1/meetings/{meetingId}/notification
       } 
     ] 
   },
-  "channelData": { // optional if a developer doesn't want to support user attributes.
+  "channelData": {
     "onBehalfOf": [ 
       { 
         "itemid": 0, 
@@ -986,13 +972,13 @@ POST /v1/meetings/{meetingId}/notification
 
 | Property name | Description |
 | --- | --- |
-| `meetingId` | The meeting ID is available through bot invoke and TeamsJS library. |
+| `meetingId` | The meeting ID is available in the activity context received by your agent and through the TeamsJS library. |
 | `type` | `targetedMeetingNotification` |
 | `recipients` | List of user IDs. Get user IDs for meeting participants through [Get participant API](#get-participant-api). Get the entire list of chat roster using [Get members API](../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile). An empty or null recipients list returns 400. |
 | `surface` | A type of surface. The supported surface types are `meetingStage` and `meetingTabIcon`. |
 | `surfaces` | List of surfaces where notifications can be rendered. |
 | `contentType` | Type of content that the targeted in-meeting notification renders. The supported value is `task`. |
-| `content` | [TaskModuleContinueResponse](/dotnet/api/microsoft.bot.schema.teams.taskmodulecontinueresponse?view=botbuilder-dotnet-stable&preserve-view=true) |
+| `content` | [TaskModuleContinueResponse](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/taskmodulecontinueresponse?view=msteams-sdk-ts-latest&preserve-view=true) |
 | `content.value.height` | **Optional**; requested height of the notification. |
 | `content.value.width` | **Optional**; requested width of the notification. |
 | `content.value.title` | **Optional**; title of the notification. |
@@ -1012,7 +998,7 @@ POST /v1/meetings/{meetingId}/notification
 
 The meeting details API enables your app to get a meeting's static metadata. The metadata provides data points that don't change dynamically. The API is available through the Teams SDK. Both private scheduled or recurring meetings and channel scheduled or recurring meetings support API with different RSC permissions respectively.
 
-The meeting details API must have a bot registration and bot ID. To use the meeting details API, you must obtain different RSC permission based on the scope of any meeting, such as private meeting or channel meeting.
+Your agent requires a bot registration and bot app ID to use the meeting details API. To use the meeting details API, you must obtain different RSC permission based on the scope of any meeting, such as private meeting or channel meeting.
 
 **Use `getMeetingDetailsVerbose` for one-to-one calling extensibility**
 
@@ -1042,7 +1028,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
+    "resource": "https://RscPermission"
 },
 "authorization": {
     "permissions": {
@@ -1061,7 +1047,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
+    "resource": "https://RscPermission"
 },
 "authorization": {
     "permissions": {
@@ -1115,7 +1101,7 @@ Use the following example to configure your app manifest's `webApplicationInfo` 
 
 > [!NOTE]
 >
-> * If the `ChannelMeeting.ReadBasic.Group` permission is added to the manifest, the bot receives the meeting start or end events automatically from the channel meetings created in all the teams where the bot is added.
+> * If the `ChannelMeeting.ReadBasic.Group` permission is added to the manifest, the agent receives the meeting start or end events automatically from the channel meetings created in all the teams where the agent is added.
 > * For a one-on-one call `organizer` is the initiator of the chat and for group calls `organizer` is the call initiator. For public channel meetings `organizer` is the person who created the channel post.
 
 ### Query parameter
@@ -1124,50 +1110,56 @@ The following table lists the query parameter:
 
 | Value | Type | Required | Description |
 | --- | --- | --- | --- |
-| **meetingId** | String | Yes | The meeting identifier is available through Bot Invoke and the TeamsJS library. |
+| **meetingId** | String | Yes | The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. |
 
 ### Example
 
-# [C# SDK v2.1](#tab/dotnet)
+::: zone pivot="teams-sdk-csharp"
 
-```csharp
-teams.OnMessage(async (context, cancellationToken) =>
-{
-  var meeting = context.Activity.ChannelData?.Properties.Get<JsonElement>("meeting");
-  var meetingId = meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
-    ? idProp.GetString()
-    : null;
+* **C# SDK v2.2**
 
-    if (meetingId != null)
+    ```csharp
+    teams.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the information for the given meeting id.
-        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.SendAsync(JsonSerializer.Serialize(meetingInfo), cancellationToken);
-    }
-});
-```
+        if (meetingId != null)
+        {
+            // Gets the information for the given meeting id.
+            var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
 
-# [C# SDK<2.1(legacy)](#tab/dotnet-legacy)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.SendAsync(JsonSerializer.Serialize(meetingInfo), cancellationToken);
+        }
+    });
+    ```
 
-```csharp
-app.OnMessage(async (context, cancellationToken) =>
-{
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+* **C# SDK <2.1 (legacy)**
 
-    if (meetingId != null)
+    ```csharp
+    app.OnMessage(async (context, cancellationToken) =>
     {
-        // Gets the information for the given meeting id.
-        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
 
-        // Sends a message activity to the sender of the incoming activity.
-        await context.Send(JsonConvert.SerializeObject(meetingInfo), cancellationToken);
-    }
-});
-```
+        if (meetingId != null)
+        {
+            // Gets the information for the given meeting id.
+            var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
 
-# [TypeScript](#tab/javascript)
+            // Sends a message activity to the sender of the incoming activity.
+            await context.Send(JsonSerializer.Serialize(meetingInfo), cancellationToken);
+        }
+    });
+    ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1183,20 +1175,25 @@ app.on('message', async ({ activity, api, send }) => {
 });
 ```
 
-# [Python](#tab/python)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
 ```python
 @app.on_message
 async def handle_message(ctx: ActivityContext[MessageActivity]):
-    meeting_id = ctx.activity.channel_data.meeting.id
+    channel_data = ctx.activity.channel_data
+    meeting_id = channel_data.meeting.id if channel_data and channel_data.meeting else None
 
     if meeting_id:
         # Gets the information for the given meeting id.
         meeting_info = await ctx.api.meetings.get_by_id(meeting_id)
         await ctx.send(str(meeting_info))
 ```
+
+::: zone-end
 
 **Calling extensibility**:
 
@@ -1292,7 +1289,7 @@ async def handle_message(ctx: ActivityContext[MessageActivity]):
     }
     ```
 
-# [JSON](#tab/json)
+**Request and response**
 
 ```http
 GET /v1/meetings/{meetingId}
@@ -1430,8 +1427,6 @@ The JSON response body for meeting details API is as follows:
     
     ```
 
----
-
 | Property name | Description |
 | --- | --- |
 | **details.id** | The meeting's ID, encoded as a BASE64 string. |
@@ -1471,7 +1466,7 @@ The CART URL includes the following query parameters:
 
 |Value|Type|Required|Description|
 |---|---|----|----|
-|**meetingId**|String|Yes|The meeting identifier is available through Bot Invoke and the TeamsJS library. <br/>For example, meetingid=%7b%22tId%22%3a%2272f234bf-86f1-41af-91ab-2d7cd0321b47%22%2c%22oId%22%3a%22e071f268-4241-47f8-8cf3-fc6b84437f23%22%2c%22thId%22%3a%2219%3ameeting_NzJiMjNkMGQtYzk3NS00ZDI1LWJjN2QtMDgyODVhZmI3NzJj%40thread.v2%22%2c%22mId%22%3a%220%22%7d|
+|**meetingId**|String|Yes|The meeting identifier is available in the activity context received by your agent and through the TeamsJS library. <br/>For example, meetingid=%7b%22tId%22%3a%2272f234bf-86f1-41af-91ab-2d7cd0321b47%22%2c%22oId%22%3a%22e071f268-4241-47f8-8cf3-fc6b84437f23%22%2c%22thId%22%3a%2219%3ameeting_NzJiMjNkMGQtYzk3NS00ZDI1LWJjN2QtMDgyODVhZmI3NzJj%40thread.v2%22%2c%22mId%22%3a%220%22%7d|
 |**token**|String|Yes|Authorization token.<br/> For example, token=04751eac|
 
 #### Example
@@ -1522,9 +1517,9 @@ You can receive real-time meeting events such as meeting start and end or partic
 > [!NOTE]
 > Meeting start and end events are supported for scheduled and channel meetings.
 
-The user can receive real-time meeting events. As soon as any app is associated with a meeting, the actual meeting start and end time are shared with the bot. The actual start and end time of a meeting are different from scheduled start and end time. The meeting details API provides the scheduled start and end time. The event provides the actual start and end time.
+Your agent can receive real-time meeting events. As soon as any app is associated with a meeting, the actual meeting start and end time are shared with the agent. The actual start and end time of a meeting are different from scheduled start and end time. The meeting details API provides the scheduled start and end time. The event provides the actual start and end time.
 
-If the `ChannelMeeting.ReadBasic.Group` and `OnlineMeeting.ReadBasic.Chat` permissions are added in the manifest, the bot automatically starts receiving the meeting start or end events for the scheduled and channel meeting types.
+If the `ChannelMeeting.ReadBasic.Group` and `OnlineMeeting.ReadBasic.Chat` permissions are added in the manifest, the agent automatically starts receiving the meeting start or end events for the scheduled and channel meeting types.
 
 ### Prerequisite
 
@@ -1539,8 +1534,8 @@ Your app manifest must have the `webApplicationInfo` property to receive the mee
 ```json
 "webApplicationInfo": {
     "id": "<bot id>",
-    "resource": "https://RscPermission",
-    }
+    "resource": "https://RscPermission"
+},
 "authorization": {
     "permissions": {
         "resourceSpecific": [
@@ -1584,107 +1579,133 @@ Your app manifest must have the `webApplicationInfo` property to receive the mee
 
 ### Example of getting meeting start or end events
 
-The bot receives the meeting start and meeting end events through the `OnTeamsMeetingStartAsync` and `OnTeamsMeetingEndAsync` handlers. The information related to the meeting event is part of the `MeetingStartEventDetails` object, which includes the metadata fields such as, `meetingType`, `title`, `id`, `joinUrl`, `startTime`, and `EndTime`.
+Use the Teams SDK to register handlers for meeting start and end events:
+
+| Event | C# | TypeScript | Python |
+| --- | --- | --- | --- |
+| Meeting start | `OnMeetingStart` | `app.on('meetingStart', ...)` | `@app.on_meeting_start` |
+| Meeting end | `OnMeetingEnd` | `app.on('meetingEnd', ...)` | `@app.on_meeting_end` |
+
+Read the meeting metadata from `context.Activity.Value` in C#, `activity.value` in TypeScript, or `ctx.activity.value` in Python. The start event includes the actual start time, and the end event includes the actual end time. Both events include the meeting type, title, ID, and join URL, which can be `null`.
+
+In TypeScript, the [meeting start](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingstarteventactivity?view=msteams-sdk-ts-latest&preserve-view=true) and [meeting end](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingendeventactivity?view=msteams-sdk-ts-latest&preserve-view=true) payload properties use PascalCase: `MeetingType`, `Title`, `Id`, `JoinUrl`, and either `StartTime` or `EndTime`. Use these property names rather than camelCase names.
 
 > [!NOTE]
 >
-> * Get meeting ID from `context.Activity.ChannelData`.
-> * Do not use conversation ID as meeting ID.
-> * Do not use meeting ID from meeting events payload `activity.value`.
+> * The examples below get the Teams meeting ID from `channelData.meeting.id` (`context.Activity.ChannelData` in C#).
+> * Meeting start and end events also expose an encoded Teams meeting ID in the payload's `Id` field (`context.Activity.Value.Id` in C#, `activity.value.Id` in TypeScript, and `ctx.activity.value.id` in Python). The linked C# meeting-end sample uses this field for its meeting-details request.
+> * Don't use the conversation ID or the top-level activity ID as the meeting ID. The Microsoft Graph online meeting ID is a separate identifier.
 
 The following examples show how to capture the meeting start and end events:
 
 #### Meeting start event
 
-# [C# SDK v2.1](#tab/dotnet4)
+::: zone pivot="teams-sdk-csharp"
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L34)
+* **C# SDK v2.2**
 
-```csharp
-// Register meeting start handler
-teams.OnMeetingStart(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var card = new AdaptiveCard
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L149)
+
+    ```csharp
+    // Register meeting start handler
+    teams.OnMeetingStart(async (context, cancellationToken) =>
     {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = new List<CardElement>
+        var activity = context.Activity.Value;
+        if (activity is null)
         {
-            new TextBlock("The meeting has started.")
-            {
-                Wrap = true,
-                Weight = TextWeight.Bolder,
-                Size = TextSize.Large
-            },
-            new TextBlock($"**Title:** {activity.Title}")
-            {
-                Wrap = true
-            },
-            new TextBlock($"**Start Time:** {activity.StartTime}")
-            {
-                Wrap = true
-            }
-        },
-        Actions = new List<Microsoft.Teams.Cards.Action>
-        {
-            new OpenUrlAction(activity.JoinUrl)
-            {
-                Title = "Join Meeting"
-            }
+            return;
         }
-    };
 
-    TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-      .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-      .Build();
+        var card = new AdaptiveCard
+        {
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = new List<CardElement>
+            {
+                new TextBlock("The meeting has started.")
+                {
+                    Wrap = true,
+                    Weight = TextWeight.Bolder,
+                    Size = TextSize.Large
+                },
+                new TextBlock($"**Title:** {activity.Title}")
+                {
+                    Wrap = true
+                },
+                new TextBlock($"**Start Time:** {activity.StartTime}")
+                {
+                    Wrap = true
+                }
+            }
+        };
 
-    await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+        if (activity.JoinUrl is Uri joinUrl)
+        {
+            card.Actions = new List<Microsoft.Teams.Cards.Action>
+            {
+                new OpenUrlAction(joinUrl.ToString())
+                {
+                    Title = "Join Meeting"
+                }
+            };
+        }
 
-```
+        TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+          .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+          .Build();
 
-# [C# SDK<2.1(legacy)](#tab/dotnet4-legacy)
+        await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```csharp
-// Register meeting start handler
-teamsApp.OnMeetingStart(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var card = new AdaptiveCard
+    ```
+
+* **C# SDK <2.1 (legacy)**
+
+    ```csharp
+    // Register meeting start handler
+    teamsApp.OnMeetingStart(async (context, cancellationToken) =>
     {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = new List<CardElement>
+        var activity = context.Activity.Value;
+        var card = new AdaptiveCard
         {
-            new TextBlock("The meeting has started.")
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = new List<CardElement>
             {
-                Wrap = true,
-                Weight = TextWeight.Bolder,
-                Size = TextSize.Large
-            },
-            new TextBlock($"**Title:** {activity.Title}")
-            {
-                Wrap = true
-            },
-            new TextBlock($"**Start Time:** {activity.StartTime}")
-            {
-                Wrap = true
+                new TextBlock("The meeting has started.")
+                {
+                    Wrap = true,
+                    Weight = TextWeight.Bolder,
+                    Size = TextSize.Large
+                },
+                new TextBlock($"**Title:** {activity.Title}")
+                {
+                    Wrap = true
+                },
+                new TextBlock($"**Start Time:** {activity.StartTime}")
+                {
+                    Wrap = true
+                }
             }
-        },
-        Actions = new List<Microsoft.Teams.Cards.Action>
+        };
+
+        if (!string.IsNullOrEmpty(activity.JoinUrl))
         {
-            new OpenUrlAction(activity.JoinUrl)
+            card.Actions = new List<Microsoft.Teams.Cards.Action>
             {
-                Title = "Join Meeting"
-            }
+                new OpenUrlAction(activity.JoinUrl)
+                {
+                    Title = "Join Meeting"
+                }
+            };
         }
-    };
 
-    await context.Send(card, cancellationToken);
-});
+        await context.Send(card, cancellationToken);
+    });
 
-```
+    ```
 
-# [TypeScript](#tab/typescript4)
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingstarteventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1694,18 +1715,25 @@ app.on('meetingStart', async ({ activity, send }) => {
 
   const card = new AdaptiveCard(
     new TextBlock('The meeting has started.', { weight: 'Bolder', size: 'Large', wrap: true }),
-    new TextBlock(`**Title:** ${value.title || 'N/A'}`, { wrap: true }),
-    new TextBlock(`**Start Time:** ${value.startTime || 'N/A'}`, { wrap: true })
-  ).withActions(
-    new OpenUrlAction(value.joinUrl, { title: 'Join Meeting' })
+    new TextBlock(`**Title:** ${value.Title}`, { wrap: true }),
+    new TextBlock(`**Start Time:** ${value.StartTime}`, { wrap: true })
   );
+
+  if (value.JoinUrl) {
+    card.withActions(new OpenUrlAction(value.JoinUrl, { title: 'Join Meeting' }));
+  }
   
   await send(card);
 });
 
 ```
 
-# [Python](#tab/python4)
+* `meetingStart` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting starts.
+* `JoinUrl` - Supplies the destination for the join action. Add the action only when this value is present.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -1720,199 +1748,227 @@ async def handle_meeting_start(ctx: ActivityContext[MeetingStartEventActivity]) 
             TextBlock(text=f"**Title:** {value.title}", wrap=True),
             TextBlock(text=f"**Start Time:** {value.start_time}", wrap=True)
         ],
-        actions=[OpenUrlAction(url=value.join_url, title="Join Meeting")],
     )
+    if value.join_url:
+        card.actions = [OpenUrlAction(url=value.join_url, title="Join Meeting")]
+
     await ctx.send(card)
 
 ```
 
----
+::: zone-end
 
 #### Meeting end event
 
-# [C# SDK v2.1](#tab/dotnet5)
+::: zone pivot="teams-sdk-csharp"
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L51)
+* **C# SDK v2.2**
 
-```csharp
-// Register meeting end handler with transcript support
-teams.OnMeetingEnd(async (context, cancellationToken) =>
-{
-    var activity = context.Activity.Value;
-    var meetingId = context.Activity.ChannelData?.Properties.Get("meeting") is JsonElement meeting
-        && meeting.TryGetProperty("id", out var idProp)
-            ? idProp.GetString()
-            : null;
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L187)
 
-    if (meetingId == null)
+    This example uses an authenticated Microsoft Graph SDK v5 client named `graphClient` and the `GetMeetingTranscriptAsync` and `ParseVtt` helpers from the sample. For app-only authentication, configure the `OnlineMeetings.Read.All` and `OnlineMeetingTranscript.Read.All` application permissions and an [application access policy](/graph/cloud-communication-online-meeting-application-access-policy) for the organizer. The example [looks up the Graph online meeting by its join URL](/graph/api/onlinemeeting-get?view=graph-rest-1.0&preserve-view=true) and uses the returned ID to [retrieve transcripts](/graph/api/onlinemeeting-list-transcripts?view=graph-rest-1.0&preserve-view=true).
+
+    ```csharp
+    // Register meeting end handler with transcript support
+    teams.OnMeetingEnd(async (context, cancellationToken) =>
     {
-        return;
-    }
-
-    // Get meeting info from API
-    var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
-
-    // Retrieve the user ID of the organizer for the transcript API
-    var userId = "";
-    if (meetingInfo?.Organizer != null)
-    {
-        userId = meetingInfo.Organizer.AadObjectId ?? "";
-    }
-
-    // Get MS Graph Resource ID from meeting details
-    var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
-
-    // Wait 30 seconds for the transcript to become available
-    await Task.Delay(30000);
-    
-    // Retrieve transcript
-    var transcript = "";
-    if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
-    {
-        var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
-        if (!string.IsNullOrEmpty(vttTranscript))
+        var activity = context.Activity.Value;
+        if (activity is null)
         {
-            transcript = ParseVtt(vttTranscript);
+            return;
         }
-    }
 
-    // Build card body with transcript
-    var cardBody = new List<CardElement>
-    {
-        new TextBlock("The meeting has ended.")
+        var meetingId = context.Activity.ChannelData?.Meeting?.Id;
+
+        if (meetingId == null)
         {
-            Wrap = true,
-            Weight = TextWeight.Bolder,
-            Size = TextSize.Large
-        },
-        new TextBlock($"**End Time:** {activity.EndTime}")
-        {
-            Wrap = true
-        },
-        new TextBlock("**Transcript:**")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder
+            return;
         }
-    };
 
-    // Add transcript lines or fallback message
-    if (!string.IsNullOrEmpty(transcript))
-    {
-        var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        foreach (var line in transcriptLines)
+        // Get meeting info from API
+        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
+
+        // Retrieve the user ID of the organizer for the transcript API
+        var userId = TeamsChannelAccount.FromChannelAccount(meetingInfo?.Organizer)?.AadObjectId;
+
+        // Resolve the Graph online meeting ID from the join URL
+        var joinUrl = (activity.JoinUrl ?? meetingInfo?.Details?.JoinUrl)?.ToString();
+        string? msGraphResourceId = null;
+        if (!string.IsNullOrEmpty(joinUrl) && !string.IsNullOrEmpty(userId))
         {
-            if (!string.IsNullOrWhiteSpace(line))
+            var escapedJoinUrl = joinUrl.Replace("'", "''", StringComparison.Ordinal);
+            var meetings = await graphClient.Users[userId].OnlineMeetings.GetAsync(config =>
             {
-                cardBody.Add(new TextBlock(line) { Wrap = true });
+                config.QueryParameters.Filter = $"JoinWebUrl eq '{escapedJoinUrl}'";
+            }, cancellationToken);
+
+            msGraphResourceId = meetings?.Value?.FirstOrDefault()?.Id;
+        }
+
+        // Wait 30 seconds for the transcript to become available
+        await Task.Delay(30000, cancellationToken);
+
+        // Retrieve transcript
+        var transcript = "";
+        if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
+        {
+            var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
+            if (!string.IsNullOrEmpty(vttTranscript))
+            {
+                transcript = ParseVtt(vttTranscript);
             }
         }
-    }
-    else
-    {
-        cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
-    }
 
-    var card = new AdaptiveCard
-    {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = cardBody
-    };
-
-    TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-      .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-      .Build();
-
-    await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
-
-```
-
-# [C# SDK<2.1(legacy)](#tab/dotnet5-legacy)
-
-```csharp
-// Register meeting end handler with transcript support
-teamsApp.OnMeetingEnd(async context =>
-{
-    var activity = context.Activity.Value;
-    var meetingId = context.Activity.ChannelData?.Meeting?.Id;
-    
-    // Get meeting info from API
-    var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId);
-
-    // Retrieve the user ID of the organizer for the transcript API
-    var userId = "";
-    if (meetingInfo?.Organizer != null)
-    {
-        userId = meetingInfo.Organizer.AadObjectId ?? "";
-    }
-
-    // Get MS Graph Resource ID from meeting details
-    var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
-
-    // Wait 30 seconds for the transcript to become available
-    await Task.Delay(30000);
-    
-    // Retrieve transcript
-    var transcript = "";
-    if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
-    {
-        var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
-        if (!string.IsNullOrEmpty(vttTranscript))
+        // Build card body with transcript
+        var cardBody = new List<CardElement>
         {
-            transcript = ParseVtt(vttTranscript);
-        }
-    }
-
-    // Build card body with transcript
-    var cardBody = new List<CardElement>
-    {
-        new TextBlock("The meeting has ended.")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder,
-            Size = TextSize.Large
-        },
-        new TextBlock($"**End Time:** {activity.EndTime}")
-        {
-            Wrap = true
-        },
-        new TextBlock("**Transcript:**")
-        {
-            Wrap = true,
-            Weight = TextWeight.Bolder
-        }
-    };
-
-    // Add transcript lines or fallback message
-    if (!string.IsNullOrEmpty(transcript))
-    {
-        var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-        foreach (var line in transcriptLines)
-        {
-            if (!string.IsNullOrWhiteSpace(line))
+            new TextBlock("The meeting has ended.")
             {
-                cardBody.Add(new TextBlock(line) { Wrap = true });
+                Wrap = true,
+                Weight = TextWeight.Bolder,
+                Size = TextSize.Large
+            },
+            new TextBlock($"**End Time:** {activity.EndTime}")
+            {
+                Wrap = true
+            },
+            new TextBlock("**Transcript:**")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder
+            }
+        };
+
+        // Add transcript lines or fallback message
+        if (!string.IsNullOrEmpty(transcript))
+        {
+            var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var line in transcriptLines)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    cardBody.Add(new TextBlock(line) { Wrap = true });
+                }
             }
         }
-    }
-    else
+        else
+        {
+            cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
+        }
+
+        var card = new AdaptiveCard
+        {
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = cardBody
+        };
+
+        TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+          .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+          .Build();
+
+        await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
+
+    ```
+
+* **C# SDK <2.1 (legacy)**
+
+    ```csharp
+    // Register meeting end handler with transcript support
+    teamsApp.OnMeetingEnd(async (context, cancellationToken) =>
     {
-        cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
-    }
+        var activity = context.Activity.Value;
+        var channelData = context.Activity.ChannelData;
+        var meetingId = channelData != null
+            && channelData.Properties.TryGetValue("meeting", out var meeting)
+            && meeting is JsonElement m && m.TryGetProperty("id", out var idProp)
+                ? idProp.GetString()
+                : null;
 
-    var card = new AdaptiveCard
-    {
-        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-        Body = cardBody
-    };
+        if (string.IsNullOrEmpty(meetingId))
+        {
+            context.Log.Error("Meeting end event received without a valid meeting ID.");
+            return;
+        }
 
-    await context.Send(card);
-});
+        // Get meeting info from API
+        var meetingInfo = await context.Api.Meetings.GetByIdAsync(meetingId, cancellationToken);
 
-```
+        // Retrieve the user ID of the organizer for the transcript API
+        var userId = "";
+        if (meetingInfo?.Organizer != null)
+        {
+            userId = meetingInfo.Organizer.AadObjectId ?? "";
+        }
 
-# [TypeScript](#tab/typescript5)
+        // Get MS Graph Resource ID from meeting details
+        var msGraphResourceId = meetingInfo?.Details?.MSGraphResourceId;
+
+        // Wait 30 seconds for the transcript to become available
+        await Task.Delay(30000, cancellationToken);
+
+        // Retrieve transcript
+        var transcript = "";
+        if (!string.IsNullOrEmpty(msGraphResourceId) && !string.IsNullOrEmpty(userId))
+        {
+            var vttTranscript = await GetMeetingTranscriptAsync(msGraphResourceId, userId);
+            if (!string.IsNullOrEmpty(vttTranscript))
+            {
+                transcript = ParseVtt(vttTranscript);
+            }
+        }
+
+        // Build card body with transcript
+        var cardBody = new List<CardElement>
+        {
+            new TextBlock("The meeting has ended.")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder,
+                Size = TextSize.Large
+            },
+            new TextBlock($"**End Time:** {activity.EndTime}")
+            {
+                Wrap = true
+            },
+            new TextBlock("**Transcript:**")
+            {
+                Wrap = true,
+                Weight = TextWeight.Bolder
+            }
+        };
+
+        // Add transcript lines or fallback message
+        if (!string.IsNullOrEmpty(transcript))
+        {
+            var transcriptLines = transcript.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var line in transcriptLines)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    cardBody.Add(new TextBlock(line) { Wrap = true });
+                }
+            }
+        }
+        else
+        {
+            cardBody.Add(new TextBlock("Transcript not available for this meeting.") { Wrap = true });
+        }
+
+        var card = new AdaptiveCard
+        {
+            Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+            Body = cardBody
+        };
+
+        await context.Send(card, cancellationToken);
+    });
+
+    ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingendeventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -1939,7 +1995,7 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
   await new Promise(resolve => setTimeout(resolve, 30000));
 
   let transcript = '';
-  if (msGraphResourceId) {
+  if (msGraphResourceId && userId) {
     for (let attempt = 1; attempt <= 3; attempt++) {
       const vttTranscript = await getMeetingTranscript(msGraphResourceId, userId);
       if (vttTranscript) {
@@ -1959,7 +2015,7 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 
   const card = new AdaptiveCard(
     new TextBlock('The meeting has ended.', { weight: 'Bolder', size: 'Large', wrap: true }),
-    new TextBlock(`**End Time:** ${value.endTime}`, { wrap: true }),
+    new TextBlock(`**End Time:** ${value.EndTime}`, { wrap: true }),
     new TextBlock('**Transcript:**', { weight: 'Bolder', wrap: true }),
     ...transcriptBlocks
   );
@@ -1969,7 +2025,12 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 
 ```
 
-# [Python](#tab/python5)
+* `meetingEnd` - Selects the event that runs this handler. Register it with `app.on` to respond when the meeting ends.
+* `meetingId` - Identifies the Teams meeting for the details request. This example reads it from `activity.channelData?.meeting?.id`; the meeting-end event payload also exposes it as `value.Id`.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -1977,8 +2038,18 @@ app.on('meetingEnd', async ({ activity, api, send }) => {
 @app.on_meeting_end
 async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> None:
     value = ctx.activity.value
-    meeting_id = ctx.activity.channel_data.meeting.id
-    ms_graph_resource_id = getattr(ctx.activity.channel_data.meeting.details, 'ms_graph_resource_id', None)
+    channel_data = ctx.activity.channel_data
+    channel_meeting = channel_data.meeting if channel_data else None
+    meeting_id = (channel_meeting.id if channel_meeting else None) or value.id
+    if not meeting_id:
+        ctx.logger.error("Meeting end event received without a valid meeting ID.")
+        return
+
+    ms_graph_resource_id = (
+        channel_meeting.details.ms_graph_resource_id
+        if channel_meeting and channel_meeting.details
+        else None
+    )
     meeting_info = await ctx.api.meetings.get_by_id(meeting_id)
 
     # Retrieve the user ID of the organizer for the transcript API
@@ -1993,7 +2064,7 @@ async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> N
     await asyncio.sleep(30)
 
     transcript = ''
-    if ms_graph_resource_id:
+    if ms_graph_resource_id and user_id:
         for attempt in range(1, 4):
             vtt_transcript = await get_meeting_transcript(ms_graph_resource_id, user_id)
             if vtt_transcript:
@@ -2019,7 +2090,7 @@ async def handle_meeting_end(ctx: ActivityContext[MeetingEndEventActivity]) -> N
 
 ```
 
----
+::: zone-end
 
 ### Example of meeting start event payload
 
@@ -2130,16 +2201,16 @@ The following code provides an example of meeting end event payload:
 
 ### Receive meeting participant events
 
-Your bot can receive real-time meeting events such as participant join and leave events. A bot can receive the participant events only if subscribed to these events in Developer Portal.
+Your agent can receive real-time meeting events such as participant join and leave events. An agent can receive these participant events only if it subscribes to them in Developer Portal.
 
 > [!NOTE]
 >
 > * Participant events are supported only for scheduled meetings.
-> * For a bot to receive participant events, ensure that you add the bot to the meeting before a participant joins or leaves the meeting.
+> * To receive participant events, add your agent to the meeting before a participant joins or leaves the meeting.
 
 To subscribe to participant events, follow these steps:
 
-1. In [Developer Portal](https://dev.teams.microsoft.com/) open your bot app or import an existing app.
+1. In [Developer Portal](https://dev.teams.microsoft.com/) open your agent's app or import an existing app.
 1. In the **Meeting event subscriptions** section, select the events:
     * Participant join
     * Participant leave
@@ -2152,75 +2223,84 @@ To subscribe to participant events, follow these steps:
 
 The following examples show how to capture the participant join and leave events:
 
+| Event | C# | TypeScript | Python |
+| --- | --- | --- | --- |
+| Participant join | `OnMeetingJoin` | `app.on('meetingParticipantJoin', ...)` | `@app.on_meeting_participant_join` |
+| Participant leave | `OnMeetingLeave` | `app.on('meetingParticipantLeave', ...)` | `@app.on_meeting_participant_leave` |
+
 #### Participant join event
 
-# [C# SDK v2.1](#tab/dotnet6)
+::: zone pivot="teams-sdk-csharp"
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L35)
+* **C# SDK v2.2**
 
-```csharp
-// Register meeting participant join handler
-teams.OnMeetingJoin(async (context, cancellationToken) =>
-{
-  var activity = context.Activity.Value;
-  if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L124)
 
-  var member = activity.Members[0].User.Name;
-  var role = activity.Members[0].Meeting?.Role ?? "a participant";
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant join handler
+    teams.OnMeetingJoin(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has joined the meeting as {role}.")
+      var activity = context.Activity.Value;
+      if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
+
+      var member = activity.Members[0].User.Name;
+      var role = activity.Members[0].Meeting?.Role ?? "a participant";
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has joined the meeting as {role}.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-    .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-    .Build();
+      TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+        .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+        .Build();
 
-  await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+      await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```
+    ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet6-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-// Register meeting participant join handler
-teamsApp.OnMeetingJoin(async context =>
-{
-  var activity = context.Activity.Value;
-  if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
-
-  var member = activity.Members[0].User.Name;
-  var role = activity.Members[0].Meeting?.Role ?? "a participant";
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant join handler
+    teamsApp.OnMeetingJoin(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has joined the meeting as {role}.")
+      var activity = context.Activity.Value;
+      if (string.IsNullOrEmpty(activity.Members[0].User?.AadObjectId)) return;
+
+      var member = activity.Members[0].User.Name;
+      var role = activity.Members[0].Meeting?.Role ?? "a participant";
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has joined the meeting as {role}.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  await context.Send(card);
-});
+      await context.Send(card, cancellationToken);
+    });
 
-```
+    ```
 
-# [TypeScript](#tab/typescript6)
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingparticipantjoineventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -2229,7 +2309,7 @@ app.on('meetingParticipantJoin', async ({ activity, send }) => {
   const meetingData = activity.value;
   const participant = meetingData.members[0];
 
-  // Skip bot's own join event (no aadObjectId)
+  // Skip the agent's own join event (no aadObjectId).
   if (!participant.user?.aadObjectId) return;
 
   const member = participant.user.name || 'A participant';
@@ -2247,7 +2327,9 @@ app.on('meetingParticipantJoin', async ({ activity, send }) => {
 
 ```
 
-# [Python](#tab/python6)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -2257,7 +2339,7 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
   meeting_data = ctx.activity.value
   participant = meeting_data.members[0]
 
-  # Skip bot's own join event if no aadObjectId is present.
+  # Skip the agent's own join event if no aadObjectId is present.
   if not getattr(participant.user, "aad_object_id", None):
     return
 
@@ -2278,71 +2360,75 @@ async def handle_meeting_participant_join(ctx: ActivityContext[MeetingParticipan
 
 ```
 
----
+::: zone-end
 
 #### Participant leave event
 
-# [C# SDK v2.1](#tab/dotnet7)
+::: zone pivot="teams-sdk-csharp"
 
-* [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/meetings-events/csharp/MeetingEvents/Bots/ActivityBot.cs#L48)
+* **C# SDK v2.2**
 
-```csharp
-// Register meeting participant leave handler
-teams.OnMeetingLeave(async (context, cancellationToken) =>
-{
-  var activity = context.Activity.Value;
-  var member = activity.Members[0].User.Name;
+    * [Sample code reference](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings/Program.cs#L269)
 
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant leave handler
+    teams.OnMeetingLeave(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has left the meeting.")
+      var activity = context.Activity.Value;
+      var member = activity.Members[0].User.Name;
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has left the meeting.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
-    .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
-    .Build();
+      TeamsAttachment attachment = TeamsAttachment.CreateBuilder()
+        .WithAdaptiveCard(JsonSerializer.SerializeToElement(card))
+        .Build();
 
-  await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
-});
+      await context.SendAsync(new MessageActivityInput().AddAttachment(attachment), cancellationToken);
+    });
 
-```
+    ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet7-legacy)
+* **C# SDK <2.1 (legacy)**
 
-```csharp
-// Register meeting participant leave handler
-teamsApp.OnMeetingLeave(async context =>
-{
-  var activity = context.Activity.Value;
-  var member = activity.Members[0].User.Name;
-
-  var card = new AdaptiveCard
-  {
-    Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
-    Body = new List<CardElement>
+    ```csharp
+    // Register meeting participant leave handler
+    teamsApp.OnMeetingLeave(async (context, cancellationToken) =>
     {
-      new TextBlock($"{member} has left the meeting.")
+      var activity = context.Activity.Value;
+      var member = activity.Members[0].User.Name;
+
+      var card = new AdaptiveCard
       {
-        Wrap = true,
-        Weight = TextWeight.Bolder
-      }
-    }
-  };
+        Schema = "http://adaptivecards.io/schemas/adaptive-card.json",
+        Body = new List<CardElement>
+        {
+          new TextBlock($"{member} has left the meeting.")
+          {
+            Wrap = true,
+            Weight = TextWeight.Bolder
+          }
+        }
+      };
 
-  await context.Send(card);
-});
+      await context.Send(card, cancellationToken);
+    });
 
-```
+    ```
 
-# [TypeScript](#tab/typescript7)
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 * [SDK reference](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/imeetingparticipantleaveeventactivity?view=msteams-sdk-ts-latest&preserve-view=true)
 
@@ -2351,7 +2437,7 @@ app.on('meetingParticipantLeave', async ({ activity, send }) => {
   const meetingData = activity.value;
   const participant = meetingData.members[0];
 
-  // Skip bot's own leave event (no aadObjectId)
+  // Skip the agent's own leave event (no aadObjectId).
   if (!participant.user?.aadObjectId) return;
 
   const member = participant.user.name || 'A participant';
@@ -2368,7 +2454,9 @@ app.on('meetingParticipantLeave', async ({ activity, send }) => {
 
 ```
 
-# [Python](#tab/python7)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 * [SDK reference](/python/api/microsoft-teams-api/microsoft_teams.api?view=msteams-sdk-python-latest&preserve-view=true)
 
@@ -2392,13 +2480,15 @@ async def handle_meeting_participant_leave(ctx: ActivityContext[MeetingParticipa
 
 ```
 
----
+::: zone-end
 
 Following are the examples of the participant join and leave event payloads:
 
 # [Participant join event](#tab/participant-join-event1)
 
 The following is an example of the participant join event payload:
+
+The participant's `role` can be `Attendee`, `Organizer`, or `Presenter`.
 
 ```json
 { 
@@ -2431,9 +2521,9 @@ The following is an example of the participant join event payload:
         },   
         "meeting": { 
             "inMeeting": true, 
-            "role": "Organizer" //Attendee, Organizer, Presenter 
-        },  
-        }], 
+            "role": "Organizer"
+        }
+        }]
     }, 
     "channelData": { 
         "tenant": { 
@@ -2481,8 +2571,8 @@ The following is an example of the participant leave event payload:
         },   
         "meeting": { 
             "inMeeting": false
-        },  
-       }], 
+        }
+       }]
     }, 
     "channelData": { 
         "tenant": { 
@@ -2499,19 +2589,45 @@ The following is an example of the participant leave event payload:
 
 ## Code sample
 
-| Sample name | Description | .NET | Node.js | Manifest |
-| ---------------- | ----------------- | -------------- | -------------- | ------ |
-| Meetings extensibility | Teams meeting extensibility sample for passing tokens. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/csharp/demo-manifest/meetings-token-app.zip) |
-| In-meeting notification | Demonstrates how to implement in-meeting notification using bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/meetings-notification/csharp/demo-manifest/meetings-notification.zip) |
-| Meeting side panel | Teams meeting extensibility sample for interacting with the side panel in-meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/nodejs) | |
-| Details Tab in Meeting | This sample app shows Teams meeting extensibility feature where user can create a poll, and members can answer the poll in meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/csharp/demo-manifest/meetings-details-tab.zip) |
-| Meeting Events Sample | This sample shows real-time Teams meeting events using bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/nodejs/bot-meetings) | NA |
-| Meeting Recruitment Sample | This sample app shows a meeting experience for recruitment scenario using Apps In Meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/csharp/demo-manifest/Meeting-Recruitment-App.zip) |
+::: zone pivot="teams-sdk-csharp"
+
+| Sample name | Description | .NET |
+| --- | --- | --- |
+| Meetings extensibility | Demonstrates how to pass tokens using Teams meeting extensibility. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/csharp) |
+| Meeting side panel | Demonstrates how to interact with the side panel during a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/csharp) |
+| Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/csharp) |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/dotnet/bot-meetings) |
+| Meeting recruitment sample | Demonstrates a meeting experience for a recruitment scenario using apps in Teams meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/csharp) |
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
+
+| Sample name | Description | Node.js |
+| --- | --- | --- |
+| Meetings extensibility | Demonstrates how to pass tokens using Teams meeting extensibility. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-token-app/nodejs) |
+| Meeting side panel | Demonstrates how to interact with the side panel during a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-sidepanel/nodejs) |
+| Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/nodejs) |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/nodejs/bot-meetings) |
+| Meeting recruitment sample | Demonstrates a meeting experience for a recruitment scenario using apps in Teams meetings. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meeting-recruitment-app/nodejs) |
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+**Python samples**
+
+| Sample name | Description | Python |
+| --- | --- | --- |
+| Details tab in a meeting | Demonstrates Teams meeting extensibility with an app where a user can create a poll and members can respond to it in a meeting. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsJS/meetings-details-tab/python) |
+| Meeting events sample | Demonstrates real-time Teams meeting events using an agent. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-meetings/python/bot-meetings) |
+
+::: zone-end
 
 ## See also
 
-* [Teams SDK overview](/microsoftteams/platform/teams-sdk/teams/overview)
-* [Teams SDK Meeting Events](/microsoftteams/platform/teams-sdk/in-depth-guides/meeting-events)
+* [Teams SDK overview](../teams-sdk-overview.md)
+* [Receive real-time Teams meeting events](#receive-real-time-teams-meeting-events)
 * [Teams SDK API Client](/microsoftteams/platform/teams-sdk/essentials/api)
 * [Teams authentication flow for tabs](../tabs/how-to/authentication/auth-flow-tab.md)
 * [Apps for Teams meetings](teams-apps-in-meetings.md)
