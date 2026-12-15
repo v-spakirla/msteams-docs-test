@@ -6,6 +6,7 @@ ms.owner: nickwalk
 ms.author: nickwalk
 ms.localizationpriority: high
 ms.date: 12/15/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Proactive messages
@@ -94,13 +95,25 @@ After you get the appropriate address information, you can send your message.
 
 Use the app-level send method with the stored conversation ID and your message. Conversation-creation parameters aren't required to send to an existing destination.
 
-| Language | Teams SDK method | Reference |
-| --- | --- | --- |
-| C# | `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` | [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest) |
-| TypeScript | `app.send(conversationId, message)` on an app configured for the destination | [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest) |
-| Python | `app.send(conversation_id, message, service_url=service_url)` | [Teams SDK for Python reference](/python/api/msteams-sdk-python/) |
+::: zone pivot="teams-sdk-csharp"
 
-For destination-specific routing, pass the stored URL to the .NET or Python send method. In TypeScript, configure the app's `serviceUrl` for the destination and use a separate app instance for a different URL. Don't assume that a previous activity configured the destination. See the [samples](#samples) section or the complete applications in [code samples](#code-samples).
+Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass the stored service URL for destination-specific routing. For more information, see [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
+
+Use `app.send(conversationId, message)` on an app configured for the destination. Set the app's `serviceUrl` and use a separate app instance for a different URL. For more information, see [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Use `app.send(conversation_id, message, service_url=service_url)` and pass the stored service URL for destination-specific routing. For more information, see the [Teams SDK for Python reference](/python/api/msteams-sdk-python/).
+
+::: zone-end
+
+Don't assume that a previous activity configured the destination. See the [samples](#samples) section or the complete applications in [code samples](#code-samples).
 
 To continue an existing discussion in a channel or in a chat that supports threading, send a reply in that discussion’s thread. Otherwise, send a new top-level message. For detailed implementation guidance, see [Use threads in channels and one-on-one agent chats](agent-chat-threads.md).
 
@@ -189,9 +202,23 @@ See [install apps for users](/graph/api/userteamwork-post-installedapps) in the 
 
 For Teams SDK applications, configure [agent runtime authentication](../../../agents-in-teams/configure-agent-runtime-authentication.md). Use the SDK conversation-creation APIs:
 
-- In .NET, use [ConversationClient.CreateConversationAsync](/dotnet/api/microsoft.teams.core.conversationclient.createconversationasync?view=msteams-sdk-dotnet-latest) with [ConversationParameters](/dotnet/api/microsoft.teams.core.conversationparameters?view=msteams-sdk-dotnet-latest).
-- In TypeScript, use [ConversationClient.create](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest) with [CreateConversationParams](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/createconversationparams?view=msteams-sdk-ts-latest).
-- For Python, see the [Teams SDK for Python reference](/python/api/msteams-sdk-python/) and [API client guidance](../../../concepts/sdk-teams-api-client.md).
+::: zone pivot="teams-sdk-csharp"
+
+Use [ConversationClient.CreateConversationAsync](/dotnet/api/microsoft.teams.core.conversationclient.createconversationasync?view=msteams-sdk-dotnet-latest) with [ConversationParameters](/dotnet/api/microsoft.teams.core.conversationparameters?view=msteams-sdk-dotnet-latest).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
+
+Use [ConversationClient.create](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest) with [CreateConversationParams](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/createconversationparams?view=msteams-sdk-ts-latest).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+See the [Teams SDK for Python reference](/python/api/msteams-sdk-python/) and [API client guidance](../../../concepts/sdk-teams-api-client.md).
+
+::: zone-end
 
 For channel-specific destination and thread guidance, see [Channel and group chat conversations](channel-and-group-conversations.md) and [Use threads in channels and one-on-one agent chats](agent-chat-threads.md).
 
@@ -228,101 +255,105 @@ The following examples show destination storage and proactive sends in an initia
 
 Call the proactive send function from your application's background worker or scheduler after the installation handler stores the destination. Scheduling infrastructure isn't part of the Teams SDK. Replace the in-memory storage with persistent storage in production. These examples apply to personal installations; store destinations by conversation when your app also supports group chats or teams.
 
-# [C# SDK v2.1](#tab/dotnet)
+::: zone pivot="teams-sdk-csharp"
 
-```csharp
-using System.Collections.Concurrent;
-using Microsoft.Teams.Apps;
+- **C# SDK v2.1**
 
-var conversations = new ConcurrentDictionary<string, (string ConversationId, Uri? ServiceUrl)>();
+  ```csharp
+  using System.Collections.Concurrent;
+  using Microsoft.Teams.Apps;
 
-teams.OnInstall(async (context, cancellationToken) =>
-{
-    var userId = context.Activity.From?.AadObjectId
-        ?? throw new InvalidOperationException("The installation activity has no user object ID.");
-    var conversationId = context.Activity.Conversation?.Id
-        ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
-    conversations[userId] = (conversationId, context.Activity.ServiceUrl);
-    if (context.Activity.ChannelData?.Settings?.Properties
-        .TryGetValue("backgroundInstall", out var backgroundInstall) == true
-        && backgroundInstall is System.Text.Json.JsonElement
-        {
-            ValueKind: System.Text.Json.JsonValueKind.True
-        })
-    {
-        return;
-    }
+  var conversations = new ConcurrentDictionary<string, (string ConversationId, Uri? ServiceUrl)>();
 
-    await context.SendAsync("Thanks for installing. Your notifications will appear here.", cancellationToken);
-});
+  teams.OnInstall(async (context, cancellationToken) =>
+  {
+      var userId = context.Activity.From?.AadObjectId
+          ?? throw new InvalidOperationException("The installation activity has no user object ID.");
+      var conversationId = context.Activity.Conversation?.Id
+          ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
+      conversations[userId] = (conversationId, context.Activity.ServiceUrl);
+      if (context.Activity.ChannelData?.Settings?.Properties
+          .TryGetValue("backgroundInstall", out var backgroundInstall) == true
+          && backgroundInstall is System.Text.Json.JsonElement
+          {
+              ValueKind: System.Text.Json.JsonValueKind.True
+          })
+      {
+          return;
+      }
 
-async Task SendProactiveAsync(string userId)
-{
-    if (!conversations.TryGetValue(userId, out var conversation))
-    {
-        throw new InvalidOperationException("No stored destination exists for this user.");
-    }
+      await context.SendAsync("Thanks for installing. Your notifications will appear here.", cancellationToken);
+  });
 
-    await teams.SendAsync(
-        conversation.ConversationId,
-        "Your requested reminder is ready.",
-        serviceUrl: conversation.ServiceUrl);
-}
-```
+  async Task SendProactiveAsync(string userId)
+  {
+      if (!conversations.TryGetValue(userId, out var conversation))
+      {
+          throw new InvalidOperationException("No stored destination exists for this user.");
+      }
 
-- `userId` identifies the personal destination in your storage. Pass the stored Microsoft Entra object ID from your background worker.
-- `serviceUrl` routes the send to the stored endpoint. Set it to `context.Activity.ServiceUrl` from the installation activity.
-- `backgroundInstall` distinguishes an automatic installation from user-driven onboarding. Store the destination but skip the welcome message when its value is `true`.
+      await teams.SendAsync(
+          conversation.ConversationId,
+          "Your requested reminder is ready.",
+          serviceUrl: conversation.ServiceUrl);
+  }
+  ```
 
-# [C# SDK<2.1(legacy)](#tab/dotnet-legacy)
+  - `userId` identifies the personal destination in your storage. Pass the stored Microsoft Entra object ID from your background worker.
+  - `serviceUrl` routes the send to the stored endpoint. Set it to `context.Activity.ServiceUrl` from the installation activity.
+  - `backgroundInstall` distinguishes an automatic installation from user-driven onboarding. Store the destination but skip the welcome message when its value is `true`.
 
-This example uses Teams SDK for .NET 2.0.8 and its earlier `Send` method. This version represents service URLs as strings. Use the current C# tab for the `SendAsync` pattern.
+- **C# SDK &lt;2.1 (legacy)**
 
-```csharp
-using System.Collections.Concurrent;
-using Microsoft.Teams.Apps.Activities;
+  This example uses Teams SDK for .NET 2.0.8 and its earlier `Send` method. This version represents service URLs as strings. Use the C# SDK v2.1 example for the `SendAsync` pattern.
 
-var conversations = new ConcurrentDictionary<string, (string ConversationId, string? ServiceUrl)>();
+  ```csharp
+  using System.Collections.Concurrent;
+  using Microsoft.Teams.Apps.Activities;
 
-teams.OnInstall(async (context, cancellationToken) =>
-{
-    var userId = context.Activity.From?.AadObjectId
-        ?? throw new InvalidOperationException("The installation activity has no user object ID.");
-    var conversationId = context.Activity.Conversation?.Id
-        ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
-    conversations[userId] = (conversationId, context.Activity.ServiceUrl);
-    if (context.Activity.ChannelData?.Settings?.Properties
-        .TryGetValue("backgroundInstall", out var backgroundInstall) == true
-        && backgroundInstall is System.Text.Json.JsonElement
-        {
-            ValueKind: System.Text.Json.JsonValueKind.True
-        })
-    {
-        return;
-    }
+  var conversations = new ConcurrentDictionary<string, (string ConversationId, string? ServiceUrl)>();
 
-    await context.Send("Thanks for installing. Your notifications will appear here.", cancellationToken);
-});
+  teams.OnInstall(async (context, cancellationToken) =>
+  {
+      var userId = context.Activity.From?.AadObjectId
+          ?? throw new InvalidOperationException("The installation activity has no user object ID.");
+      var conversationId = context.Activity.Conversation?.Id
+          ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
+      conversations[userId] = (conversationId, context.Activity.ServiceUrl);
+      if (context.Activity.ChannelData?.Settings?.Properties
+          .TryGetValue("backgroundInstall", out var backgroundInstall) == true
+          && backgroundInstall is System.Text.Json.JsonElement
+          {
+              ValueKind: System.Text.Json.JsonValueKind.True
+          })
+      {
+          return;
+      }
 
-async Task SendProactiveAsync(string userId)
-{
-    if (!conversations.TryGetValue(userId, out var conversation))
-    {
-        throw new InvalidOperationException("No stored destination exists for this user.");
-    }
+      await context.Send("Thanks for installing. Your notifications will appear here.", cancellationToken);
+  });
 
-    await teams.Send(
-        conversation.ConversationId,
-        "Your requested reminder is ready.",
-        serviceUrl: conversation.ServiceUrl);
-}
-```
+  async Task SendProactiveAsync(string userId)
+  {
+      if (!conversations.TryGetValue(userId, out var conversation))
+      {
+          throw new InvalidOperationException("No stored destination exists for this user.");
+      }
 
-- `conversationId` selects the destination saved during installation. Pass this value to the app-level `Send` method from your background worker.
-- `serviceUrl` routes the send to the stored endpoint. Pass the saved string URL for this legacy SDK version.
-- `backgroundInstall` controls whether the welcome message is sent. Skip onboarding when its value is `true`, but retain the destination.
+      await teams.Send(
+          conversation.ConversationId,
+          "Your requested reminder is ready.",
+          serviceUrl: conversation.ServiceUrl);
+  }
+  ```
 
-# [TypeScript](#tab/typescript)
+  - `conversationId` selects the destination saved during installation. Pass this value to the app-level `Send` method from your background worker.
+  - `serviceUrl` routes the send to the stored endpoint. Pass the saved string URL for this legacy SDK version.
+  - `backgroundInstall` controls whether the welcome message is sent. Skip onboarding when its value is `true`, but retain the destination.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
 
 ```typescript
 import { App } from "@microsoft/teams.apps";
@@ -372,7 +403,9 @@ async function sendProactiveNotification(userId: string) {
 
 The sender reads runtime credentials from environment variables, as described in [agent runtime authentication](../../../agents-in-teams/configure-agent-runtime-authentication.md). If your app configures credentials or a sovereign cloud in code, supply the same configuration to the sender. Initialize the sender without starting another HTTP listener. In production, reuse an initialized sender for destinations with the same service URL.
 
-# [Python](#tab/python)
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
 
 ```python
 from microsoft_teams.api import InstalledActivity, MessageActivityInput
@@ -405,7 +438,7 @@ async def send_proactive_notification(user_id: str) -> None:
 - `service_url` routes the send to the saved endpoint. Set it to the URL captured with the conversation ID.
 - `backgroundInstall` is read from the settings model's extra properties. Skip the welcome message when its value is `True`.
 
-# [JSON](#tab/json)
+::: zone-end
 
 The following REST request creates a personal conversation. Unlike the SDK send examples, this operation obtains a conversation ID before you send further messages. Use a bearer token as described in [Examples](#examples).
 
@@ -443,8 +476,6 @@ You must supply the user ID and the tenant ID. If the call succeeds, the API ret
 - `members[].id` identifies the user who receives the personal conversation. Set it to the user's Teams ID or Microsoft Entra object ID.
 - `channelData.tenant.id` identifies the tenant for the personal conversation. Set it to the tenant ID captured from an incoming activity.
 - `id` in the response identifies the resulting personal conversation. Store it for later Teams SDK app-level sends.
-
----
 
 ## Code samples
 
