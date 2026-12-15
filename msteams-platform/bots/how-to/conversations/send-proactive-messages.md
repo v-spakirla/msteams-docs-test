@@ -1,11 +1,11 @@
 ---
 title: Send proactive messages
-description: Learn how to send proactive messages with your Teams agent using the Teams SDK (Teams AI Library)
+description: Learn how to send proactive messages with your Teams agent using the Teams SDK.
 ms.topic: article
 ms.owner: nickwalk
 ms.author: nickwalk
 ms.localizationpriority: high
-ms.date: 06/30/2026
+ms.date: 12/15/2026
 ---
 
 # Proactive messages
@@ -20,7 +20,7 @@ To send a proactive message to a user, a group chat, or a team, your agent must 
 
 You can [proactively install your app using Microsoft Graph](#proactively-install-your-app-using-graph) in a team, if necessary, or use a [custom app policy](/microsoftteams/teams-custom-app-policies-and-settings) to install an app in your teams and for organization's users. For certain scenarios, you must proactively install your app using Graph. For a user to receive proactive messages, install the app for the user or make the user a part of a team in which the app is installed.
 
-Sending a proactive message is different from sending a regular message. Proactive messages are sent via `app.SendAsync()` outside an activity handler. The SDK creates the conversation automatically when you call `app.SendAsync()`. You need a `conversationId`; the SDK resolves the service URL automatically. For example, a new one-on-one chat or a new conversation thread in a channel. You can't create a new group chat or a new channel in a team with proactive messaging.
+Sending a proactive message is different from sending a regular message. Use the Teams SDK app-level send method outside an activity handler to send to an existing `conversationId`. If you don't have a conversation ID, first create the conversation or capture the ID from an incoming activity. Store the destination's service URL with the ID for later sends; service URL routing depends on the SDK language and version. You can't create a new group chat or a new channel in a team with proactive messaging.
 
 To send a proactive message, follow these steps:
 
@@ -29,16 +29,17 @@ To send a proactive message, follow these steps:
 1. [Get the conversation ID](#get-the-conversation-id).
 1. [Send the message](#send-the-message).
 
-The code snippets in the [samples](#samples) section are to create a one-on-one conversation. For links to samples for both one-on-one conversations and group or channels messages, see [code samples](#code-samples). To use proactive messages effectively, see [best practices for proactive messaging](#best-practices-for-proactive-messaging).
+The code snippets in the [samples](#samples) section capture a personal conversation's destination when your app is installed and use it to send a proactive message later. For complete sample applications, see [code samples](#code-samples). To use proactive messages effectively, see [best practices for proactive messaging](#best-practices-for-proactive-messaging).
 
 <a name='get-the-user-aad-id-user-id-team-id-or-channel-id'></a>
+<a name='get-the-user-id-team-id-or-channel-id'></a>
 
 ## Get the Microsoft Entra user ID, user ID, team ID, or channel ID
 
 You can create a new conversation with a user or a conversation thread in a channel and you must have the correct ID. You can receive or retrieve this ID using any of the following ways:
 
-- When your app is installed in a particular context, you receive an [`onMembersAdded` activity](~/bots/agent-activity-handler-reference.md).
-- When a new user is added to a context where your app is installed, you receive an `onMembersAdded` activity.
+- When your app is installed in a particular context, you receive an `installationUpdate` activity with `action` set to `add`.
+- When members are added to a context where your app is installed, a `conversationUpdate` activity contains `membersAdded`. For the Teams SDK handlers for these events, see [Teams agent events and activity handlers](~/bots/agent-activity-handler-reference.md).
 - Every event that the agent receives contains the required information, which you can get from the agent context (activity context).
 - You can retrieve the [list of channels](~/bots/how-to/get-teams-context.md) in a team where your app is installed.
 - You can retrieve the [list of members](~/bots/how-to/get-teams-context.md) of a team where your app is installed.
@@ -60,10 +61,10 @@ Create the conversation, after you have the user or channel information.
 
 You can create the conversation if it doesn't exist or if you don't know the `conversationId`. Create the conversation only once, and store the resulting `conversationId` for future proactive messages.
 
-To create the conversation, you need a `aadObjectId` or `userId`, `tenantId`, and `serviceUrl`.
+To create a personal conversation, you need an `aadObjectId` or `userId`, `tenantId`, and `serviceUrl`. Use the Teams SDK [API client](../../../concepts/sdk-teams-api-client.md) to create the conversation, then store the returned conversation ID. Sending to an existing conversation ID is a separate operation.
 
 > [!NOTE]
-> To create the conversation, pass the `aadObjectId` value in the `Id` parameter.
+> In a REST conversation-creation request, set `members[].id` to the user's `aadObjectId` or Teams `userId`. When you use an SDK request model, set the corresponding member account ID, not the conversation ID.
 
 For `serviceUrl`, use the value from an incoming activity triggering the flow or one of the global service URLs. If the `serviceUrl` isn't available from an incoming activity triggering the proactive scenario, use the following global URL endpoints:
 
@@ -74,8 +75,8 @@ For `serviceUrl`, use the value from an incoming activity triggering the flow or
 
 > [!WARNING]
 >
-> - These URLs are for proactive messages only. Avoid hardcoding them. Instead, use `serviceUrl` from the incoming activity or conversation reference. If it's unavailable, use global URLs based on region and cloud.
-> - For any reply to messages, use `serviceURL` from the incoming request. For more information, see [Activity.ServiceUrl](/dotnet/api/microsoft.bot.schema.activity.serviceurl?view=botbuilder-dotnet-stable&preserve-view=true) property.
+> - These URLs are for proactive messages only. Avoid hardcoding them. Instead, store `serviceUrl` from the incoming activity with the conversation ID. If it's unavailable, use global URLs based on region and cloud.
+> - For replies to messages, use `serviceUrl` from the incoming activity. In Teams SDK for .NET, read `context.Activity.ServiceUrl`. For more information, see [CoreActivity.ServiceUrl](/dotnet/api/microsoft.teams.core.schema.coreactivity.serviceurl?view=msteams-sdk-dotnet-latest).
 
 You can get the conversation when the app is installed for the first time. After the conversation is created, [get the conversation ID](#get-the-conversation-id). The `conversationId` is available in the conversation update events.
 
@@ -85,13 +86,21 @@ If you don't have the `conversationId`, you can [proactively install your app us
 
 ## Get the conversation ID
 
-Use either the `conversationReference` object or `conversationId` and `tenantId` to send the message. You can get this ID by either creating the conversation or storing it from any activity sent to you from that context. Store this ID for reference.
+Teams SDK app-level send methods accept a conversation ID. Get this ID from the conversation-creation response or from an incoming activity in the target context. Store the ID and the activity's service URL for later sends. Keep tenant and user identifiers with your destination records when you need them for lookup or conversation creation; they aren't separate required arguments to every send call.
 
 After you get the appropriate address information, you can send your message.
 
 ## Send the message
 
-Now that you have the right address information, you can send your message. If you're using the SDK, you must use the `app.SendAsync()` method and the `conversationId` to make a direct API call. To send your message, set the `conversationParameters`. See the [samples](#samples) section or use one of the samples listed in the [code samples](#code-samples) section.
+Use the app-level send method with the stored conversation ID and your message. Conversation-creation parameters aren't required to send to an existing destination.
+
+| Language | Teams SDK method | Reference |
+| --- | --- | --- |
+| C# | `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` | [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest) |
+| TypeScript | `app.send(conversationId, message)` on an app configured for the destination | [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest) |
+| Python | `app.send(conversation_id, message, service_url=service_url)` | [Teams SDK for Python reference](/python/api/msteams-sdk-python/) |
+
+For destination-specific routing, pass the stored URL to the .NET or Python send method. In TypeScript, configure the app's `serviceUrl` for the destination and use a separate app instance for a different URL. Don't assume that a previous activity configured the destination. See the [samples](#samples) section or the complete applications in [code samples](#code-samples).
 
 To continue an existing discussion in a channel or in a chat that supports threading, send a reply in that discussion’s thread. Otherwise, send a new top-level message. For detailed implementation guidance, see [Use threads in channels and one-on-one agent chats](agent-chat-threads.md).
 
@@ -136,6 +145,8 @@ A good welcome message can include the following information:
 
 - Next steps - Users should understand the next steps. For example, invite users to try out a command or interact with your app.
 
+An installation event doesn't always represent a first interaction. When `channelData.settings.backgroundInstall` is `true`, store the destination but skip the welcome message and repeated onboarding.
+
 ### Notification messages
 
 To send notifications using proactive messaging, ensure your users have a clear path to take common actions based on your notification. If user actions are required in a tab app, use activity feed notifications instead of an agent. Ensure users have a clear understanding of why they've received a notification. Good notification messages include the following items:
@@ -154,9 +165,9 @@ To send messages to a large group of users, for example to your organization, pr
 
 To update or delete a proactive message sent by a notification only agent:
 
-1. Keep track of the sent messages by storing their message IDs or conversation references when sending the proactive message.
+1. Store the activity ID returned by the send operation, the conversation ID, and the destination service URL.
 
-1. Use `context.Api.Conversations.Activities.UpdateAsync(conversationId, activityId, updatedActivity)` or `context.Api.Conversations.Activities.DeleteAsync(conversationId, activityId)` methods to update or delete the original message.
+1. Outside an activity handler, use the app-level API client with the stored destination. In .NET, use `teams.ConversationClient` and its [UpdateActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.updateactivityasync?view=msteams-sdk-dotnet-latest) or [DeleteActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.deleteactivityasync?view=msteams-sdk-dotnet-latest) method, passing the conversation ID, activity ID, and service URL. For TypeScript, see `updateActivity` and `deleteActivity` in [ConversationClient](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest). For more information, see [Proactive API access](../../../concepts/sdk-teams-api-client.md#proactive-api).
 
 ### Scheduled messages
 
@@ -168,7 +179,7 @@ When using proactive messaging to send scheduled messages to users, verify that 
 
 ## Proactively install your app using Graph
 
-You can use the Graph API to proactively install your app for your users. Cache the necessary values from the `conversationUpdate` event your app receives upon installation.
+You can use the Graph API to proactively install your app for your users. Cache the destination from the `installationUpdate` activity with `action` set to `add`, or from a `conversationUpdate` activity your app receives.
 
 You can only install apps that are in your organizational app catalog or the Microsoft Teams Store.
 
@@ -176,142 +187,233 @@ See [install apps for users](/graph/api/userteamwork-post-installedapps) in the 
 
 ### Examples
 
-Ensure that you authenticate and have a [bearer token](/azure/bot-service/rest-api/bot-framework-rest-connector-authentication?view=azure-bot-service-4.0&preserve-view=true&tabs=multitenant) before creating a new conversation using the REST API. The following are REST API to create a conversation in different contexts:
+For Teams SDK applications, configure [agent runtime authentication](../../../agents-in-teams/configure-agent-runtime-authentication.md). Use the SDK conversation-creation APIs:
 
-- [REST API to create a conversation in a one-on-one chat](../../../resources/bot-v3/bot-conversations/bots-conv-proactive.md#examples).
-- [REST API to create a conversation in a channel](../../../resources/bot-v3/bot-conversations/bots-conv-proactive.md#examples-for-creating-a-channel-conversation).
-- REST API to Update message in conversation: To update an existing activity within a conversation, include the conversationId and activityId in the request endpoint. To complete this scenario, you must cache the activity ID returned by the original post call.
+- In .NET, use [ConversationClient.CreateConversationAsync](/dotnet/api/microsoft.teams.core.conversationclient.createconversationasync?view=msteams-sdk-dotnet-latest) with [ConversationParameters](/dotnet/api/microsoft.teams.core.conversationparameters?view=msteams-sdk-dotnet-latest).
+- In TypeScript, use [ConversationClient.create](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest) with [CreateConversationParams](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/createconversationparams?view=msteams-sdk-ts-latest).
+- For Python, see the [Teams SDK for Python reference](/python/api/msteams-sdk-python/) and [API client guidance](../../../concepts/sdk-teams-api-client.md).
 
-  ```http
-  PUT {Service URL of your agent}/v3/conversations/{conversationId}/activities/{activityId}
-  ```
+For channel-specific destination and thread guidance, see [Channel and group chat conversations](channel-and-group-conversations.md) and [Use threads in channels and one-on-one agent chats](agent-chat-threads.md).
 
-  ```json
-  {
-    "type": "message",
-    "text": "This message has been updated"
-  }
-  ```
+If you call the REST API directly, obtain a [bearer token for the conversation service](/azure/bot-service/rest-api/bot-framework-rest-connector-authentication?view=azure-bot-service-4.0&preserve-view=true&tabs=multitenant). This protocol authentication requirement is separate from using the Teams SDK. The `/v3/conversations` endpoint identifies the REST API version; it doesn't require a particular SDK version.
 
-  To update an existing activity within a conversation, include the `conversationId` and `activityId` in the request endpoint. To complete this scenario, you must cache the `activity ID` returned by the original post call.
-  If the call succeeds, the API returns with the following response object.
+To update a message through REST, use the destination's `serviceUrl`, the conversation ID, and the activity ID returned by the original send:
 
-  ```json
-  {
-    "id": "{{activityID}}"
-  }
-  ```
+```http
+PUT {serviceUrl}/v3/conversations/{conversationId}/activities/{activityId}
+```
+
+```json
+{
+  "type": "message",
+  "text": "This message has been updated"
+}
+```
+
+If the call succeeds, the API returns the following response:
+
+```json
+{
+  "id": "{{activityID}}"
+}
+```
+
+- `serviceUrl` identifies the destination's conversation service endpoint. Set it to the stored incoming activity URL, not your agent's hosting URL.
+- `conversationId` identifies the conversation containing the original message. Set it to the stored destination ID.
+- `activityId` identifies the message that you want to update. Set it to the ID returned by the original send.
 
 ## Samples
 
-The following code shows how to send proactive messages using the Teams SDK (Teams AI Library):
+The following examples show destination storage and proactive sends in an initialized Teams SDK app. Use `teams` for your .NET app instance and `app` for TypeScript or Python. Configure [runtime authentication](../../../agents-in-teams/configure-agent-runtime-authentication.md) before running your app.
+
+Call the proactive send function from your application's background worker or scheduler after the installation handler stores the destination. Scheduling infrastructure isn't part of the Teams SDK. Replace the in-memory storage with persistent storage in production. These examples apply to personal installations; store destinations by conversation when your app also supports group chats or teams.
 
 # [C# SDK v2.1](#tab/dotnet)
 
 ```csharp
-// Save the conversation ID and schedule a proactive reminder on install
+using System.Collections.Concurrent;
+using Microsoft.Teams.Apps;
+
+var conversations = new ConcurrentDictionary<string, (string ConversationId, Uri? ServiceUrl)>();
+
 teams.OnInstall(async (context, cancellationToken) =>
 {
-    context.Storage.Set(context.Activity.From.AadObjectId!, context.Activity.Conversation.Id);
-    await context.SendAsync("Hi! I am going to remind you to say something to me soon!", cancellationToken);
-    notificationQueue.AddReminder(context.Activity.From.AadObjectId!, Notifications.SendProactive, 10_000);
+    var userId = context.Activity.From?.AadObjectId
+        ?? throw new InvalidOperationException("The installation activity has no user object ID.");
+    var conversationId = context.Activity.Conversation?.Id
+        ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
+    conversations[userId] = (conversationId, context.Activity.ServiceUrl);
+    if (context.Activity.ChannelData?.Settings?.Properties
+        .TryGetValue("backgroundInstall", out var backgroundInstall) == true
+        && backgroundInstall is System.Text.Json.JsonElement
+        {
+            ValueKind: System.Text.Json.JsonValueKind.True
+        })
+    {
+        return;
+    }
+
+    await context.SendAsync("Thanks for installing. Your notifications will appear here.", cancellationToken);
 });
 
-// Send proactive message using stored conversation ID
-public static class Notifications
+async Task SendProactiveAsync(string userId)
 {
-    public static async Task SendProactive(string userId)
+    if (!conversations.TryGetValue(userId, out var conversation))
     {
-        var conversationId = (string?)storage.Get(userId);
-        if (conversationId is null) return;
-        await app.SendAsync(conversationId, "Hey! It's been a while. How are you?");
+        throw new InvalidOperationException("No stored destination exists for this user.");
     }
-}
 
+    await teams.SendAsync(
+        conversation.ConversationId,
+        "Your requested reminder is ready.",
+        serviceUrl: conversation.ServiceUrl);
+}
 ```
+
+- `userId` identifies the personal destination in your storage. Pass the stored Microsoft Entra object ID from your background worker.
+- `serviceUrl` routes the send to the stored endpoint. Set it to `context.Activity.ServiceUrl` from the installation activity.
+- `backgroundInstall` distinguishes an automatic installation from user-driven onboarding. Store the destination but skip the welcome message when its value is `true`.
 
 # [C# SDK<2.1(legacy)](#tab/dotnet-legacy)
 
+This example uses Teams SDK for .NET 2.0.8 and its earlier `Send` method. This version represents service URLs as strings. Use the current C# tab for the `SendAsync` pattern.
+
 ```csharp
-// Save the conversation ID and schedule a proactive reminder on install
+using System.Collections.Concurrent;
+using Microsoft.Teams.Apps.Activities;
+
+var conversations = new ConcurrentDictionary<string, (string ConversationId, string? ServiceUrl)>();
+
 teams.OnInstall(async (context, cancellationToken) =>
 {
-    context.Storage.Set(context.Activity.From.AadObjectId!, context.Activity.Conversation.Id);
-    await context.Send("Hi! I am going to remind you to say something to me soon!", cancellationToken);
-    notificationQueue.AddReminder(context.Activity.From.AadObjectId!, Notifications.SendProactive, 10_000);
-});
- 
-// Send proactive message using stored conversation ID
-public static class Notifications
-{
-    public static async Task SendProactive(string userId)
+    var userId = context.Activity.From?.AadObjectId
+        ?? throw new InvalidOperationException("The installation activity has no user object ID.");
+    var conversationId = context.Activity.Conversation?.Id
+        ?? throw new InvalidOperationException("The installation activity has no conversation ID.");
+    conversations[userId] = (conversationId, context.Activity.ServiceUrl);
+    if (context.Activity.ChannelData?.Settings?.Properties
+        .TryGetValue("backgroundInstall", out var backgroundInstall) == true
+        && backgroundInstall is System.Text.Json.JsonElement
+        {
+            ValueKind: System.Text.Json.JsonValueKind.True
+        })
     {
-        var conversationId = (string?)storage.Get(userId);
-        if (conversationId is null) return;
-        await app.Send(conversationId, "Hey! It's been a while. How are you?");
+        return;
     }
-}
 
+    await context.Send("Thanks for installing. Your notifications will appear here.", cancellationToken);
+});
+
+async Task SendProactiveAsync(string userId)
+{
+    if (!conversations.TryGetValue(userId, out var conversation))
+    {
+        throw new InvalidOperationException("No stored destination exists for this user.");
+    }
+
+    await teams.Send(
+        conversation.ConversationId,
+        "Your requested reminder is ready.",
+        serviceUrl: conversation.ServiceUrl);
+}
 ```
+
+- `conversationId` selects the destination saved during installation. Pass this value to the app-level `Send` method from your background worker.
+- `serviceUrl` routes the send to the stored endpoint. Pass the saved string URL for this legacy SDK version.
+- `backgroundInstall` controls whether the welcome message is sent. Skip onboarding when its value is `true`, but retain the destination.
 
 # [TypeScript](#tab/typescript)
 
 ```typescript
-// This would be some persistent storage
-const myConversationIdStorage = new Map<string, string>();
+import { App } from "@microsoft/teams.apps";
 
-// Save the conversation ID on app install
+const conversations = new Map<string, {
+  conversationId: string;
+  serviceUrl: string;
+}>();
+
 app.on("install.add", async ({ activity, send }) => {
-  myConversationIdStorage.set(
-    activity.from.aadObjectId!,
-    activity.conversation.id,
-  );
-  await send("Hi! I am going to remind you to say something to me soon!");
-  notificationQueue.addReminder(
-    activity.from.aadObjectId!,
-    sendProactiveNotification,
-    10_000,
-  );
-});
-
-// Send proactive message using stored conversation ID
-const sendProactiveNotification = async (userId: string) => {
-  const conversationId = myConversationIdStorage.get(userId);
-  if (!conversationId) {
+  const userId = activity.from.aadObjectId;
+  if (!userId) {
+    throw new Error("The installation activity has no user object ID.");
+  }
+  const serviceUrl = activity.serviceUrl;
+  if (!serviceUrl) {
+    throw new Error("The installation activity has no service URL.");
+  }
+  conversations.set(userId, {
+    conversationId: activity.conversation.id,
+    serviceUrl,
+  });
+  if (activity.channelData?.settings?.backgroundInstall === true) {
     return;
   }
-  const activity = new MessageActivity("Hey! It's been a while. How are you?");
-  await app.send(conversationId, activity);
-};
+
+  await send("Thanks for installing. Your notifications will appear here.");
+});
+
+async function sendProactiveNotification(userId: string) {
+  const conversation = conversations.get(userId);
+  if (!conversation) {
+    throw new Error("No stored destination exists for this user.");
+  }
+
+  const sender = new App({
+    serviceUrl: conversation.serviceUrl,
+  });
+  await sender.initialize();
+  await sender.send(conversation.conversationId, "Your requested reminder is ready.");
+}
 ```
+
+- `userId` selects the personal destination saved during installation. Pass the user's Microsoft Entra object ID from your background worker.
+- `serviceUrl` configures the destination-specific app's conversation service endpoint. Set it to the stored incoming URL rather than changing the URL on an app used for other destinations.
+- `backgroundInstall` controls whether the welcome message is sent. Skip onboarding when its value is `true`, but retain the destination.
+
+The sender reads runtime credentials from environment variables, as described in [agent runtime authentication](../../../agents-in-teams/configure-agent-runtime-authentication.md). If your app configures credentials or a sovereign cloud in code, supply the same configuration to the sender. Initialize the sender without starting another HTTP listener. In production, reuse an initialized sender for destinations with the same service URL.
 
 # [Python](#tab/python)
 
 ```python
-# This would be some persistent storage
-storage = dict[str, str]()
+from microsoft_teams.api import InstalledActivity, MessageActivityInput
+from microsoft_teams.apps import ActivityContext
 
-# Save the conversation_id when the app is installed
+conversations: dict[str, tuple[str, str | None]] = {}
+
 @app.on_install_add
-async def handle_install_add(ctx: ActivityContext[InstalledActivity]):
-    storage[ctx.activity.from_.aad_object_id] = ctx.activity.conversation.id
-    await ctx.send("Hi! I am going to remind you to say something to me soon!")
-    notification_queue.add_reminder(ctx.activity.from_.aad_object_id, send_proactive_notification, 60000)
-
-# Send proactive message using stored conversation ID
-async def send_proactive_notification(user_id: str):
-    conversation_id = storage.get(user_id, "")
-    if not conversation_id:
+async def handle_install_add(ctx: ActivityContext[InstalledActivity]) -> None:
+    user_id = ctx.activity.from_.aad_object_id
+    if not user_id:
+        raise ValueError("The installation activity has no user object ID.")
+    conversations[user_id] = (ctx.activity.conversation.id, ctx.activity.service_url)
+    settings = ctx.activity.channel_data.settings if ctx.activity.channel_data else None
+    if settings and (settings.model_extra or {}).get("backgroundInstall") is True:
         return
-    activity = MessageActivityInput(text="Hey! It's been a while. How are you?")
-    await app.send(conversation_id, activity)
 
+    await ctx.send("Thanks for installing. Your notifications will appear here.")
+
+async def send_proactive_notification(user_id: str) -> None:
+    conversation = conversations.get(user_id)
+    if not conversation:
+        raise ValueError("No stored destination exists for this user.")
+    conversation_id, service_url = conversation
+    activity = MessageActivityInput(text="Your requested reminder is ready.")
+    await app.send(conversation_id, activity, service_url=service_url)
 ```
+
+- `user_id` selects the personal destination saved during installation. Pass the user's Microsoft Entra object ID from your background worker.
+- `service_url` routes the send to the saved endpoint. Set it to the URL captured with the conversation ID.
+- `backgroundInstall` is read from the settings model's extra properties. Skip the welcome message when its value is `True`.
 
 # [JSON](#tab/json)
 
-```json
+The following REST request creates a personal conversation. Unlike the SDK send examples, this operation obtains a conversation ID before you send further messages. Use a bearer token as described in [Examples](#examples).
+
+```http
 POST /v3/conversations
+```
+
+```json
 {
   "bot": {
     "id": "28:10j12ou0d812-2o1098-c1mjojzldxcj-1098028n ",
@@ -338,15 +440,19 @@ You must supply the user ID and the tenant ID. If the call succeeds, the API ret
 }
 ```
 
+- `members[].id` identifies the user who receives the personal conversation. Set it to the user's Teams ID or Microsoft Entra object ID.
+- `channelData.tenant.id` identifies the tenant for the personal conversation. Set it to the tenant ID captured from an incoming activity.
+- `id` in the response identifies the resulting personal conversation. Store it for later Teams SDK app-level sends.
+
 ---
 
 ## Code samples
 
 The following table provides code samples that incorporate basic conversation flow and proactive messaging into a Teams application using the Teams SDK:
 
-| **Sample Name** | **Description** | **.NET** | **Node.js** | **Python** | **Manifest**
+| **Sample Name** | **Description** | **.NET** | **Node.js** | **Python** | **Manifest** |
 | --------------- | -------------- | -------- | ------------- | -------- | -------- |
-| Teams Conversation Basics | This sample app shows how to use different agent conversation events available in Teams SDK v2 for personal and teams scope. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/dotnet/bot-quickstart) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/nodejs/bot-quickstart) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/python/bot-quickstart) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/Archived/bot-conversation/csharp/demo-manifest/bot-conversation.zip) |
+| Teams Conversation Basics | This sample app shows how to use different agent conversation events available in Teams SDK v2 for personal and teams scope. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/dotnet/bot-quickstart) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/nodejs/bot-quickstart) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart/python/bot-quickstart) | NA |
 | Bot Proactive Message | This sample shows how to capture and store a conversation ID from an install activity and use it to send immediate and delayed proactive messages to a user. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-proactive-message/dotnet/bot-proactive-message) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-proactive-message/nodejs/bot-proactive-message) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-proactive-message/python/bot-proactive-message) | NA |
 
 ## Next steps
@@ -357,3 +463,6 @@ The following table provides code samples that incorporate basic conversation fl
 ## See also
 
 * [Channel and group chat conversations with an agent](~/bots/how-to/conversations/channel-and-group-conversations.md)
+* [Use threads in channels and one-on-one agent chats](agent-chat-threads.md)
+* [Agent Communication Service API Client](../../../concepts/sdk-teams-api-client.md)
+* [Teams SDK reference documentation](/microsoftteams/platform/reference/teams-sdk/)
