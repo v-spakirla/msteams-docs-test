@@ -101,6 +101,8 @@ Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass 
 
 ::: zone-end
 
+<a name="per-call-service-urls-in-typescript"></a>
+
 ::: zone pivot="teams-sdk-typescript"
 
 Use `app.send(conversationId, message)` on an app configured for the destination. Set the app's `serviceUrl` and use a separate app instance for a different URL. For more information, see [App](https://learn.microsoft.com/en-us/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest&preserve-view=true) and [AppOptions](https://learn.microsoft.com/en-us/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest&preserve-view=true).
