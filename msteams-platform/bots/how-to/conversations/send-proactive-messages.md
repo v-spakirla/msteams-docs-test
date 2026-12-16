@@ -95,6 +95,8 @@ After you get the appropriate address information, you can send your message.
 
 Use the app-level send method with the stored conversation ID and your message. Conversation-creation parameters aren't required to send to an existing destination.
 
+The examples in this article send using the installed app's identity; they don't require an `AgenticIdentity`. Sending as an Agentic User is a separate scenario that requires an agentic identity scope. For more information, see [Proactive messaging as an Agentic User](../../../concepts/agentic-identity/receiving-sending-messages.md#proactive-messaging).
+
 ::: zone pivot="teams-sdk-csharp"
 
 Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass the stored service URL for destination-specific routing. For more information, see [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest&preserve-view=true).
@@ -105,7 +107,7 @@ Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass 
 
 ::: zone pivot="teams-sdk-typescript"
 
-Use `app.send(conversationId, message)` on an app configured for the destination. Set the app's `serviceUrl` and use a separate app instance for a different URL. For more information, see [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest&preserve-view=true) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest&preserve-view=true).
+For `@microsoft/teams.apps` 2.2.2, use `app.send(conversationId, message)` on an app configured for the destination. This release's `AppSendOptions` supports `agenticIdentity`, but not a per-call `serviceUrl`; set `serviceUrl` in the app configuration and use a separate app instance for a different URL. For more information, see [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest&preserve-view=true) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest&preserve-view=true).
 
 ::: zone-end
 
@@ -192,7 +194,27 @@ To update or delete a proactive message sent by a notification-only agent:
 
 1. Store the activity ID returned by the send operation, the conversation ID, and the destination service URL.
 
-1. Outside an activity handler, use the app-level API client with the stored destination. In .NET, use `teams.ConversationClient` and its [UpdateActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.updateactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true) or [DeleteActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.deleteactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true) method, passing the conversation ID, activity ID, and service URL. For TypeScript, see `updateActivity` and `deleteActivity` in [ConversationClient](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest&preserve-view=true). For more information, see [Proactive API access](../../../concepts/sdk-teams-api-client.md#proactive-api).
+1. Outside an activity handler, use the app-level API client with the stored destination. To update a message, also supply an updated activity containing the replacement message content.
+
+::: zone pivot="teams-sdk-csharp"
+
+Use `teams.ConversationClient.UpdateActivityAsync(conversationId, activityId, updatedActivity, serviceUrl)` to update the message, or `teams.ConversationClient.DeleteActivityAsync(conversationId, activityId, serviceUrl)` to delete it. Pass the stored destination service URL as a `Uri` to route either operation. For more information, see [UpdateActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.updateactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true) and [DeleteActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.deleteactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-typescript"
+
+Use `app.api.conversations.updateActivity(conversationId, activityId, updatedActivity)` to update the message, or `app.api.conversations.deleteActivity(conversationId, activityId)` to delete it. These methods use the API client's configured service URL, not a per-call URL argument. For `@microsoft/teams.apps` 2.2.2, use an initialized destination-specific app configured with the stored `serviceUrl`, as shown in [Samples](#samples), and call its API client. Don't change the service URL on a client shared across destinations. For more information, see [ConversationClient](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest&preserve-view=true).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Use `await app.api.conversations.update_activity(conversation_id, activity_id, updated_activity, service_url=service_url)` to update the message, or `await app.api.conversations.delete_activity(conversation_id, activity_id, service_url=service_url)` to delete it. Pass the stored destination URL through the `service_url` keyword argument for either operation. For more information, see the [Teams SDK for Python reference](/python/api/msteams-sdk-python/).
+
+::: zone-end
+
+For more information about app-level API clients, see [Proactive API access](../../../concepts/sdk-teams-api-client.md#proactive-api).
 
 ### Scheduled messages
 
@@ -366,6 +388,8 @@ Call the proactive send function from your application's background worker or sc
 ::: zone-end
 
 ::: zone pivot="teams-sdk-typescript"
+
+This example targets `@microsoft/teams.apps` 2.2.2. It configures a destination-specific `App` because that release doesn't support `serviceUrl` in per-call send options.
 
 ```typescript
 import { App } from "@microsoft/teams.apps";
