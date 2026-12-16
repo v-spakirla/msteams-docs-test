@@ -119,15 +119,25 @@ Don't assume that a previous activity configured the destination. See the [sampl
 
 To continue an existing discussion in a channel or in a chat that supports threading, send a reply in that discussion’s thread. Otherwise, send a new top-level message. For detailed implementation guidance, see [Use threads in channels and one-on-one agent chats](agent-chat-threads.md).
 
-### Understand who blocked, muted, or uninstalled an agent
+<a name="understand-who-blocked-muted-or-uninstalled-an-agent"></a>
 
-As a developer, you can create a report to understand which users in your organization have blocked, muted, or uninstalled an agent. This information might help your organization's admins to broadcast org-wide messages or drive app usage.
+### Handle blocked writes and agent uninstallation
 
-Using Teams, you can send a proactive message to the agent to verify if a user has blocked or uninstalled an agent. If the agent is blocked or uninstalled, Teams returns a `403` response code with a `subCode: MessageWritesBlocked`. This response indicates that the message sent by the agent isn't delivered to the user.
+Track agent uninstallation through the Teams SDK installation removal handlers. Teams sends an `installationUpdate` activity with `action` set to `remove` when the agent is uninstalled.
 
-The response code is sent on a per-user basis and includes the identity of the user. You can compile the response codes for each user alongside their identity to create a report of all users who have blocked the agent.
+| Language | Teams SDK handler |
+| --- | --- |
+| C# | `OnUnInstall` |
+| TypeScript | `app.on('install.remove', handler)` |
+| Python | `@app.on_install_remove` |
 
-The following code sample is an example of a 403 response code:
+Use the installation removal activity to update your stored installation state for the affected conversation. For more information, see [Teams agent events and activity handlers](~/bots/agent-activity-handler-reference.md).
+
+When you send a proactive message from the agent to the user, a `403` response with `subCode: MessageWritesBlocked` indicates that the write is blocked and the message wasn't delivered. This response doesn't uniquely identify uninstallation or establish whether the user muted the conversation. The Teams SDK doesn't provide a documented API to detect a user's mute status.
+
+To report failed sends, correlate the error with the user and conversation identifiers in your stored destination record. The following error response doesn't include the user's identity.
+
+The following example shows a `403` response for a blocked write:
 
 ```http
 HTTP/1.1 403 Forbidden
