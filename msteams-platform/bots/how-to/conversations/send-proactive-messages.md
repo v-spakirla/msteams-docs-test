@@ -19,7 +19,7 @@ A proactive message is any message sent by an agent that isn't in response to a 
 
 To send a proactive message to a user, a group chat, or a team, your agent must have the requisite access to send the message. For a group chat or team, the app that contains your agent must be first installed in that location.
 
-You can [proactively install your app using Microsoft Graph](#proactively-install-your-app-using-graph) in a team, if necessary, or use a [custom app policy](/microsoftteams/teams-custom-app-policies-and-settings) to install an app in your teams and for organization's users. For certain scenarios, you must proactively install your app using Graph. For a user to receive proactive messages, install the app for the user or make the user a part of a team in which the app is installed.
+You can [proactively install your app using Microsoft Graph](#proactively-install-your-app-using-graph) in a team, if necessary, or use a [custom app policy](/microsoftteams/teams-custom-app-policies-and-settings) to install an app in your teams and for users in your organization. For certain scenarios, you must proactively install your app using Graph. For a user to receive proactive messages, install the app for the user or make the user a part of a team in which the app is installed.
 
 Sending a proactive message is different from sending a regular message. Use the Teams SDK app-level send method outside an activity handler to send to an existing `conversationId`. If you don't have a conversation ID, first create the conversation or capture the ID from an incoming activity. Store the destination's service URL with the ID for later sends; service URL routing depends on the SDK language and version. You can't create a new group chat or a new channel in a team with proactive messaging.
 
@@ -47,7 +47,7 @@ You can create a new conversation with a user or a conversation thread in a chan
 
 Regardless of how you get the information, store the `tenantId` and then store either the `userId`, or `channelId` to create a new conversation. You can also use the `teamId` to create a new conversation thread in the general or default channel of a team. Ensure that the agent is installed in the team before you can send a proactive message to a channel.
 
-- The `aadObjectId` is unique to the user and can be retrieved using the [graph API](/graph/api/user-list) to create a new conversation in personal chat. Ensure that the agent is installed in the personal scope before you can send a proactive message. If the agent isn't installed in a personal scope when sending a proactive message using the `aadObjectId`, the agent returns a `403` error with `ForbiddenOperationException` message.
+- The `aadObjectId` is unique to the user and can be retrieved using the [Microsoft Graph API](/graph/api/user-list) to create a new conversation in personal chat. Ensure that the agent is installed in the personal scope before you can send a proactive message. If the agent isn't installed in a personal scope when sending a proactive message using the `aadObjectId`, the service returns a `403` error with a `ForbiddenOperationException` message.
 
 - The `userId` is unique to your agent ID and a particular user. You can't reuse the `userId` between agents.
 
@@ -81,7 +81,7 @@ For `serviceUrl`, use the value from an incoming activity triggering the flow or
 
 You can get the conversation when the app is installed for the first time. After the conversation is created, [get the conversation ID](#get-the-conversation-id). The `conversationId` is available in the conversation update events.
 
-The conversation ID is unique for each agent within a specific channel, even in a multitenant environment. This ID ensures that the agent's messages are directed to the appropriate channel and doesn't interrupt with other agents or channels within the same or across different organizations.
+The conversation ID is unique for each agent within a specific channel, even in a multitenant environment. Use the conversation ID to address the intended conversation.
 
 If you don't have the `conversationId`, you can [proactively install your app using Graph](#proactively-install-your-app-using-graph) to get the `conversationId`.
 
@@ -168,17 +168,17 @@ To send notifications using proactive messaging, ensure your users have a clear 
 
 - What happened? A clear indication of what happened to cause the notification.
 
-- What was the result? It must be clear, what item is updated to get the notification.
+- What was the result? Clearly identify the item that changed and describe the update.
 
 - Who or what triggered it? Who or what took action which caused the notification to be sent.
 
 - What can users do in response? Make it easy for your users to take actions based on your notifications.
 
-- How can users opt-out? You must provide a path for users to opt-out of more notifications.
+- How can users opt out? You must provide a path for users to opt out of more notifications.
 
 To send messages to a large group of users, for example to your organization, proactively install your app using Graph.
 
-To update or delete a proactive message sent by a notification only agent:
+To update or delete a proactive message sent by a notification-only agent:
 
 1. Store the activity ID returned by the send operation, the conversation ID, and the destination service URL.
 
@@ -186,11 +186,11 @@ To update or delete a proactive message sent by a notification only agent:
 
 ### Scheduled messages
 
-When using proactive messaging to send scheduled messages to users, verify that your time zone is updated to their time zone. This ensures that the messages are delivered to the users at the relevant time. Schedule messages include:
+When using proactive messaging to send scheduled messages to users, schedule delivery using the recipient's time zone. This helps ensure that messages are delivered at a relevant time. Scheduled messages include:
 
 - Why is the user receiving the message? Make it easy for your users to understand the reason for which they're receiving the message.
 
-- What can user do next? Users can take the required action based on the message content.
+- What can users do next? Users can take the required action based on the message content.
 
 ## Proactively install your app using Graph
 
@@ -452,7 +452,7 @@ POST /v3/conversations
 {
   "bot": {
     "id": "28:10j12ou0d812-2o1098-c1mjojzldxcj-1098028n ",
-    "name": "The Bot"
+    "name": "The Agent"
   },
   "members": [
     {
@@ -497,5 +497,5 @@ The following table provides code samples that incorporate basic conversation fl
 
 * [Channel and group chat conversations with an agent](~/bots/how-to/conversations/channel-and-group-conversations.md)
 * [Use threads in channels and one-on-one agent chats](agent-chat-threads.md)
-* [Agent Communication Service API Client](../../../concepts/sdk-teams-api-client.md)
+* [Teams API Client](../../../concepts/sdk-teams-api-client.md)
 * [Teams SDK reference documentation](/microsoftteams/platform/reference/teams-sdk/)
