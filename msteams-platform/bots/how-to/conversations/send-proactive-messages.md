@@ -77,7 +77,7 @@ For `serviceUrl`, use the value from an incoming activity triggering the flow or
 > [!WARNING]
 >
 > - These URLs are for proactive messages only. Avoid hardcoding them. Instead, store `serviceUrl` from the incoming activity with the conversation ID. If it's unavailable, use global URLs based on region and cloud.
-> - For replies to messages, use `serviceUrl` from the incoming activity. In Teams SDK for .NET, read `context.Activity.ServiceUrl`. For more information, see [CoreActivity.ServiceUrl](/dotnet/api/microsoft.teams.core.schema.coreactivity.serviceurl?view=msteams-sdk-dotnet-latest).
+> - For replies to messages, use `serviceUrl` from the incoming activity. In Teams SDK for .NET, read `context.Activity.ServiceUrl`. For more information, see [CoreActivity.ServiceUrl](/dotnet/api/microsoft.teams.core.schema.coreactivity.serviceurl?view=msteams-sdk-dotnet-latest&preserve-view=true).
 
 You can get the conversation when the app is installed for the first time. After the conversation is created, [get the conversation ID](#get-the-conversation-id). The `conversationId` is available in the conversation update events.
 
@@ -97,7 +97,7 @@ Use the app-level send method with the stored conversation ID and your message. 
 
 ::: zone pivot="teams-sdk-csharp"
 
-Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass the stored service URL for destination-specific routing. For more information, see [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest).
+Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass the stored service URL for destination-specific routing. For more information, see [TeamsBotApplication.SendAsync](/dotnet/api/microsoft.teams.apps.teamsbotapplication.sendasync?view=msteams-sdk-dotnet-latest&preserve-view=true).
 
 ::: zone-end
 
@@ -105,7 +105,7 @@ Use `teams.SendAsync(conversationId, message, serviceUrl: serviceUrl)` and pass 
 
 ::: zone pivot="teams-sdk-typescript"
 
-Use `app.send(conversationId, message)` on an app configured for the destination. Set the app's `serviceUrl` and use a separate app instance for a different URL. For more information, see [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest).
+Use `app.send(conversationId, message)` on an app configured for the destination. Set the app's `serviceUrl` and use a separate app instance for a different URL. For more information, see [App](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/app?view=msteams-sdk-ts-latest&preserve-view=true) and [AppOptions](/javascript/api/teams-sdk-typescript/@microsoft/teams.apps/appoptions?view=msteams-sdk-ts-latest&preserve-view=true).
 
 ::: zone-end
 
@@ -182,7 +182,7 @@ To update or delete a proactive message sent by a notification only agent:
 
 1. Store the activity ID returned by the send operation, the conversation ID, and the destination service URL.
 
-1. Outside an activity handler, use the app-level API client with the stored destination. In .NET, use `teams.ConversationClient` and its [UpdateActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.updateactivityasync?view=msteams-sdk-dotnet-latest) or [DeleteActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.deleteactivityasync?view=msteams-sdk-dotnet-latest) method, passing the conversation ID, activity ID, and service URL. For TypeScript, see `updateActivity` and `deleteActivity` in [ConversationClient](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest). For more information, see [Proactive API access](../../../concepts/sdk-teams-api-client.md#proactive-api).
+1. Outside an activity handler, use the app-level API client with the stored destination. In .NET, use `teams.ConversationClient` and its [UpdateActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.updateactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true) or [DeleteActivityAsync](/dotnet/api/microsoft.teams.core.conversationclient.deleteactivityasync?view=msteams-sdk-dotnet-latest&preserve-view=true) method, passing the conversation ID, activity ID, and service URL. For TypeScript, see `updateActivity` and `deleteActivity` in [ConversationClient](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest&preserve-view=true). For more information, see [Proactive API access](../../../concepts/sdk-teams-api-client.md#proactive-api).
 
 ### Scheduled messages
 
@@ -206,13 +206,13 @@ For Teams SDK applications, configure [agent runtime authentication](../../../ag
 
 ::: zone pivot="teams-sdk-csharp"
 
-Use [ConversationClient.CreateConversationAsync](/dotnet/api/microsoft.teams.core.conversationclient.createconversationasync?view=msteams-sdk-dotnet-latest) with [ConversationParameters](/dotnet/api/microsoft.teams.core.conversationparameters?view=msteams-sdk-dotnet-latest).
+Use [ConversationClient.CreateConversationAsync](/dotnet/api/microsoft.teams.core.conversationclient.createconversationasync?view=msteams-sdk-dotnet-latest&preserve-view=true) with [ConversationParameters](/dotnet/api/microsoft.teams.core.conversationparameters?view=msteams-sdk-dotnet-latest&preserve-view=true).
 
 ::: zone-end
 
 ::: zone pivot="teams-sdk-typescript"
 
-Use [ConversationClient.create](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest) with [CreateConversationParams](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/createconversationparams?view=msteams-sdk-ts-latest).
+Use [ConversationClient.create](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/conversationclient?view=msteams-sdk-ts-latest&preserve-view=true) with [CreateConversationParams](/javascript/api/teams-sdk-typescript/@microsoft/teams.api/createconversationparams?view=msteams-sdk-ts-latest&preserve-view=true).
 
 ::: zone-end
 
