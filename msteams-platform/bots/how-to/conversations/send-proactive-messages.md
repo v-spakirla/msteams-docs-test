@@ -156,15 +156,15 @@ Date: Tue, 29 Mar 2022 17:34:33 GMT
 
 ## Best practices for proactive messaging
 
-Sending proactive messages to the users is an effective way to communicate with your users. However, from the user's perspective, the message appears unprompted. If there's a welcome message, it marks their first interaction with your app. It's important to use this functionality and provide the complete information to the user to understand the purpose of this message.
+Sending proactive messages to the users is an effective way to communicate with your users. However, from the user's perspective, the message appears unprompted. A welcome message may be the user's first interaction with your app. It's important to use this functionality and provide the complete information to the user to understand the purpose of this message.
 
 ### Welcome messages
 
-When proactive messaging is used to send a welcome message to a user, there's no context for why the user receives the message. Also, this is the first interaction of the user with your app. It's an opportunity to create a good first impression. A good user experience ensures better adoption of the app. Poor welcome messages can lead the users to block your app. Write a clear welcome message and iterate on the welcome message if it isn't having the desired effect.
+When proactive messaging is used to send a welcome message to a user, the user might not know why they're receiving it. This may be the user's first interaction with your app, so it's an opportunity to create a good first impression. A good user experience ensures better adoption of the app. Poor welcome messages can lead the users to block your app. Write a clear welcome message and iterate on the welcome message if it isn't having the desired effect.
 
 A good welcome message can include the following information:
 
-- Reason for the message - It must be clear to the user why they're receiving the message. If your agent was installed in a channel and you sent a welcome message to all users, then let them know what channel it was installed in and who installed it.
+- Reason for the message - It must be clear to the user why they're receiving the message. If you send a welcome message after your agent is installed in a team or group chat, post it in the installed conversation rather than sending individual welcome messages to every member. Explain where the agent was installed and who installed it. For more information, see [Send a message on installation](channel-and-group-conversations.md#send-a-message-on-installation).
 
 - Your offer - Users must be able to identify what they can do with your app and what value can you bring to them.
 
