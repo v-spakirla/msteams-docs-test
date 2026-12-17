@@ -4,17 +4,13 @@ description: In this module, learn how to use Input.ChoiceSet to implement stati
 ms.topic: article
 ms.localizationpriority: medium
 ms.date: 12/17/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Typeahead search in Adaptive Cards
 
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to typahead search in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=dynamic-typeahead).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
+> [!NOTE]
+> For more information about dynamic search, see [Dynamic typeahead search](https://adaptivecards.microsoft.com/?topic=dynamic-typeahead) in the Adaptive Cards documentation.
 
 Typeahead search functionality in Adaptive Cards gives an enhanced search experience on `Input.ChoiceSet` component. It provides a list of choices to enter text in the search field. You can incorporate typeahead search with Adaptive Cards to search and select data.
 
@@ -342,7 +338,7 @@ The following examples use Teams SDK search handlers. Add the handler to your co
 
 Each handler searches a local game catalog, applies pagination after filtering, and returns at most 15 choices. Requests for datasets other than `xbox` return an empty result list. Replace the local catalog with your data source and add dataset routing as needed.
 
-#### [.NET](#tab/csharp)
+:::zone pivot="teams-sdk-csharp"
 
 Use the `Microsoft.Teams.Apps` package. Register `OnSearch` before starting your ASP.NET Core app.
 
@@ -390,7 +386,9 @@ webApp.Run();
 * `SearchResponse.Value.Results` contains the choices for the dropdown. Set each result's `Title` to display text and `Value` to a stable identifier.
 * `InvokeResponse<SearchResponse>` wraps the typed response for the SDK. Set its status to `200` for a successful search, including one with no matches.
 
-#### [TypeScript](#tab/nodejs)
+:::zone-end
+
+:::zone pivot="teams-sdk-typescript"
 
 Use `App` from `@microsoft/teams.apps` and the response type from `@microsoft/teams.api`.
 
@@ -429,7 +427,9 @@ app.start().catch(console.error);
 * `activity.value` contains the typed search request from Teams. Use `queryText`, `dataset`, and `queryOptions` to select and filter your data.
 * `value.results` supplies the matching dropdown choices to Teams. Return `title` for display and `value` for the submitted identifier.
 
-#### [Python](#tab/python)
+:::zone-end
+
+:::zone pivot="teams-sdk-python"
 
 Use `App` from `microsoft-teams-apps` and the search models from `microsoft-teams-api`.
 
@@ -480,7 +480,9 @@ if __name__ == "__main__":
 * `request.query_text` contains the text used to filter results. Use the snake-case SDK properties for the incoming camel-case JSON fields.
 * `SearchResponse` supplies the typed search response to Teams. Set `value` to `SearchInvokeResponseValue(results=results)`; the model defaults to status code `200` and the search-response MIME type.
 
-#### [JSON](#tab/json)
+:::zone-end
+
+#### JSON response
 
 The following JSON is the successful search response body, not a BotBuilder `{ "status": 200, "body": ... }` return value. The TypeScript and Python handlers return this search-response shape; the .NET handler wraps it in `InvokeResponse<SearchResponse>`. Teams SDK handles the HTTP response.
 
@@ -502,8 +504,6 @@ The following JSON is the successful search response body, not a BotBuilder `{ "
 * `statusCode` indicates whether the search request succeeded. Set it to `200` when you return matching choices or an empty result list.
 * `type` identifies the payload as a search response. Set it to `application/vnd.microsoft.search.searchResponse`.
 * `value.results` contains the choices returned for this query. The query `mine` returns the display title `Minecraft` and identifier `minecraft`.
-
----
 
 ## Dependent inputs
 
