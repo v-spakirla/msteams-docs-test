@@ -3,7 +3,7 @@ title: Create & Explore Card Types in Teams
 description: In this module, learn about cards and card actions available to bots in Teams, and how to create hero, thumbnail, and Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 12/11/2026
+ms.date: 12/17/2026
 ---
 
 # Types of cards
@@ -14,18 +14,9 @@ Before you identify the different card types, understand how to create a hero ca
 
 ## Create a hero card, thumbnail card, or Adaptive Card
 
-To create a hero card, thumbnail card, or Adaptive Card from Developer Portal for Teams:
+To build an Adaptive Card, use the [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer.html) to edit the card visually or as JSON. Then [build and send the card with the Teams SDK](build-with-teams-sdk.md).
 
-1. Go to [Developer Portal for Teams](https://dev.teams.microsoft.com/home).
-1. Select **Design and build Adaptive Cards**.
-1. Select **New card**.
-1. Enter card name and select **Save**.
-1. Select one of the cards from **Hero Card**, **Thumbnail Card**, or **Adaptive Card**.
-
-   :::image type="content" source="../../assets/images/Cards/Herocarddetailsteams.PNG" alt-text="Screenshot shows an example of the configuration options for a hero card in the Adaptive Card editor in the Developer Portal.":::
-
-1. Select **Save**.
-1. Select **Send me this card**. The card is sent to you as a chat message.
+Hero and thumbnail cards are separate card formats, not Adaptive Card Designer templates. To create them, use the properties and payload examples in [Hero card](#hero-card) and [Thumbnail card](#thumbnail-card).
 
 ## Card examples
 
@@ -113,7 +104,9 @@ An Adaptive Card is a customizable card that can contain any combination of text
 
 To explore Adaptive Card templates, see [Adaptive Card starter collection](design-effective-cards.md#adaptive-card-starter-collection).
 
-### Support for Adaptive Cards
+<a id="support-for-adaptive-cards"></a>
+
+### Support in Teams
 
 The following table provides the features that support Adaptive Cards:
 
