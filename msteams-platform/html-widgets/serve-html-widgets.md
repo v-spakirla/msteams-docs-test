@@ -82,6 +82,7 @@ const client = new Client(
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 
@@ -100,10 +101,8 @@ await using var client = await McpClient.CreateAsync(
         {
             Extensions = new Dictionary<string, object>
             {
-                ["io.modelcontextprotocol/ui"] = new
-                {
-                    mimeTypes = new[] { "text/html;profile=mcp-app" },
-                },
+                ["io.modelcontextprotocol/ui"] = JsonSerializer.SerializeToElement(
+                    new { mimeTypes = new[] { "text/html;profile=mcp-app" } }),
             },
         },
     });
