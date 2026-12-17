@@ -3,7 +3,7 @@ title: Sequential Workflow for Adaptive Cards
 description: Learn about Sequential Workflows for Adaptive Cards using Universal Actions with code samples, invoke request received on bot side, and Adaptive Card response.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 10/13/2026
+ms.date: 12/11/2026
 ---
 
 # Sequential Workflows
@@ -136,6 +136,8 @@ adaptive_card_response = {
 ---
 
 ## Code samples
+
+The following samples are archived and retained as historical Universal Actions references for existing implementations. They aren't maintained Teams SDK quickstarts. For current SDK action handling, see [Card actions](../cards-actions.md); the sequential-workflow behavior described in this article remains relevant.
 
 |Sample name | Description | .NET | Node.js | Manifest|
 |----------------|-----------------|--------------|--------------|--------------|
