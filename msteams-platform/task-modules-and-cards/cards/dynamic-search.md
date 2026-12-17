@@ -91,12 +91,12 @@ The following properties are the new additions to the [`Input.ChoiceSet`](https:
 |-----------|------|----------|-------------|
 | type | Data.Query | Yes | Specifies that it's a Data.Query object. |
 | dataset | String | Yes | Specifies the type of data that is fetched dynamically. |
-| value | String | No | Populates for the invoke request to the bot with the input that the user provided to the `ChoiceSet`. |
-| count | Number | No | Populates for the invoke request to the bot to specify the number of elements that must be returned. The bot ignores it if the users want to send a different amount. |
-| skip | Number | No | Populates for the invoke request to the bot to indicate that users want to paginate and move ahead in the list. |
+| value | String | No | Populates for the invoke request to the agent with the input that the user provided to the `ChoiceSet`. |
+| count | Number | No | Populates for the invoke request to the agent to specify the number of elements that must be returned. The agent ignores it if the users want to send a different amount. |
+| skip | Number | No | Populates for the invoke request to the agent to indicate that users want to paginate and move ahead in the list. |
 | associatedInputs | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
 
-When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the bot. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the bot to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
+When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the agent. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the agent to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
 
 ### Example
 
