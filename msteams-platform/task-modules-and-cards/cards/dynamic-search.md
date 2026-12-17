@@ -104,188 +104,78 @@ When you define the `associatedInputs` property under the `Data.Query` object an
 
 ### Example
 
-The example payload which contains static and dynamic typeahead search with single and multi select options as follows:
+The following card demonstrates static single-select and dynamic multi-select typeahead search. Each input uses `label` instead of a separate text block to provide an associated label for assistive technologies.
+
+> [!NOTE]
+> This example uses Adaptive Cards version `1.6`, which [Teams supports](cards-reference.md#adaptive-card). The `filtered` style was introduced in the standard schema in version `1.5`, and `choices.data` and `Data.Query` were added in version `1.6`. Teams handles dynamic search through `application/search` invoke activities; declaring a schema version doesn't enable dynamic search in other hosts that don't implement it.
 
 ```json
 {
   "type": "AdaptiveCard",
+  "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.6",
   "body": [
     {
-      "columns": [
+      "type": "TextBlock",
+      "text": "Game Purchase",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "choiceGameSingle",
+      "label": "Game",
+      "style": "filtered",
+      "placeholder": "Search for a game",
+      "choices": [
         {
-          "width": "1",
-          "items": [
-            {
-              "size": null,
-              "url": "https://urlp.asm.skype.com/v1/url/content?url=https%3a%2f%2fi.imgur.com%2fhdOYxT8.png",
-              "height": "auto",
-              "type": "Image"
-            }
-          ],
-          "type": "Column"
+          "title": "Call of Duty",
+          "value": "call_of_duty"
         },
         {
-          "width": "2",
-          "items": [
-            {
-              "size": "extraLarge",
-              "text": "Game Purchase",
-              "weight": "bolder",
-              "wrap": true,
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "text": "Please fill out the below form to send a game purchase request.",
-      "wrap": true,
-      "type": "TextBlock"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Game: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "stretch",
-          "items": [
-            {
-              "choices": [
-                {
-                  "title": "Call of Duty",
-                  "value": "call_of_duty"
-                },
-                {
-                  "title": "Death's Door",
-                  "value": "deaths_door"
-                },
-                {
-                  "title": "Grand Theft Auto V",
-                  "value": "grand_theft"
-                },
-                {
-                  "title": "Minecraft",
-                  "value": "minecraft"
-                }
-              ],
-              "style": "filtered",
-              "placeholder": "Search for a game",
-              "id": "choiceGameSingle",
-              "type": "Input.ChoiceSet"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Multi-Game: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "stretch",
-          "items": [
-            {
-              "choices": [
-                {
-                  "title": "Static Option 1",
-                  "value": "static_option_1"
-                },
-                {
-                  "title": "Static Option 2",
-                  "value": "static_option_2"
-                },
-                {
-                  "title": "Static Option 3",
-                  "value": "static_option_3"
-                }
-              ],
-              "value": "static_option_2",
-              "isMultiSelect": true,
-              "style": "filtered",
-              "choices.data": {
-                "type": "Data.Query",
-                "dataset": "xbox"
-              },
-              "id": "choiceGameMulti",
-              "type": "Input.ChoiceSet"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Needed by: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
+          "title": "Death's Door",
+          "value": "deaths_door"
         },
         {
-          "width": "stretch",
-          "items": [
-            {
-              "id": "choiceDate",
-              "type": "Input.Date"
-            }
-          ],
-          "type": "Column"
+          "title": "Grand Theft Auto V",
+          "value": "grand_theft"
+        },
+        {
+          "title": "Minecraft",
+          "value": "minecraft"
+        }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "choiceGameMulti",
+      "label": "Multi-Game",
+      "style": "filtered",
+      "isMultiSelect": true,
+      "value": "static_option_2",
+      "choices": [
+        {
+          "title": "Static Option 1",
+          "value": "static_option_1"
+        },
+        {
+          "title": "Static Option 2",
+          "value": "static_option_2"
+        },
+        {
+          "title": "Static Option 3",
+          "value": "static_option_3"
         }
       ],
-      "type": "ColumnSet"
+      "choices.data": {
+        "type": "Data.Query",
+        "dataset": "xbox"
+      }
     },
     {
-      "text": "Buy and download digital games and content directly from your Xbox console, Windows 10 PC, or at Xbox.com.",
-      "wrap": true,
-      "type": "TextBlock"
-    },
-    {
-      "text": "Earn points for what you already do on Xbox, then redeem your points on real rewards. Play more, get rewarded. Start earning today.",
-      "wrap": true,
-      "type": "TextBlock"
+      "type": "Input.Date",
+      "id": "choiceDate",
+      "label": "Needed by"
     }
   ],
   "actions": [
@@ -301,9 +191,7 @@ The example payload which contains static and dynamic typeahead search with sing
       "title": "Request Purchase",
       "type": "Action.Submit"
     }
-  ],
-  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-  "version": "1.2"
+  ]
 }
 ```
 
