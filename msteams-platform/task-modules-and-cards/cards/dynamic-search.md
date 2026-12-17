@@ -516,11 +516,11 @@ You can design Adaptive Cards in Teams where the value of an input depends on th
 
 To create dependent inputs in an Adaptive Card, use the following properties:
 
-1. **valueChangedAction**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the bot when a user changes the value of an input in the card.
+1. **valueChangedAction**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the agent when a user changes the value of an input in the card.
 
 1. **Action.ResetInputs**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
 
-1. **associatedInputs**: Define this property under the [Data.Query](#dataquery) object. This property ensures that when Teams makes a data query request to your bot, it includes the values of all the inputs in the card.
+1. **associatedInputs**: Define this property under the [Data.Query](#dataquery) object. This property ensures that when Teams makes a data query request to your agent, it includes the values of all the inputs in the card.
 
 ### Action.ResetInputs
 
@@ -547,7 +547,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 
 * The `valueChangedAction` property is defined alongside the `country` input to ensure that whenever its value changes, the value of the `city` input is reset.
 * Since the `city` input is required, resetting its value forces the user to select a new city whenever the value of `country` changes.
-* With the `associatedInputs` property defined, when Teams sends a data query request to the bot, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
+* With the `associatedInputs` property defined, when Teams sends a data query request to the agent, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
 
 :::image type="content" source="../../assets/images/adaptive-cards/adaptive-card-dependent-input.png" alt-text="Screenshot shows an Adaptive Card with dependent inputs.":::
 
@@ -615,7 +615,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 }
 ```
 
-The following code snippet shows an example of a bot invoke request for the card payload:
+The following code snippet shows an example of an invoke request sent to your agent for the card payload:
 
 ```json
 {
