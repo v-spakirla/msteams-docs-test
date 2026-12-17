@@ -4,12 +4,13 @@ description: Learn how to build and send HTML widgets for your Teams bots
 ms.localizationpriority: high
 author: nickwalkmsft
 ms.topic: reference
-ms.date: 11/03/2026
+ms.date: 12/08/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Send HTML widgets
 
-HTML Widgets are a type of rich content bots and agents can send in Teams messages. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx). This guide shows how a Teams agent written in TypeScript with the [Teams SDK](https://github.com/microsoft/teams.ts) can:
+HTML Widgets are a type of rich content bots and agents can send in Teams messages. Widgets are built on top of the [MCP Apps standard](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx). You can build your agent in TypeScript, C#, or Python with the [Teams SDK](https://microsoft.github.io/teams-sdk/). This guide shows how your agent and widget work together to:
 
 1. **Send** an interactive HTML widget into a chat.
 2. **Size the widget correctly**, so that Teams always shows all of its content.
@@ -17,7 +18,24 @@ HTML Widgets are a type of rich content bots and agents can send in Teams messag
 
 ## Prerequisites
 
-- A working TypeScript agent built with the Teams SDK.
+::: zone pivot="teams-sdk-typescript"
+
+- A working TypeScript agent built with the [Teams SDK for TypeScript](https://microsoft.github.io/teams-sdk/typescript/).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+- A working C# agent built with the [Teams SDK for C#](https://microsoft.github.io/teams-sdk/csharp/).
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+- A working Python agent built with the [Teams SDK for Python](https://microsoft.github.io/teams-sdk/python/).
+
+::: zone-end
+
 - A public HTTPS endpoint for your agent.
 
 > [!NOTE]
@@ -46,21 +64,63 @@ A widget is an HTML document that Teams renders inside a sandboxed iframe in the
 | Piece      | What it is                                                         | Responsibilities                                                              |
 | ---------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | **Widget** | One HTML file with inline CSS and plain JavaScript. No frameworks. | Performs the handshake with Teams, reports its height, and calls tools.       |
-| **Agent**    | TypeScript code in your existing Teams SDK agent.                    | Sends the widget in an extended Markdown message, and answers its tool calls. |
+| **Agent**    | TypeScript, C#, or Python code in your existing Teams SDK agent.      | Sends the widget in an extended Markdown message, and answers its tool calls. |
+
+The widget's HTML and JavaScript are the same for all three languages. The agent-side examples cover TypeScript, C#, and Python.
 
 ## Project layout
+
+Keep the shared widget file in `widgets/dice-widget.html`:
 
 ```text
 widgets/
   dice-widget.html     # The widget: HTML, CSS, and JavaScript in one file
+```
+
+Use the following suggested layout for your agent code.
+
+::: zone pivot="teams-sdk-typescript"
+
+```text
 src/
-  agent/
+  bot/
     widget-markdown.ts # Puts a widget in a fenced code block, for extended markdown messages
     dice-widget.ts     # Builds the dice widget's payload from dice-widget.html
     dice-tool.ts       # Handles tool calls from the widget
     correlation.ts     # Optional: identifies which widget made a tool call
     mcp-widgets.ts     # Optional: shows widgets from MCP servers
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+```text
+Program.cs            # Configures your Teams SDK agent
+Bot/
+  WidgetMarkdown.cs   # Puts a widget in a fenced code block
+  DiceWidget.cs       # Builds the payload from widgets/dice-widget.html
+  DiceTool.cs         # Handles tool calls from the widget
+  Correlation.cs      # Optional: identifies which widget made a tool call
+  McpWidgets.cs       # Optional: shows widgets from MCP servers
+```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```text
+app.py                # Configures your Teams SDK agent
+bot/
+  __init__.py
+  widget_markdown.py  # Puts a widget in a fenced code block
+  dice_widget.py      # Builds the payload from widgets/dice-widget.html
+  dice_tool.py        # Handles tool calls from the widget
+  correlation.py      # Optional: identifies which widget made a tool call
+  mcp_widgets.py      # Optional: shows widgets from MCP servers
+```
+
+::: zone-end
 
 ---
 
@@ -131,6 +191,10 @@ The payload has these fields:
 
 ### Build the widget's payload
 
+Read the shared `widgets/dice-widget.html` file once and reuse it when you build a payload. Deploy the file with your agent and adjust the path to match its location.
+
+::: zone pivot="teams-sdk-typescript"
+
 Create `src/bot/dice-widget.ts`:
 
 ```ts
@@ -175,7 +239,94 @@ export function createDiceWidget(botOrigin: string): IHtmlWidgetPayload {
 }
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/DiceWidget.cs`:
+
+```csharp
+using System.IO;
+using System.Text;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class DiceWidget
+{
+    private static readonly string DiceWidgetHtml = File.ReadAllText(
+        Path.GetFullPath("widgets/dice-widget.html"),
+        Encoding.UTF8);
+
+    public static HtmlWidgetPayload CreateDiceWidget(string botOrigin)
+    {
+        return new HtmlWidgetPayload
+        {
+            Type = "widget/mcp-ui",
+            Name = "Dice roller",
+            Description = "Rolls dice on the bot.",
+            Domain = botOrigin,
+            Html = DiceWidgetHtml,
+            SecurityPolicy = new HtmlWidgetSecurityPolicy
+            {
+                ConnectDomains = [],
+                ResourceDomains = [],
+                FrameDomains = [],
+                BaseUriDomains = [],
+            },
+        };
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `botOrigin` supplies the HTTPS origin associated with your widget. Pass your agent's public origin, such as `https://mybot.example.com`, to set `Domain`.
+- `SecurityPolicy` controls the origins your widget can access. Set all four lists to `[]` because the dice widget is self-contained.
+
+The `#pragma` directives opt in to the experimental widget APIs for this example.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/dice_widget.py`:
+
+```python
+from pathlib import Path
+
+from microsoft_teams.api.models.html_widget import (
+    HtmlWidgetPayload,
+    HtmlWidgetSecurityPolicy,
+)
+
+DICE_WIDGET_HTML = Path("widgets/dice-widget.html").read_text(encoding="utf-8")
+
+
+def create_dice_widget(bot_origin: str) -> HtmlWidgetPayload:
+    return HtmlWidgetPayload(
+        type="widget/mcp-ui",
+        name="Dice roller",
+        description="Rolls dice on the bot.",
+        domain=bot_origin,
+        html=DICE_WIDGET_HTML,
+        security_policy=HtmlWidgetSecurityPolicy(
+            connect_domains=[],
+            resource_domains=[],
+            frame_domains=[],
+            base_uri_domains=[],
+        ),
+    )
+```
+
+- `bot_origin` supplies the HTTPS origin associated with your widget. Pass your agent's public origin, such as `https://mybot.example.com`, to set `domain`.
+- `security_policy` controls the origins your widget can access. Set all four lists to `[]` because the dice widget is self-contained.
+
+::: zone-end
+
 ### Put the widget in a fenced code block
+
+::: zone pivot="teams-sdk-typescript"
 
 Create `src/bot/widget-markdown.ts`. It works for any widget:
 
@@ -189,9 +340,59 @@ export function widgetMarkdown(widget: IHtmlWidgetPayload): string {
 }
 ````
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/WidgetMarkdown.cs`. It works for any widget:
+
+````csharp
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class WidgetMarkdown
+{
+    public static string FromPayload(HtmlWidgetPayload widget)
+    {
+        return "```html-widget\n" + JsonSerializer.Serialize(widget) + "\n```";
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+````
+
+- `widget` supplies the complete payload for the fenced block. Pass the `HtmlWidgetPayload` returned by `DiceWidget.CreateDiceWidget` to serialize it as JSON.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/widget_markdown.py`. It works for any widget:
+
+````python
+from microsoft_teams.api.models.html_widget import HtmlWidgetPayload
+
+
+def widget_markdown(widget: HtmlWidgetPayload) -> str:
+    return (
+        "```html-widget\n"
+        + widget.model_dump_json(by_alias=True, exclude_none=True)
+        + "\n```"
+    )
+````
+
+- `by_alias` preserves the camelCase names in the payload. Set this to `True` so fields such as `security_policy` serialize as `securityPolicy`.
+- `exclude_none` omits optional fields that have no value. Set this to `True` so absent fields aren't sent as JSON `null`.
+
+::: zone-end
+
 ### Send the message
 
 Send an extended markdown message whose `text` is the widget's fenced code block:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { createDiceWidget } from "./dice-widget";
@@ -207,12 +408,75 @@ await send({
 });
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Register this handler on your existing `teams` application:
+
+```csharp
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Schema;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnMessage(async (context, cancellationToken) =>
+{
+    var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+
+    await context.SendAsync(
+        new MessageActivityInput
+        {
+            TextFormat = TextFormats.ExtendedMarkdown,
+            Text = WidgetMarkdown.FromPayload(widget),
+        },
+        cancellationToken);
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `TextFormat` selects how Teams renders the message text. Set this to `TextFormats.ExtendedMarkdown` so Teams displays the fenced block as a widget.
+- `Text` contains the fenced block for your widget. Set this to `WidgetMarkdown.FromPayload(widget)` to include the serialized payload.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Register this handler on your existing `app`:
+
+```python
+from microsoft_teams.api.activities.message import MessageActivityInput
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_widget import create_dice_widget
+from bot.widget_markdown import widget_markdown
+
+
+@app.on_message
+async def send_dice_widget(ctx: ActivityContext) -> None:
+    widget = create_dice_widget("https://mybot.example.com")
+    await ctx.send(
+        MessageActivityInput(
+            text_format="extendedmarkdown",
+            text=widget_markdown(widget),
+        )
+    )
+```
+
+- `text_format` selects how Teams renders the message text. Set this to `"extendedmarkdown"` so Teams displays the fenced block as a widget.
+- `text` contains the fenced block for your widget. Set this to `widget_markdown(widget)` to include the serialized payload.
+
+::: zone-end
+
 > [!IMPORTANT]
 > Don't use the `buildHtmlWidgetMessage` or `buildHtmlWidgetMarkdown` helpers exported by `@microsoft/teams.apps`. They add their own handshake and height-reporting code to the widget's HTML, which conflicts with the widget's own code (Steps 3 and 4).
 
 ### Mix Markdown and widgets
 
-An extended Markdown message can contain ordinary Markdown around a widget. Build the message's `text` from an array of Markdown strings and widgets, joined with blank lines:
+An extended Markdown message can contain ordinary Markdown around a widget. Build the message text from Markdown strings and fenced widget blocks, joined with blank lines:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { createDiceWidget } from "./dice-widget";
@@ -230,6 +494,80 @@ await send({
 });
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Register this handler on your existing `teams` application:
+
+```csharp
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Schema;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnMessage(async (context, cancellationToken) =>
+{
+    var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+    var text = string.Join("\n\n", new[]
+    {
+        "**Feeling lucky?** Roll the die below.",
+        WidgetMarkdown.FromPayload(widget),
+        "_The bot picks every number._",
+    });
+
+    await context.SendAsync(
+        new MessageActivityInput
+        {
+            TextFormat = TextFormats.ExtendedMarkdown,
+            Text = text,
+        },
+        cancellationToken);
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `text` joins the surrounding Markdown and the widget's fenced block with blank lines.
+- `TextFormat` must be `TextFormats.ExtendedMarkdown` so Teams renders both the Markdown and the widget.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Register this handler on your existing `app`:
+
+```python
+from microsoft_teams.api.activities.message import MessageActivityInput
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_widget import create_dice_widget
+from bot.widget_markdown import widget_markdown
+
+
+@app.on_message
+async def send_mixed_dice_widget(ctx: ActivityContext) -> None:
+    widget = create_dice_widget("https://mybot.example.com")
+    text = "\n\n".join(
+        [
+            "**Feeling lucky?** Roll the die below.",
+            widget_markdown(widget),
+            "_The bot picks every number._",
+        ]
+    )
+    await ctx.send(
+        MessageActivityInput(
+            text_format="extendedmarkdown",
+            text=text,
+        )
+    )
+```
+
+- `text` joins the surrounding Markdown and the widget's fenced block with blank lines.
+- `text_format` must be `"extendedmarkdown"` so Teams renders both the Markdown and the widget.
+
+::: zone-end
+
 The message's `text` is:
 
 ````text
@@ -242,14 +580,16 @@ The message's `text` is:
 _The bot picks every number._
 ````
 
-To show several widgets in one message, add a `widgetMarkdown(...)` entry to the array for each of them.
+To show several widgets in one message, add a fenced widget block for each one to the strings you join. Use `widgetMarkdown(...)` in TypeScript, `WidgetMarkdown.FromPayload(...)` in C#, or `widget_markdown(...)` in Python.
 
 Each message contains the complete widget. Messages that were already sent keep the HTML they were sent with. Changes to `dice-widget.html` apply only to messages you send afterward.
 
 > [!WARNING]
 > Anyone who can see the message can read the widget's HTML. Never put secrets, tokens, or private data in it.
 
-If your widget loads anything from another origin, list that origin in the security policy. Use `validateSecurityPolicy`, exported by the Teams SDK's `@microsoft/teams.apps` package, in your unit tests to catch origins that the HTML uses but the policy does not list:
+If your widget loads anything from another origin, list that origin in the security policy. Use the Teams SDK's security-policy validation helper in your unit tests to catch origins that the HTML uses but the policy does not list:
+
+::: zone pivot="teams-sdk-typescript"
 
 ```ts
 import { validateSecurityPolicy } from "@microsoft/teams.apps";
@@ -265,6 +605,50 @@ const warnings = validateSecurityPolicy(
 );
 // Expect: warnings is an empty array.
 ```
+
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+```csharp
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+var widget = DiceWidget.CreateDiceWidget("https://mybot.example.com");
+
+var warnings = HtmlWidgetHelpers.ValidateSecurityPolicy(
+    widget.Html,
+    widget.SecurityPolicy ?? new HtmlWidgetSecurityPolicy());
+// Expect: warnings is an empty collection.
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `widget.Html` and `widget.SecurityPolicy` are the HTML and policy you intend to send. Review each returned warning for an origin missing from the policy.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.api.models.html_widget import HtmlWidgetSecurityPolicy
+from microsoft_teams.apps.utils.html_widget import validate_security_policy
+
+from bot.dice_widget import create_dice_widget
+
+widget = create_dice_widget("https://mybot.example.com")
+
+warnings = validate_security_policy(
+    widget.html,
+    widget.security_policy or HtmlWidgetSecurityPolicy(),
+)
+# Expect: warnings is an empty list.
+```
+
+- `widget.html` and `widget.security_policy` are the HTML and policy you intend to send. Review each returned warning for an origin missing from the policy.
+
+::: zone-end
 
 ### Where widgets run
 
@@ -588,7 +972,11 @@ connect("Dice roller").then(
 
 ## Step 6: Handle tool calls in the agent
 
-When the widget calls a tool, your agent receives an `htmlwidget/calltool` invoke activity. In the Teams SDK, handle it with the `widget.callTool` route:
+When the widget calls a tool, your agent receives an `htmlwidget/calltool` invoke activity. Use the Teams SDK's widget tool-call handler to validate the arguments and return a result.
+
+::: zone pivot="teams-sdk-typescript"
+
+Handle the activity with the `widget.callTool` route:
 
 - `activity.value.name` is the tool name.
 - `activity.value.arguments` is the arguments object, typed as `unknown`.
@@ -708,6 +1096,205 @@ app.on(
 );
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Handle the activity with `teams.OnWidgetCallTool`. The request in `context.Activity.Value` is a `CallToolRequest`:
+
+- `Name` is the tool name.
+- `Arguments` is typed as `object?`. When the incoming JSON is an object, the SDK exposes it as a `JsonElement`.
+
+Create `Bot/DiceTool.cs`:
+
+```csharp
+using System;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class DiceTool
+{
+    public static HtmlWidgetCallToolResponse Handle(CallToolRequest? request)
+    {
+        if (request?.Name != "roll_dice")
+        {
+            return HtmlWidgetCallToolResponse.FromError(
+                "Unknown tool: " + request?.Name);
+        }
+
+        if (request.Arguments is not JsonElement { ValueKind: JsonValueKind.Object } args
+            || !args.TryGetProperty("sides", out var sidesJson)
+            || sidesJson.ValueKind != JsonValueKind.Number
+            || !sidesJson.TryGetDouble(out var sidesNumber)
+            || !double.IsFinite(sidesNumber)
+            || sidesNumber < 2
+            || sidesNumber > 100
+            || sidesNumber != Math.Truncate(sidesNumber))
+        {
+            return HtmlWidgetCallToolResponse.FromError(
+                "sides must be a whole number from 2 to 100.");
+        }
+
+        var sides = (int)sidesNumber;
+        var value = RandomNumberGenerator.GetInt32(1, sides + 1);
+
+        return new HtmlWidgetCallToolResponse
+        {
+            ResponseType = "htmlwidget/calltoolresult",
+            CallToolResult = new McpUiCallToolResult
+            {
+                Content = [new McpUiCallToolResultContent
+                {
+                    Type = "text",
+                    Text = $"You rolled {value}.",
+                }],
+                StructuredContent = new { value, sides },
+                IsError = false,
+            },
+        };
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `sidesNumber` must be a whole number from 2 to 100. Only the `sides` property is read, so reserved metadata such as `__msteams__` is ignored.
+- `StructuredContent` supplies the `value` and `sides` fields that the widget reads.
+- `HtmlWidgetCallToolResponse.FromError` creates an error result with text content, empty structured content, and `IsError` set to `true`.
+
+Register the handler on your existing `teams` application:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+teams.OnWidgetCallTool((context, cancellationToken) =>
+{
+    HtmlWidgetCallToolResponse response;
+    try
+    {
+        response = DiceTool.Handle(context.Activity.Value);
+    }
+    catch (Exception error)
+    {
+        Console.Error.WriteLine($"Widget tool failed: {error}");
+        response = HtmlWidgetCallToolResponse.FromError("Something went wrong.");
+    }
+
+    return Task.FromResult<InvokeResponse>(InvokeResponse.Ok(response));
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `InvokeResponse.Ok(response)` wraps the tool response in the invoke response that Teams expects, including when the tool reports an error through `IsError`.
+- Unexpected failures are logged on the agent and returned to the widget as a readable error result.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Handle the activity with `@app.on_widget_call_tool`:
+
+- `ctx.activity.value.name` is the tool name.
+- `ctx.activity.value.arguments` can contain any JSON value. Check that it is a dictionary before reading the tool's arguments.
+
+Create `bot/dice_tool.py`:
+
+```python
+from secrets import randbelow
+
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+from microsoft_teams.api.models.html_widget import (
+    HtmlWidgetCallToolResponse,
+    McpUiCallToolResult,
+    McpUiTextContent,
+)
+
+
+def tool_result(
+    text: str,
+    structured_content: dict[str, object] | None = None,
+    is_error: bool = False,
+) -> HtmlWidgetCallToolResponse:
+    return HtmlWidgetCallToolResponse(
+        response_type="htmlwidget/calltoolresult",
+        call_tool_result=McpUiCallToolResult(
+            content=[McpUiTextContent(type="text", text=text)],
+            structured_content=(
+                structured_content if structured_content is not None else {}
+            ),
+            is_error=is_error,
+        ),
+    )
+
+
+def handle_widget_tool(
+    activity: HtmlWidgetCallToolInvokeActivity,
+) -> HtmlWidgetCallToolResponse:
+    name = activity.value.name
+    if name != "roll_dice":
+        return tool_result(f"Unknown tool: {name}", is_error=True)
+
+    args = activity.value.arguments
+    sides = args.get("sides") if isinstance(args, dict) else None
+    if (
+        isinstance(sides, bool)
+        or not isinstance(sides, (int, float))
+        or not 2 <= sides <= 100
+        or sides != int(sides)
+    ):
+        return tool_result(
+            "sides must be a whole number from 2 to 100.",
+            is_error=True,
+        )
+
+    sides = int(sides)
+    value = randbelow(sides) + 1
+    return tool_result(f"You rolled {value}.", {"value": value, "sides": sides})
+```
+
+- `sides` must be a whole number from 2 to 100. Booleans are rejected even though Python treats them as integers. Other properties, including `__msteams__`, are ignored.
+- `structured_content` supplies the `value` and `sides` fields that the widget reads.
+- `tool_result` sets all three result fields for both success and error responses.
+
+Register the handler on your existing `app`:
+
+```python
+import logging
+
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+from microsoft_teams.api.models.html_widget import HtmlWidgetCallToolResponse
+from microsoft_teams.apps import ActivityContext
+
+from bot.dice_tool import handle_widget_tool, tool_result
+
+logger = logging.getLogger(__name__)
+
+
+@app.on_widget_call_tool
+async def handle_dice_tool(
+    ctx: ActivityContext[HtmlWidgetCallToolInvokeActivity],
+) -> HtmlWidgetCallToolResponse:
+    try:
+        return handle_widget_tool(ctx.activity)
+    except Exception:
+        logger.exception("Widget tool failed.")
+        return tool_result("Something went wrong.", is_error=True)
+```
+
+- Return `HtmlWidgetCallToolResponse` directly. The SDK delivers its `call_tool_result` to the widget.
+- Unexpected failures are logged on the agent and returned to the widget as a readable error result.
+
+::: zone-end
+
 Follow these rules in every tool handler:
 
 1. **Always return a result. Never let the handler throw.** Report failures with `isError: true` and a readable message in `content`. If the handler throws, the invoke fails and the widget receives only a generic error.
@@ -720,6 +1307,8 @@ Follow these rules in every tool handler:
 ### Optional: Identify which widget is calling
 
 If you add a top-level `correlationId` string to the widget payload, Teams passes it back with every tool call from that widget in `arguments.__msteams__.correlationId`. Use it to find server-side state that belongs to that specific widget. For example, generate a random UUID, store it with your data, and look it up when a tool is called.
+
+::: zone pivot="teams-sdk-typescript"
 
 Create `src/bot/correlation.ts`:
 
@@ -759,7 +1348,70 @@ export function correlationIdOf(
 }
 ```
 
-A correlation ID identifies a widget. It does not prove who the user is. Check that the ID exists in your store and belongs to the conversation in `activity.conversation.id` before you use it.
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Create `Bot/WidgetCorrelation.cs`. Call `WidgetCorrelation.IdOf(context.Activity.Value)` from your widget tool-call handler:
+
+```csharp
+using System.Text.Json;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+public static class WidgetCorrelation
+{
+    public static string? IdOf(CallToolRequest? request)
+    {
+        if (request?.Arguments is JsonElement { ValueKind: JsonValueKind.Object } args
+            && args.TryGetProperty("__msteams__", out var metadata)
+            && metadata.ValueKind == JsonValueKind.Object
+            && metadata.TryGetProperty("correlationId", out var correlationId)
+            && correlationId.ValueKind == JsonValueKind.String)
+        {
+            return correlationId.GetString();
+        }
+
+        return null;
+    }
+}
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `IdOf` accepts only a string `correlationId` under the reserved metadata object. It returns `null` when the ID is absent or has another type.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Create `bot/correlation.py`. Call `correlation_id_of(ctx.activity)` from your widget tool-call handler:
+
+```python
+from microsoft_teams.api import HtmlWidgetCallToolInvokeActivity
+
+
+def correlation_id_of(
+    activity: HtmlWidgetCallToolInvokeActivity,
+) -> str | None:
+    args = activity.value.arguments
+    if not isinstance(args, dict):
+        return None
+
+    metadata = args.get("__msteams__")
+    if not isinstance(metadata, dict):
+        return None
+
+    correlation_id = metadata.get("correlationId")
+    return correlation_id if isinstance(correlation_id, str) else None
+```
+
+- `correlation_id_of` accepts only a string `correlationId` under the reserved metadata object. It returns `None` when the ID is absent or has another type.
+
+::: zone-end
+
+A correlation ID identifies a widget. It does not prove who the user is. Check that the ID exists in your store and belongs to the conversation identified by the invoke activity before you use it.
 
 ## Other APIs available to widgets
 
@@ -971,6 +1623,8 @@ In Teams, the widget's agent receives each `ui/update-model-context` request. Li
 
 It is the **agent's responsibility** to handle the update in whatever way it wants. Teams doesn't add the context to the conversation or pass it to a model. For example, the agent can store the latest context for the conversation and include it in the model's prompt on the next turn, or ignore it.
 
+::: zone pivot="teams-sdk-typescript"
+
 In the Teams SDK, check for the update at the start of the `message` handler with `tryGetWidgetModelContext` from `@microsoft/teams.apps`. It returns the request or `undefined` if the activity isn't a context update:
 
 ```ts
@@ -994,7 +1648,85 @@ app.on("message", async ({ activity }) => {
 });
 ```
 
+::: zone-end
+
+::: zone pivot="teams-sdk-csharp"
+
+Check for the update at the start of your existing `teams.OnMessage` handler with `HtmlWidgetHelpers.TryGetWidgetModelContext`. It returns the typed request or `null` if the activity isn't a context update:
+
+```csharp
+using System;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.HtmlWidget;
+
+#pragma warning disable ExperimentalTeamsHtmlWidget
+
+var widgetContexts =
+    new ConcurrentDictionary<string, McpUiUpdateModelContextParams>();
+
+teams.OnMessage((context, cancellationToken) =>
+{
+    var update = HtmlWidgetHelpers.TryGetWidgetModelContext(context.Activity);
+
+    if (update is not null)
+    {
+        var conversationId = context.Activity.Conversation?.Id;
+        if (string.IsNullOrEmpty(conversationId))
+        {
+            throw new InvalidOperationException("The message has no conversation ID.");
+        }
+
+        widgetContexts[conversationId] = update.Params;
+        return Task.CompletedTask;
+    }
+
+    // Your normal message handling can include the stored widget context
+    // in the model's prompt.
+    return Task.CompletedTask;
+});
+
+#pragma warning restore ExperimentalTeamsHtmlWidget
+```
+
+- `widgetContexts` stores the latest parameters for each conversation. Assigning `update.Params` replaces that conversation's previous context.
+- Returning before your normal handling prevents a context update from triggering a chat reply.
+
+::: zone-end
+
+::: zone pivot="teams-sdk-python"
+
+Check for the update at the start of your existing `@app.on_message` handler with `try_get_widget_model_context`. It returns the typed request or `None` if the activity isn't a context update:
+
+```python
+from microsoft_teams.api import MessageActivity
+from microsoft_teams.api.models.html_widget import McpUiUpdateModelContextParams
+from microsoft_teams.apps import ActivityContext
+from microsoft_teams.apps.utils.html_widget import try_get_widget_model_context
+
+widget_contexts: dict[str, McpUiUpdateModelContextParams] = {}
+
+
+@app.on_message
+async def handle_widget_context(ctx: ActivityContext[MessageActivity]) -> None:
+    update = try_get_widget_model_context(ctx.activity)
+
+    if update is not None:
+        widget_contexts[ctx.activity.conversation.id] = update.params
+        return
+
+    # Your normal message handling can include the stored widget context
+    # in the model's prompt.
+```
+
+- `widget_contexts` stores the latest parameters for each conversation. Assigning `update.params` replaces that conversation's previous context.
+- Returning before your normal handling prevents a context update from triggering a chat reply.
+
+::: zone-end
+
 - **Handle updates before your normal message handling**, so that they aren't treated as messages from the user.
+- **Use your own storage.** These examples keep context in memory. Use shared, persistent storage if the context must survive restarts or be available to multiple agent instances.
 - **Treat the context as untrusted input.** It comes from the browser. Validate it, and keep in mind that text passed to a model can try to change the model's instructions.
 - **Don't reply to the update.** The widget doesn't wait for the agent: Teams answers the widget's request itself.
 
