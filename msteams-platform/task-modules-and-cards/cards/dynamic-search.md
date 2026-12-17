@@ -44,12 +44,12 @@ Android and iOS mobile clients support typeahead search in Adaptive Cards.
 
 **Scenario**
 
-John is a store employee who works at an Xbox retail store. The store uses a bot to take new purchase requests from customers. A customer can search from the thousands of games available. Typeahead search in Adaptive Cards is used to search and select customers' choices.
+John is a store employee who works at an Xbox retail store. The store uses an agent to take new purchase requests from customers. A customer can search from the thousands of games available. Typeahead search in Adaptive Cards is used to search and select customers' choices.
 
 **To use typeahead search in Adaptive Cards**
 
-1. User A opens the store bot.
-1. User A sends a command to the bot for a **New customer request**. The bot responds with the Adaptive Card that has `Input.ChoiceSet` component.
+1. User A opens the store agent.
+1. User A sends a command to the agent for a **New customer request**. The agent responds with the Adaptive Card that has `Input.ChoiceSet` component.
 1. User A uses typeahead search to search and select the information based on the customer's choice.
 
 The following image illustrates mobile experience of typeahead search:
@@ -72,7 +72,7 @@ The following image illustrates mobile experience of typeahead search:
 > [!NOTE]
 >
 > * The `Input.ChoiceSet` control is based on the style and `isMultiSelect` properties.
-> * To use dynamic typeahead search in group chat, the user must add `groupchat` scope to the bot installation scope in the app manifest and install it to that particular group chat.
+> * To use dynamic typeahead search in group chat, include `groupchat` in the `scopes` array of your app manifest's `bots` entry, then install the agent in that group chat.
 > * The number of options in the dropdown is limited to 15.
 
 ### Schema properties
