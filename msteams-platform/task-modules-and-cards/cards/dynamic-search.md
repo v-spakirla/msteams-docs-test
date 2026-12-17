@@ -3,7 +3,7 @@ title: Search Types & Usage in Adaptive Cards
 description: In this module, learn how to use Input.ChoiceSet to implement static and dynamic typeahead search and dependent inputs in Adaptive Cards.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 01/23/2025
+ms.date: 12/17/2026
 ---
 
 # Typeahead search in Adaptive Cards
@@ -309,138 +309,199 @@ The example payload which contains static and dynamic typeahead search with sing
 
 ## Code snippets for invoke request and response
 
+When a user types in a dynamic `Input.ChoiceSet`, Teams sends an `application/search` invoke activity to your app. Use a Teams SDK search handler to return matching choices. This is different from the `adaptiveCard/action` invoke used by `Action.Execute`.
+
 ### Invoke request
+
+The following activity excerpt shows a query for the `xbox` dataset in the earlier card:
 
 ```json
 {
     "name": "application/search",
     "type": "invoke",
     "value": {
-        "queryText": "fluentui",
+        "queryText": "mine",
         "queryOptions": {
             "skip": 0,
             "top": 15
         },
-        "dataset": "npm"
+        "dataset": "xbox"
     },
     "locale": "en-US",
-    "localTimezone": "America/Los_Angeles",
-    // …. other fields
+    "localTimezone": "America/Los_Angeles"
 }
 ```
+
+* `dataset` identifies the collection that your handler searches. Set it to `xbox` to match the card's `choices.data.dataset`.
+* `queryText` contains the text the user enters. In this example, `mine` matches `Minecraft`.
+* `queryOptions` requests a result page. Here, `skip: 0` starts at the first match and `top: 15` requests up to 15 choices.
 
 ### Response
 
+The following examples use Teams SDK search handlers. Add the handler to your configured [Teams SDK app](../../teams-sdk-overview.md). The examples include app initialization and startup; if you already have an app, reuse that instance instead.
+
+Each handler searches a local game catalog, applies pagination after filtering, and returns at most 15 choices. Requests for datasets other than `xbox` return an empty result list. Replace the local catalog with your data source and add dataset routing as needed.
+
 #### [.NET](#tab/csharp)
 
+Use the `Microsoft.Teams.Apps` package. Register `OnSearch` before starting your ASP.NET Core app.
+
 ```csharp
-protected override async Task<InvokeResponse> OnInvokeActivityAsync(ITurnContext<IInvokeActivity> turnContext, CancellationToken cancellationToken)
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Handlers;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddTeamsBotApplication();
+var webApp = builder.Build();
+TeamsBotApplication app = webApp.UseTeamsBotApplication();
+
+SearchResult[] games =
+[
+    new() { Title = "Minecraft", Value = "minecraft" },
+    new() { Title = "Forza Horizon 5", Value = "forza_horizon_5" },
+    new() { Title = "Sea of Thieves", Value = "sea_of_thieves" }
+];
+
+app.OnSearch((context, cancellationToken) =>
 {
-    if (turnContext.Activity.Name == "application/search")
+    var query = context.Activity.Value;
+    var queryText = query?.QueryText ?? string.Empty;
+    var skip = Math.Max(0, query?.QueryOptions?.Skip ?? 0);
+    var top = Math.Clamp(query?.QueryOptions?.Top ?? 15, 0, 15);
+    var results = games
+        .Where(game => query?.Dataset == "xbox" &&
+            game.Title?.Contains(queryText, StringComparison.OrdinalIgnoreCase) == true)
+        .Skip(skip)
+        .Take(top)
+        .ToList();
+
+    var response = new SearchResponse
     {
- var packages = new[] {
-   new { title = "A very extensive set of extension methods", value = "FluentAssertions" },
-   new { title = "Fluent UI Library", value = "FluentUI" }};
+        Value = new SearchResponseValue { Results = results }
+    };
 
- var searchResponseData = new
- {
-     type = "application/vnd.microsoft.search.searchResponse",
-     value = new
-     {
-  results = packages
-     }
- };
- var jsonString = JsonConvert.SerializeObject(searchResponseData);
- JObject jsonData = JObject.Parse(jsonString);
- return new InvokeResponse()
- {
-     Status = 200,
-     Body = jsonData
- };
-    }
+    return Task.FromResult(new InvokeResponse<SearchResponse>(200, response));
+});
 
-    return null;
-}
+webApp.Run();
 ```
 
-#### [Node.js](#tab/nodejs)
+* `OnSearch` registers the handler for search invoke activities. Use it instead of overriding a BotBuilder invoke handler.
+* `SearchResponse.Value.Results` contains the choices for the dropdown. Set each result's `Title` to display text and `Value` to a stable identifier.
+* `InvokeResponse<SearchResponse>` wraps the typed response for the SDK. Set its status to `200` for a successful search, including one with no matches.
 
-```nodejs
-  async onInvokeActivity(context) {
-    if (context._activity.name == 'application/search') {
-      // let searchQuery = context._activity.value.queryText;  // This can be used to filter the results
-      var successResult = {
-        status: 200,
-        body: {
-          "type": "application/vnd.microsoft.search.searchResponse",
-          "value": {
-            "results": [
-              {
-                "value": "FluentAssertions",
-                "title": "A very extensive set of extension methods"
-              },
-              {
-                "value": "FluentUI",
-                "title": "Fluent UI Library"
-              }
-            ]
-          }
-        }
-      }
+#### [TypeScript](#tab/nodejs)
 
-      return successResult;
+Use `App` from `@microsoft/teams.apps` and the response type from `@microsoft/teams.api`.
 
-    }
-  }
+```typescript
+import type { SearchInvokeResponse } from '@microsoft/teams.api';
+import { App } from '@microsoft/teams.apps';
+
+const app = new App();
+const games = [
+  { title: 'Minecraft', value: 'minecraft' },
+  { title: 'Forza Horizon 5', value: 'forza_horizon_5' },
+  { title: 'Sea of Thieves', value: 'sea_of_thieves' },
+];
+
+app.on('card.search', async ({ activity }): Promise<SearchInvokeResponse> => {
+  const { dataset, queryText, queryOptions } = activity.value;
+  const query = queryText.toLowerCase();
+  const skip = Math.max(0, queryOptions?.skip ?? 0);
+  const top = Math.max(0, Math.min(15, queryOptions?.top ?? 15));
+  const results = games
+    .filter((game) => dataset === 'xbox' &&
+      game.title.toLowerCase().includes(query))
+    .slice(skip, skip + top);
+
+  return {
+    statusCode: 200,
+    type: 'application/vnd.microsoft.search.searchResponse',
+    value: { results },
+  };
+});
+
+app.start().catch(console.error);
 ```
 
-#### [JSON](#tab/json)
-
-```json
-{
-    "status": 200,
-    "body" : {
-        "type": "application/vnd.microsoft.search.searchResponse",
-        "value": {
-           "results": [
-                {
-                    "value": "FluentAssertions",
-                    "title": "A very extensive set of extension methods."
-                },
-                {
-                    "value": "FluentUI",
-                    "title": "Fluent UI Library"
-                }
-            ]
-        }
-    }
-}
-```
+* `card.search` routes the `application/search` invoke to your handler. Register this event instead of a generic invoke override.
+* `activity.value` contains the typed search request from Teams. Use `queryText`, `dataset`, and `queryOptions` to select and filter your data.
+* `value.results` supplies the matching dropdown choices to Teams. Return `title` for display and `value` for the submitted identifier.
 
 #### [Python](#tab/python)
 
+Use `App` from `microsoft-teams-apps` and the search models from `microsoft-teams-api`.
+
 ```python
-async def on_invoke_activity(self, context: TurnContext):
-    if context.activity.name == 'application/search':
-        dropdown_card = context.activity.value.get("data", {}).get("choiceselect")
-        search_query = context.activity.value.get("queryText", "")
+import asyncio
 
-        url = f"http://registry.npmjs.com/-/v1/search?{urllib.parse.urlencode({'text': search_query, 'size': 8})}"
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    npm_packages = [
-                        {
-                            'title': obj['package']['name'],
-                            'value': f"{obj['package']['name']} - {obj['package'].get('description', 'No description available')}"
-                        }
-                        for obj in data.get('objects', [])
-                    ]
+from microsoft_teams.api import SearchInvokeActivity
+from microsoft_teams.api.models.search import (
+    SearchInvokeOptions,
+    SearchInvokeResponseValue,
+    SearchInvokeResult,
+    SearchResponse,
+)
+from microsoft_teams.apps import ActivityContext, App
 
-                    return self._build_search_response(dropdown_card, npm_packages)
-    return None
+app = App()
+games = [
+    SearchInvokeResult(title="Minecraft", value="minecraft"),
+    SearchInvokeResult(title="Forza Horizon 5", value="forza_horizon_5"),
+    SearchInvokeResult(title="Sea of Thieves", value="sea_of_thieves"),
+]
+
+
+@app.on_card_search
+async def handle_search(
+    ctx: ActivityContext[SearchInvokeActivity],
+) -> SearchResponse:
+    request = ctx.activity.value
+    query = request.query_text.lower()
+    options = request.query_options or SearchInvokeOptions()
+    skip = max(0, options.skip or 0)
+    top = max(0, min(15, options.top if options.top is not None else 15))
+    results = [
+        game for game in games
+        if request.dataset == "xbox" and query in game.title.lower()
+    ][skip:skip + top]
+
+    return SearchResponse(
+        value=SearchInvokeResponseValue(results=results)
+    )
+
+
+if __name__ == "__main__":
+    asyncio.run(app.start())
 ```
+
+* `on_card_search` registers the handler for search invoke activities. Use this decorator instead of a BotBuilder `on_invoke_activity` override.
+* `request.query_text` contains the text used to filter results. Use the snake-case SDK properties for the incoming camel-case JSON fields.
+* `SearchResponse` supplies the typed search response to Teams. Set `value` to `SearchInvokeResponseValue(results=results)`; the model defaults to status code `200` and the search-response MIME type.
+
+#### [JSON](#tab/json)
+
+The following JSON is the successful search response body, not a BotBuilder `{ "status": 200, "body": ... }` return value. The TypeScript and Python handlers return this search-response shape; the .NET handler wraps it in `InvokeResponse<SearchResponse>`. Teams SDK handles the HTTP response.
+
+```json
+{
+    "statusCode": 200,
+    "type": "application/vnd.microsoft.search.searchResponse",
+    "value": {
+        "results": [
+            {
+                "title": "Minecraft",
+                "value": "minecraft"
+            }
+        ]
+    }
+}
+```
+
+* `statusCode` indicates whether the search request succeeded. Set it to `200` when you return matching choices or an empty result list.
+* `type` identifies the payload as a search response. Set it to `application/vnd.microsoft.search.searchResponse`.
+* `value.results` contains the choices returned for this query. The query `mine` returns the display title `Minecraft` and identifier `minecraft`.
 
 ---
 
@@ -570,19 +631,25 @@ The following code snippet shows an example of a bot invoke request for the card
         "data": {
             "country": "<value of the country input>"
         }
-    },
-    // …. other fields
+    }
 }
 ```
 
 ## Code sample
 
-|**Sample name** | **Description** | **.NET** | **Node.js** | **Manifest**
-|----------------|-----------------|--------------|----------------|----------------|
-| Typeahead search control on Adaptive Cards |Demonstrating the feature of typeahead search (static, dynamic and dependant) control in Adaptive Cards using sent bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp/demo-manifest/Typeahead-search-adaptive-cards.zip)
+| Sample name | Description | TypeScript | Python |
+| --- | --- | --- | --- |
+| Teams SDK Adaptive Card examples | Includes a dynamic typeahead card and its search handler. | [View](https://github.com/microsoft/teams.ts/tree/main/examples/cards) | [View](https://github.com/microsoft/teams.py/tree/main/examples/cards) |
+
+For .NET, see the [Teams SDK search-handler API](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/Handlers/AdaptiveCardHandlers.cs) and [search-handler tests](https://github.com/microsoft/teams.net/blob/main/test/Microsoft.Teams.Apps.UnitTests/SearchHandlerTests.cs). These are API and test references, not a standalone app sample.
+
+> [!NOTE]
+> These references cover dynamic typeahead search, not a complete dependent-input implementation. The snippets in this article search the `xbox` dataset without using associated input values. For the dependent-input request shape, see [Dependent inputs](#dependent-inputs).
 
 ## See also
 
 * [Cards and dialogs](../cards-and-task-modules.md)
 * [Universal Actions for Adaptive Cards](Universal-actions-for-adaptive-cards/Overview.md)
 * [Media elements in Adaptive Card](media-elements-in-adaptive-cards.md)
+* [Building Adaptive Cards](build-with-teams-sdk.md)
+* [Microsoft Teams SDK overview](../../teams-sdk-overview.md)
