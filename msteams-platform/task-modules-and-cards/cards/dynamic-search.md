@@ -81,20 +81,20 @@ The following properties are the new additions to the [`Input.ChoiceSet`](https:
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| style | Compact <br/> Expanded <br/> Filtered | No | Adds filtered style to the list of supported validations for static typeahead. |
-| choices.data | Data.Query | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
-| value | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
+| `style` | `Compact` <br/> `Expanded` <br/> `Filtered` | No | Adds `filtered` style to the list of supported validations for static typeahead. |
+| `choices.data` | `Data.Query` | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
+| `value` | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
 
-### Data.Query
+### `Data.Query`
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| type | Data.Query | Yes | Specifies that it's a Data.Query object. |
-| dataset | String | Yes | Specifies the type of data that is fetched dynamically. |
-| value | String | No | Populates for the invoke request to the agent with the input that the user provided to the `ChoiceSet`. |
-| count | Number | No | Populates for the invoke request to the agent to specify the number of elements that must be returned. The agent ignores it if the users want to send a different amount. |
-| skip | Number | No | Populates for the invoke request to the agent to indicate that users want to paginate and move ahead in the list. |
-| associatedInputs | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
+| `type` | `Data.Query` | Yes | Specifies that it's a `Data.Query` object. |
+| `dataset` | String | Yes | Specifies the type of data that is fetched dynamically. |
+| `value` | String | No | Populates for the invoke request to the agent with the input that the user provided to the `ChoiceSet`. |
+| `count` | Number | No | Populates for the invoke request to the agent to specify the number of elements that must be returned. The agent ignores it if the users want to send a different amount. |
+| `skip` | Number | No | Populates for the invoke request to the agent to indicate that users want to paginate and move ahead in the list. |
+| `associatedInputs` | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
 
 When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the agent. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the agent to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
 
@@ -516,19 +516,19 @@ You can design Adaptive Cards in Teams where the value of an input depends on th
 
 To create dependent inputs in an Adaptive Card, use the following properties:
 
-1. **valueChangedAction**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the agent when a user changes the value of an input in the card.
+1. **`valueChangedAction`**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the agent when a user changes the value of an input in the card.
 
-1. **Action.ResetInputs**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
+1. **`Action.ResetInputs`**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
 
-1. **associatedInputs**: Define this property under the [Data.Query](#dataquery) object. This property ensures that when Teams makes a data query request to your agent, it includes the values of all the inputs in the card.
+1. **`associatedInputs`**: Define this property under the [`Data.Query`](#dataquery) object. This property ensures that when Teams makes a data query request to your agent, it includes the values of all the inputs in the card.
 
-### Action.ResetInputs
+### `Action.ResetInputs`
 
 The `Action.ResetInputs` property resets the values of the inputs in an Adaptive Card. By default, the `Action.ResetInputs` property resets the values of all the inputs in an Adaptive Card. If you must reset particular input values, define the IDs of the elements containing those values in the `targetInputIds` property.
 
 | Property| Type | Required | Description |
 |---|---|---|---|
-| `valueChangedAction` | Action.ResetInputs | ✔️ | Contains the `Action.ResetInputs` property. |
+| `valueChangedAction` | `Action.ResetInputs` | ✔️ | Contains the `Action.ResetInputs` property. |
 | `Action.ResetInputs` | String | ✔️ | Resets the input values. |
 | `targetInputIds` | Array of strings | | Defines the IDs of the input values to be reset. |
 | `id` | String | | A unique identifier for the action. |
