@@ -63,15 +63,16 @@ The following image illustrates mobile experience of typeahead search:
 
 ## Implement typeahead search
 
-`Input.ChoiceSet` is one of the important input components in Adaptive Cards. You can add a typeahead search control to `Input.ChoiceSet` component to implement typeahead search. You can search and select the required information with the following selections:
+`Input.ChoiceSet` is one of the important input components in Adaptive Cards. You can add a typeahead search control to `Input.ChoiceSet` component to implement typeahead search. The control displays choices as follows:
 
-* Dropdown, such as expanded selection.
-* Radio button, such as single selection.
-* Checkboxes, such as multiple selections.
+* Dropdown: set `style` to `compact`.
+* Radio buttons: set `style` to `expanded` and `isMultiSelect` to `false`.
+* Checkboxes: set `style` to `expanded` and `isMultiSelect` to `true`.
+* Searchable dropdown: set `style` to `filtered`.
 
 > [!NOTE]
 >
-> * The `Input.ChoiceSet` control is based on the style and `isMultiSelect` properties.
+> * The `Input.ChoiceSet` control is based on the `style` and `isMultiSelect` properties.
 > * To use dynamic typeahead search in group chat, include `groupchat` in the `scopes` array of your app manifest's `bots` entry, then install the agent in that group chat.
 > * The number of options in the dropdown is limited to 15.
 
@@ -87,14 +88,17 @@ The following properties are the new additions to the [`Input.ChoiceSet`](https:
 
 ### `Data.Query`
 
+In your card payload, configure the `choices.data` object with `type`, `dataset`, and, optionally, `associatedInputs`.
+
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
 | `type` | `Data.Query` | Yes | Specifies that it's a `Data.Query` object. |
-| `dataset` | String | Yes | Specifies the type of data that is fetched dynamically. |
-| `value` | String | No | Populates for the invoke request to the agent with the input that the user provided to the `ChoiceSet`. |
-| `count` | Number | No | Populates for the invoke request to the agent to specify the number of elements that must be returned. The agent ignores it if the users want to send a different amount. |
-| `skip` | Number | No | Populates for the invoke request to the agent to indicate that users want to paginate and move ahead in the list. |
+| `dataset` | String | Yes | Identifies the dataset your agent searches. |
+| `count` | Number | No | The maximum number of results to request, supplied by the client. |
+| `skip` | Number | No | The number of results to skip, supplied by the client. |
 | `associatedInputs` | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
+
+Teams controls pagination; don't set `count` or `skip` in your card payload. When a user types, Teams sends an `application/search` invoke activity. Its `value` payload contains `queryText` for the user's search text, `queryOptions.top` for the requested page size, and `queryOptions.skip` for the number of results to skip. These request fields are separate from the card's `Data.Query` configuration. For an example, see [Invoke request](#invoke-request).
 
 When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the agent. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the agent to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
 
