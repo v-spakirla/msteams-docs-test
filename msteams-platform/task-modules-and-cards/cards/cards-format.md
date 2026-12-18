@@ -8,13 +8,9 @@ ms.date: 12/18/2026
 
 # Format cards in Teams
 
-> [!IMPORTANT]
+> [!NOTE]
 >
-> This documentation is considered legacy. For comprehensive information and resources related to text formatting in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
+> For more information about text formatting in Adaptive Cards, see the [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [RichTextBlock](https://adaptivecards.microsoft.com/?topic=RichTextBlock) reference pages.
 
 Following are the two ways to add rich text formatting to your cards:
 
@@ -1682,9 +1678,9 @@ You can test formatting in your own cards by modifying this code, where the text
 
 ## Code samples
 
-| S.No. | Description | .NET | Node.js (TypeScript) |
-|:--|:--|:--|---|
-| 1 | This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) |
+| Description | .NET | Node.js (TypeScript) |
+|:--|:--|---|
+| This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) |
 
 For instructions to configure and run the sample, see the [Bot Cards setup instructions](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-cards/README.md).
 
