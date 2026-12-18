@@ -3,18 +3,14 @@ title: Search Types & Usage in Adaptive Cards
 description: In this module, learn how to use Input.ChoiceSet to implement static and dynamic typeahead search and dependent inputs in Adaptive Cards.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 01/23/2025
+ms.date: 12/17/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Typeahead search in Adaptive Cards
 
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to typahead search in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=dynamic-typeahead).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
+> [!NOTE]
+> For more information about dynamic search, see [Dynamic typeahead search](https://adaptivecards.microsoft.com/?topic=dynamic-typeahead) in the Adaptive Cards documentation.
 
 Typeahead search functionality in Adaptive Cards gives an enhanced search experience on `Input.ChoiceSet` component. It provides a list of choices to enter text in the search field. You can incorporate typeahead search with Adaptive Cards to search and select data.
 
@@ -30,7 +26,7 @@ As user starts entering the texts, the choices are filtered, which partially mat
 
 The following image demonstrates static typeahead search:
 
-![Graphical representation demonstrates the static typehead search.](~/assets/images/Cards/static-typeahead-search.gif)
+![Animation of single-select and multi-select game inputs in a game-purchase Adaptive Card in Teams on mobile.](~/assets/images/Cards/static-typeahead-search.gif)
 
 ## Dynamic typeahead search
 
@@ -38,9 +34,12 @@ Dynamic typeahead search is useful to search and select data from large data set
 
 # [Desktop](#tab/desktop)
 
-:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop.png" alt-text="Dynamic typeahead search":::
+> [!NOTE]
+> These screenshots are illustrative and show an earlier Teams interface. Their layout and sample fields, including **Cost Center**, differ from the simplified JSON example in this article.
 
-:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop-2.png" alt-text="Dynamic typeahead search 2":::
+:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop.png" alt-text="Screenshot of a game-purchase Adaptive Card in Teams on desktop with Game, Multi-Game, Needed by, and Cost Center fields.":::
+
+:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop-2.png" alt-text="Screenshot of the Game dropdown in Teams on desktop with mine entered and Minecraft among the search results.":::
 
 # [Mobile](#tab/mobile)
 
@@ -48,17 +47,17 @@ Android and iOS mobile clients support typeahead search in Adaptive Cards.
 
 **Scenario**
 
-John is a store employee who works at an Xbox retail store. The store uses a bot to take new purchase requests from customers. A customer can search from the thousands of games available. Typeahead search in Adaptive Cards is used to search and select customers' choices.
+John is a store employee who works at an Xbox retail store. The store uses an agent to take new purchase requests from customers. A customer can search from the thousands of games available. Typeahead search in Adaptive Cards is used to search and select customers' choices.
 
 **To use typeahead search in Adaptive Cards**
 
-1. User A opens the store bot.
-1. User A sends a command to the bot for a **New customer request**. The bot responds with the Adaptive Card that has `Input.ChoiceSet` component.
+1. User A opens the store agent.
+1. User A sends a command to the agent for a **New customer request**. The agent responds with the Adaptive Card that has `Input.ChoiceSet` component.
 1. User A uses typeahead search to search and select the information based on the customer's choice.
 
 The following image illustrates mobile experience of typeahead search:
 
-![Graphical representation demonstrates the static typehead search.](~/assets/images/Cards/static-typeahead-search.gif)
+![Animation of single-select and multi-select game inputs in a game-purchase Adaptive Card in Teams on mobile.](~/assets/images/Cards/static-typeahead-search.gif)
 
 ---
 
@@ -67,226 +66,91 @@ The following image illustrates mobile experience of typeahead search:
 
 ## Implement typeahead search
 
-`Input.ChoiceSet` is one of the important input components in Adaptive Cards. You can add a typeahead search control to `Input.ChoiceSet` component to implement typeahead search. You can search and select the required information with the following selections:
+`Input.ChoiceSet` is one of the important input components in Adaptive Cards. You can add a typeahead search control to `Input.ChoiceSet` component to implement typeahead search. The control displays choices as follows:
 
-* Dropdown, such as expanded selection.
-* Radio button, such as single selection.
-* Checkboxes, such as multiple selections.
+* Dropdown: set `style` to `compact`.
+* Radio buttons: set `style` to `expanded` and `isMultiSelect` to `false`.
+* Checkboxes: set `style` to `expanded` and `isMultiSelect` to `true`.
+* Searchable dropdown: set `style` to `filtered`.
 
 > [!NOTE]
 >
-> * The `Input.ChoiceSet` control is based on the style and `isMultiSelect` properties.
-> * To use dynamic typeahead search in group chat, the user must add `groupchat` scope to the bot installation scope in the app manifest and install it to that particular group chat.
-> * The number of options in the dropdown is limited to 15.
+> * The `Input.ChoiceSet` control is based on the `style` and `isMultiSelect` properties.
+> * To use dynamic typeahead search in group chat, include `groupchat` in the `scopes` array of your app manifest's `bots` entry, then install the agent in that group chat.
+> * For dynamic search, Teams specifies the requested page size in `queryOptions.top`. The handlers in this article cap each response at 15 results.
 
 ### Schema properties
 
-The following properties are the new additions to the [`Input.ChoiceSet`](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) schema to enable typeahead search:
+Use the following [`Input.ChoiceSet`](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) properties to configure typeahead search:
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| style | Compact <br/> Expanded <br/> Filtered | No | Adds filtered style to the list of supported validations for static typeahead. |
-| choices.data | Data.Query | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
-| value | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
+| `style` | String | No | Allowed values: `compact`, `expanded`, and `filtered`. Set to `filtered` to enable static typeahead search. |
+| `choices.data` | `Data.Query` | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
+| `value` | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
 
-### Data.Query
+### `Data.Query`
+
+In your card payload, configure the `choices.data` object with `type`, `dataset`, and, optionally, `associatedInputs`.
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| type | Data.Query | Yes | Specifies that it's a Data.Query object. |
-| dataset | String | Yes | Specifies the type of data that is fetched dynamically. |
-| value | String | No | Populates for the invoke request to the bot with the input that the user provided to the `ChoiceSet`. |
-| count | Number | No | Populates for the invoke request to the bot to specify the number of elements that must be returned. The bot ignores it if the users want to send a different amount. |
-| skip | Number | No | Populates for the invoke request to the bot to indicate that users want to paginate and move ahead in the list. |
-| associatedInputs | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
+| `type` | String | Yes | Must be `Data.Query`. |
+| `dataset` | String | Yes | Identifies the dataset your agent searches. |
+| `count` | Number | No | The maximum number of results to request, supplied by the client. |
+| `skip` | Number | No | The number of results to skip, supplied by the client. |
+| `associatedInputs` | String | No | Specifies the input values associated with the `Data.Query` object. Allowed values: `auto`, `none` |
 
-When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the bot. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the bot to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
+Teams controls pagination; don't set `count` or `skip` in your card payload. When a user types, Teams sends an `application/search` invoke activity. Its `value` payload contains `queryText` for the user's search text, `queryOptions.top` for the requested page size, and `queryOptions.skip` for the number of results to skip. These request fields are separate from the card's `Data.Query` configuration. For an example, see [Invoke request](#invoke-request).
+
+When you define the `associatedInputs` property under the `Data.Query` object and set it to `auto`, Teams includes all input values of the card in the data query request sent to the agent. If you set the value to `none`, Teams doesn't include any input values in the data query request. This property allows the agent to use input values as search filters to refine dynamic typeahead search. For more information, see [dependent inputs](#dependent-inputs).
 
 ### Example
 
-The example payload which contains static and dynamic typeahead search with single and multi select options as follows:
+The following card demonstrates static single-select and dynamic multi-select typeahead search. Each input uses `label` instead of a separate text block to provide an associated label for assistive technologies.
+
+In the multi-select control, the static options in `choices` complement the choices retrieved dynamically through `choices.data`.
+
+> [!NOTE]
+> The card examples in this article use Adaptive Cards version `1.6`, which [Teams supports](cards-reference.md#adaptive-card). The `filtered` style was introduced in the standard schema in version `1.5`, and `choices.data` and `Data.Query` were added in version `1.6`. Teams handles dynamic search through `application/search` invoke activities; declaring a schema version doesn't enable dynamic search in other hosts that don't implement it.
+>
+> The Adaptive Cards hub's [`Input.ChoiceSet` reference](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) lists `choices.data` as version `1.5`, and its dynamic-search and input-linking examples use `1.5`. This article uses `1.6` consistently to match the published standard schema.
 
 ```json
 {
   "type": "AdaptiveCard",
+  "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.6",
   "body": [
+    { "type": "TextBlock", "text": "Game Purchase", "weight": "Bolder", "wrap": true },
     {
-      "columns": [
-        {
-          "width": "1",
-          "items": [
-            {
-              "size": null,
-              "url": "https://urlp.asm.skype.com/v1/url/content?url=https%3a%2f%2fi.imgur.com%2fhdOYxT8.png",
-              "height": "auto",
-              "type": "Image"
-            }
-          ],
-          "type": "Column"
-        },
-        {
-          "width": "2",
-          "items": [
-            {
-              "size": "extraLarge",
-              "text": "Game Purchase",
-              "weight": "bolder",
-              "wrap": true,
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
+      "type": "Input.ChoiceSet",
+      "id": "choiceGameSingle",
+      "label": "Game",
+      "style": "filtered",
+      "placeholder": "Search for a game",
+      "choices": [
+        { "title": "Call of Duty", "value": "call_of_duty" },
+        { "title": "Death's Door", "value": "deaths_door" },
+        { "title": "Grand Theft Auto V", "value": "grand_theft" },
+        { "title": "Minecraft", "value": "minecraft" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "choiceGameMulti",
+      "label": "Multi-Game",
+      "style": "filtered",
+      "isMultiSelect": true,
+      "value": "static_option_2",
+      "choices": [
+        { "title": "Static Option 1", "value": "static_option_1" },
+        { "title": "Static Option 2", "value": "static_option_2" },
+        { "title": "Static Option 3", "value": "static_option_3" }
       ],
-      "type": "ColumnSet"
+      "choices.data": { "type": "Data.Query", "dataset": "xbox" }
     },
-    {
-      "text": "Please fill out the below form to send a game purchase request.",
-      "wrap": true,
-      "type": "TextBlock"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Game: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "stretch",
-          "items": [
-            {
-              "choices": [
-                {
-                  "title": "Call of Duty",
-                  "value": "call_of_duty"
-                },
-                {
-                  "title": "Death's Door",
-                  "value": "deaths_door"
-                },
-                {
-                  "title": "Grand Theft Auto V",
-                  "value": "grand_theft"
-                },
-                {
-                  "title": "Minecraft",
-                  "value": "minecraft"
-                }
-              ],
-              "style": "filtered",
-              "placeholder": "Search for a game",
-              "id": "choiceGameSingle",
-              "type": "Input.ChoiceSet"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Multi-Game: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "stretch",
-          "items": [
-            {
-              "choices": [
-                {
-                  "title": "Static Option 1",
-                  "value": "static_option_1"
-                },
-                {
-                  "title": "Static Option 2",
-                  "value": "static_option_2"
-                },
-                {
-                  "title": "Static Option 3",
-                  "value": "static_option_3"
-                }
-              ],
-              "value": "Static_option_2",
-              "isMultiSelect": true,
-              "style": "filtered",
-              "choices.data": {
-                "type": "Data.Query",
-                "dataset": "xbox"
-              },
-              "id": "choiceGameMulti",
-              "type": "Input.ChoiceSet"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "columns": [
-        {
-          "width": "auto",
-          "items": [
-            {
-              "text": "Needed by: ",
-              "wrap": true,
-              "height": "stretch",
-              "type": "TextBlock"
-            }
-          ],
-          "type": "Column"
-        },
-        {
-          "width": "stretch",
-          "items": [
-            {
-              "id": "choiceDate",
-              "type": "Input.Date"
-            }
-          ],
-          "type": "Column"
-        }
-      ],
-      "type": "ColumnSet"
-    },
-    {
-      "text": "Buy and download digital games and content directly from your Xbox console, Windows 10 PC, or at Xbox.com.",
-      "wrap": true,
-      "type": "TextBlock"
-    },
-    {
-      "text": "Earn points for what you already do on Xbox, then redeem your points on real rewards. Play more, get rewarded. Start earning today.",
-      "wrap": true,
-      "type": "TextBlock"
-    }
+    { "type": "Input.Date", "id": "choiceDate", "label": "Needed by" }
   ],
   "actions": [
     {
@@ -301,148 +165,211 @@ The example payload which contains static and dynamic typeahead search with sing
       "title": "Request Purchase",
       "type": "Action.Submit"
     }
-  ],
-  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-  "version": "1.2"
+  ]
 }
 ```
 
 ## Code snippets for invoke request and response
 
+When a user types in a dynamic `Input.ChoiceSet`, Teams sends an `application/search` invoke activity to your app. Use a Teams SDK search handler to return matching choices. This is different from the `adaptiveCard/action` invoke used by `Action.Execute`.
+
 ### Invoke request
+
+The following activity excerpt shows a query for the `xbox` dataset in the earlier card:
 
 ```json
 {
     "name": "application/search",
     "type": "invoke",
     "value": {
-        "queryText": "fluentui",
+        "queryText": "mine",
         "queryOptions": {
             "skip": 0,
             "top": 15
         },
-        "dataset": "npm"
+        "dataset": "xbox"
     },
     "locale": "en-US",
-    "localTimezone": "America/Los_Angeles",
-    // …. other fields
+    "localTimezone": "America/Los_Angeles"
 }
 ```
+
+* `dataset` identifies the collection that your handler searches. Set it to `xbox` to match the card's `choices.data.dataset`.
+* `queryText` contains the text the user enters. In this example, `mine` matches `Minecraft`.
+* `queryOptions` requests a result page. Here, `skip: 0` starts at the first match and `top: 15` requests up to 15 choices.
 
 ### Response
 
-#### [.NET](#tab/csharp)
+The following examples use Teams SDK search handlers. Add the handler to your configured [Teams SDK app](../../teams-sdk-overview.md). The examples include app initialization and startup; if you already have an app, reuse that instance instead.
+
+Each handler searches a local game catalog, applies pagination after filtering, and returns at most 15 choices. Requests for datasets other than `xbox` return an empty result list. Replace the local catalog with your data source and add dataset routing as needed.
+
+:::zone pivot="teams-sdk-csharp"
+
+Use the `Microsoft.Teams.Apps` package. Register `OnSearch` before starting your ASP.NET Core app.
 
 ```csharp
-protected override async Task<InvokeResponse> OnInvokeActivityAsync(ITurnContext<IInvokeActivity> turnContext, CancellationToken cancellationToken)
+using Microsoft.Teams.Apps;
+using Microsoft.Teams.Apps.Handlers;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddTeamsBotApplication();
+var webApp = builder.Build();
+TeamsBotApplication app = webApp.UseTeamsBotApplication();
+
+SearchResult[] games =
+[
+    new() { Title = "Minecraft", Value = "minecraft" },
+    new() { Title = "Forza Horizon 5", Value = "forza_horizon_5" },
+    new() { Title = "Sea of Thieves", Value = "sea_of_thieves" }
+];
+
+app.OnSearch((context, cancellationToken) =>
 {
-    if (turnContext.Activity.Name == "application/search")
+    var query = context.Activity.Value;
+    var queryText = query?.QueryText ?? string.Empty;
+    var skip = Math.Max(0, query?.QueryOptions?.Skip ?? 0);
+    var top = Math.Clamp(query?.QueryOptions?.Top ?? 15, 0, 15);
+    var results = games
+        .Where(game => query?.Dataset == "xbox" &&
+            game.Title?.Contains(queryText, StringComparison.OrdinalIgnoreCase) == true)
+        .Skip(skip)
+        .Take(top)
+        .ToList();
+
+    var response = new SearchResponse
     {
- var packages = new[] {
-   new { title = "A very extensive set of extension methods", value = "FluentAssertions" },
-   new { title = "Fluent UI Library", value = "FluentUI" }};
+        Value = new SearchResponseValue { Results = results }
+    };
 
- var searchResponseData = new
- {
-     type = "application/vnd.microsoft.search.searchResponse",
-     value = new
-     {
-  results = packages
-     }
- };
- var jsonString = JsonConvert.SerializeObject(searchResponseData);
- JObject jsonData = JObject.Parse(jsonString);
- return new InvokeResponse()
- {
-     Status = 200,
-     Body = jsonData
- };
-    }
+    return Task.FromResult(new InvokeResponse<SearchResponse>(200, response));
+});
 
-    return null;
-}
+webApp.Run();
 ```
 
-#### [Node.js](#tab/nodejs)
+* `OnSearch` registers the handler for search invoke activities. Use it instead of overriding a BotBuilder invoke handler.
+* `SearchResponse.Value.Results` contains the choices for the dropdown. Set each result's `Title` to display text and `Value` to a stable identifier.
+* `InvokeResponse<SearchResponse>` wraps the typed response for the SDK. Set its status to `200` for a successful search, including one with no matches.
 
-```nodejs
-  async onInvokeActivity(context) {
-    if (context._activity.name == 'application/search') {
-      // let searchQuery = context._activity.value.queryText;  // This can be used to filter the results
-      var successResult = {
-        status: 200,
-        body: {
-          "type": "application/vnd.microsoft.search.searchResponse",
-          "value": {
-            "results": [
-              {
-                "value": "FluentAssertions",
-                "title": "A very extensive set of extension methods"
-              },
-              {
-                "value": "FluentUI",
-                "title": "Fluent UI Library"
-              }
-            ]
-          }
-        }
-      }
+:::zone-end
 
-      return successResult;
+:::zone pivot="teams-sdk-typescript"
 
-    }
-  }
+Use `App` from `@microsoft/teams.apps` and the response type from `@microsoft/teams.api`.
+
+```typescript
+import type { SearchInvokeResponse } from '@microsoft/teams.api';
+import { App } from '@microsoft/teams.apps';
+
+const app = new App();
+const games = [
+  { title: 'Minecraft', value: 'minecraft' },
+  { title: 'Forza Horizon 5', value: 'forza_horizon_5' },
+  { title: 'Sea of Thieves', value: 'sea_of_thieves' },
+];
+
+app.on('card.search', async ({ activity }): Promise<SearchInvokeResponse> => {
+  const { dataset, queryText, queryOptions } = activity.value;
+  const query = queryText.toLowerCase();
+  const skip = Math.max(0, queryOptions?.skip ?? 0);
+  const top = Math.max(0, Math.min(15, queryOptions?.top ?? 15));
+  const results = games
+    .filter((game) => dataset === 'xbox' &&
+      game.title.toLowerCase().includes(query))
+    .slice(skip, skip + top);
+
+  return {
+    statusCode: 200,
+    type: 'application/vnd.microsoft.search.searchResponse',
+    value: { results },
+  };
+});
+
+app.start().catch(console.error);
 ```
 
-#### [JSON](#tab/json)
+* `card.search` routes the `application/search` invoke to your handler. Register this event instead of a generic invoke override.
+* `activity.value` contains the typed search request from Teams. Use `queryText`, `dataset`, and `queryOptions` to select and filter your data.
+* `value.results` supplies the matching dropdown choices to Teams. Return `title` for display and `value` for the submitted identifier.
+
+:::zone-end
+
+:::zone pivot="teams-sdk-python"
+
+Use `App` from `microsoft-teams-apps` and the search models from `microsoft-teams-api`.
+
+```python
+import asyncio
+
+from microsoft_teams.api import SearchInvokeActivity
+from microsoft_teams.api.models.search import (
+    SearchInvokeOptions,
+    SearchInvokeResponseValue,
+    SearchInvokeResult,
+    SearchResponse,
+)
+from microsoft_teams.apps import ActivityContext, App
+
+app = App()
+games = [
+    SearchInvokeResult(title="Minecraft", value="minecraft"),
+    SearchInvokeResult(title="Forza Horizon 5", value="forza_horizon_5"),
+    SearchInvokeResult(title="Sea of Thieves", value="sea_of_thieves"),
+]
+
+
+@app.on_card_search
+async def handle_search(
+    ctx: ActivityContext[SearchInvokeActivity],
+) -> SearchResponse:
+    request = ctx.activity.value
+    query = request.query_text.lower()
+    options = request.query_options or SearchInvokeOptions()
+    skip = max(0, options.skip or 0)
+    top = max(0, min(15, options.top if options.top is not None else 15))
+    results = [
+        game for game in games
+        if request.dataset == "xbox" and query in game.title.lower()
+    ][skip:skip + top]
+
+    return SearchResponse(
+        value=SearchInvokeResponseValue(results=results)
+    )
+
+
+if __name__ == "__main__":
+    asyncio.run(app.start())
+```
+
+* `on_card_search` registers the handler for search invoke activities. Use this decorator instead of a BotBuilder `on_invoke_activity` override.
+* `request.query_text` contains the text used to filter results. Use the snake-case SDK properties for the incoming camel-case JSON fields.
+* `SearchResponse` supplies the typed search response to Teams. Set `value` to `SearchInvokeResponseValue(results=results)`; the model defaults to status code `200` and the search-response MIME type.
+
+:::zone-end
+
+#### JSON response
+
+The following JSON is the successful search response body, not a BotBuilder `{ "status": 200, "body": ... }` return value. The TypeScript and Python handlers return this search-response shape; the .NET handler wraps it in `InvokeResponse<SearchResponse>`. Teams SDK handles the HTTP response.
 
 ```json
 {
-    "status": 200,
-    "body" : {
-        "type": "application/vnd.microsoft.search.searchResponse",
-        "value": {
-           "results": [
-                {
-                    "value": "FluentAssertions",
-                    "title": "A very extensive set of extension methods."
-                },
-                {
-                    "value": "FluentUI",
-                    "title": "Fluent UI Library"
-                }
-            ]
-        }
+    "statusCode": 200,
+    "type": "application/vnd.microsoft.search.searchResponse",
+    "value": {
+        "results": [
+            {
+                "title": "Minecraft",
+                "value": "minecraft"
+            }
+        ]
     }
 }
 ```
 
-#### [Python](#tab/python)
-
-```python
-async def on_invoke_activity(self, context: TurnContext):
-    if context.activity.name == 'application/search':
-        dropdown_card = context.activity.value.get("data", {}).get("choiceselect")
-        search_query = context.activity.value.get("queryText", "")
-
-        url = f"http://registry.npmjs.com/-/v1/search?{urllib.parse.urlencode({'text': search_query, 'size': 8})}"
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    npm_packages = [
-                        {
-                            'title': obj['package']['name'],
-                            'value': f"{obj['package']['name']} - {obj['package'].get('description', 'No description available')}"
-                        }
-                        for obj in data.get('objects', [])
-                    ]
-
-                    return self._build_search_response(dropdown_card, npm_packages)
-    return None
-```
-
----
+* `statusCode` indicates whether the search request succeeded. Set it to `200` when you return matching choices or an empty result list.
+* `type` identifies the payload as a search response. Set it to `application/vnd.microsoft.search.searchResponse`.
+* `value.results` contains the choices returned for this query. The query `mine` returns the display title `Minecraft` and identifier `minecraft`.
 
 ## Dependent inputs
 
@@ -455,20 +382,21 @@ You can design Adaptive Cards in Teams where the value of an input depends on th
 
 To create dependent inputs in an Adaptive Card, use the following properties:
 
-1. **valueChangedAction**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the bot when a user changes the value of an input in the card.
+1. **`valueChangedAction`**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. Use it to run `Action.ResetInputs` when the input's value changes. For example, changing the country resets the city input. Teams sends the search request to the agent when the user types in the city input.
 
-1. **Action.ResetInputs**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
+1. **`Action.ResetInputs`**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
 
-1. **associatedInputs**: Define this property under the [Data.Query](#dataquery) object. This property ensures that when Teams makes a data query request to your bot, it includes the values of all the inputs in the card.
+1. **`associatedInputs`**: Set this property to `auto` under the [`Data.Query`](#dataquery) object so that Teams includes the values of all the inputs in the card when it makes a data query request to your agent.
 
-### Action.ResetInputs
+### `Action.ResetInputs`
 
-The `Action.ResetInputs` property resets the values of the inputs in an Adaptive Card. By default, the `Action.ResetInputs` property resets the values of all the inputs in an Adaptive Card. If you must reset particular input values, define the IDs of the elements containing those values in the `targetInputIds` property.
+The `Action.ResetInputs` action resets the values of the inputs in an Adaptive Card. By default, the action resets the values of all the inputs in the card. To reset only particular inputs, specify their IDs in the `targetInputIds` property.
+
+To run this action when an input changes, assign the action object to that input element's `valueChangedAction` property. The following table lists the properties of the action object.
 
 | Property| Type | Required | Description |
 |---|---|---|---|
-| `valueChangedAction` | Action.ResetInputs | ✔️ | Contains the `Action.ResetInputs` property. |
-| `Action.ResetInputs` | String | ✔️ | Resets the input values. |
+| `type` | String | Yes | Must be `Action.ResetInputs`. |
 | `targetInputIds` | Array of strings | | Defines the IDs of the input values to be reset. |
 | `id` | String | | A unique identifier for the action. |
 | `requires` | Object | | A list of capabilities the action requires the host application to support. If the host application doesn't support at least one of the listed capabilities, the action isn't rendered, and its fallback is rendered if provided. |
@@ -486,7 +414,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 
 * The `valueChangedAction` property is defined alongside the `country` input to ensure that whenever its value changes, the value of the `city` input is reset.
 * Since the `city` input is required, resetting its value forces the user to select a new city whenever the value of `country` changes.
-* With the `associatedInputs` property defined, when Teams sends a data query request to the bot, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
+* With `associatedInputs` set to `auto`, when Teams sends a data query request to the agent, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
 
 :::image type="content" source="../../assets/images/adaptive-cards/adaptive-card-dependent-input.png" alt-text="Screenshot shows an Adaptive Card with dependent inputs.":::
 
@@ -494,7 +422,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 {
     "type": "AdaptiveCard",
     "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
-    "version": "1.5",
+    "version": "1.6",
     "body": [
         {
             "size": "ExtraLarge",
@@ -554,35 +482,41 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 }
 ```
 
-The following code snippet shows an example of a bot invoke request for the card payload:
+The following invoke-request example shows a user searching for a city by typing `mum` after selecting India:
 
 ```json
 {
     "name": "application/search",
     "type": "invoke",
     "value": {
-        "queryText": "india",
+        "queryText": "mum",
         "queryOptions": {
             "skip": 0,
             "top": 15
         },
         "dataset": "cities",
         "data": {
-            "country": "<value of the country input>"
+            "country": "india"
         }
-    },
-    // …. other fields
+    }
 }
 ```
 
 ## Code sample
 
-|**Sample name** | **Description** | **.NET** | **Node.js** | **Manifest**
-|----------------|-----------------|--------------|----------------|----------------|
-| Typeahead search control on Adaptive Cards |Demonstrating the feature of typeahead search (static, dynamic and dependant) control in Adaptive Cards using sent bot. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-type-ahead-search-adaptive-cards/csharp/demo-manifest/Typeahead-search-adaptive-cards.zip)
+| Sample name | Description | TypeScript | Python |
+| --- | --- | --- | --- |
+| Teams SDK Adaptive Card examples | Includes a dynamic typeahead card and its search handler. | [View](https://github.com/microsoft/teams.ts/tree/main/examples/cards) | [View](https://github.com/microsoft/teams.py/tree/main/examples/cards) |
+
+For .NET, see the [Teams SDK search-handler API](https://github.com/microsoft/teams.net/blob/main/src/Microsoft.Teams.Apps/Handlers/AdaptiveCardHandlers.cs) and [search-handler tests](https://github.com/microsoft/teams.net/blob/main/test/Microsoft.Teams.Apps.UnitTests/SearchHandlerTests.cs). These are API and test references, not a standalone app sample.
+
+> [!NOTE]
+> These references cover dynamic typeahead search, not a complete dependent-input implementation. The snippets in this article search the `xbox` dataset without using associated input values. For the dependent-input request shape, see [Dependent inputs](#dependent-inputs).
 
 ## See also
 
 * [Cards and dialogs](../cards-and-task-modules.md)
 * [Universal Actions for Adaptive Cards](Universal-actions-for-adaptive-cards/Overview.md)
 * [Media elements in Adaptive Card](media-elements-in-adaptive-cards.md)
+* [Building Adaptive Cards](build-with-teams-sdk.md)
+* [Microsoft Teams SDK overview](../../teams-sdk-overview.md)
