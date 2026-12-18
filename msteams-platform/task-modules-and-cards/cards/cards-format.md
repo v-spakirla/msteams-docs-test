@@ -38,7 +38,7 @@ The following card types support Markdown formatting in Teams:
 For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
 > [!NOTE]
-> Markdown isn't supported for OAuth sign in cards in bots.
+> Markdown isn't supported for OAuth sign-in cards in conversational agents.
 
 You can use newlines for Adaptive Cards using `\r` or `\n` escape sequences for newlines in lists. Formatting is different between the desktop and the mobile versions of Teams for Adaptive Cards. Card-based mentions are supported in web, desktop, and mobile clients. You can use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card `Input.Text` input element. You can expand the width of an Adaptive Card using the `width` object. You can enable typeahead support within Adaptive Cards and filter the set of input choices as the user types the input. You can use the `msteams` property to add the ability to display images in Stageview selectively.
 
@@ -210,14 +210,14 @@ Adaptive Cards support emojis. The following card payload shows an Adaptive Card
 
 ### Mention support within Adaptive Cards
 
-You can add @mentions within an Adaptive Card body for bots and message extension responses. To add @mentions in cards, follow the same notification logic and rendering as that of message based [mentions in channel and group chat conversations](../../bots/how-to/conversations/channel-and-group-conversations.md#work-with-mentions).
+You can add @mentions within an Adaptive Card body for agents and message extension responses. To add @mentions in cards, follow the same notification logic and rendering as that of message based [mentions in channel and group chat conversations](../../bots/how-to/conversations/channel-and-group-conversations.md#work-with-mentions).
 
-Bots and message extensions can include mentions within the card content in [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [FactSet](https://adaptivecards.microsoft.com/?topic=FactSet) elements.
+Agents and message extensions can include mentions within the card content in [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [FactSet](https://adaptivecards.microsoft.com/?topic=FactSet) elements.
 
 > [!NOTE]
 >
-> * Channel and team mentions aren't supported in bot messages.
-> * You can @mention multiple users in a single Adaptive Card message, however, ensure that the message size limit doesn't exceed 28 KB for [Incoming Webhooks](~/webhooks-and-connectors/how-to/add-incoming-webhook.md) and 100 KB for a [bot message](~/bots/how-to/format-your-bot-messages.md).
+> * Channel and team mentions aren't supported in agent messages.
+> * You can @mention multiple users in a single Adaptive Card message, however, ensure that the message size limit doesn't exceed 28 KB for [Incoming Webhooks](~/webhooks-and-connectors/how-to/add-incoming-webhook.md) and 100 KB for an [agent message](~/bots/how-to/format-your-bot-messages.md).
 > * Adaptive Cards sent from Incoming Webhooks only support user mentions and don't support bot mentions.
 
 To include a mention in an Adaptive Card, your app needs to include the following elements:
@@ -263,25 +263,27 @@ The following code shows an example of Adaptive Card with a mention:
 
 ### Microsoft Entra Object ID and UPN in user mention
 
-Teams platform allows you to mention users with their Microsoft Entra Object ID and User Principle Name (UPN), in addition to the existing mention IDs. Bots with Adaptive Cards and Connectors with Incoming Webhooks support the two user mention IDs.
+Teams platform allows you to mention users with their Microsoft Entra Object ID and User Principle Name (UPN), in addition to the existing mention IDs. Agents with Adaptive Cards and Connectors with Incoming Webhooks support the two user mention IDs.
 
 The following table describes the newly supported user mention IDs:
 
 | IDs | Supporting capabilities | Description | Example |
 | ---------- | -------- | --------------- | --------- |
-| Microsoft Entra Object ID | Bot, Connector | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
-| UPN | Bot, Connector | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
+| Microsoft Entra Object ID | Agent, Connector | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
+| UPN | Agent, Connector | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
 
-#### User mention in bots with Adaptive Cards
+<a name="user-mention-in-bots-with-adaptive-cards"></a>
 
-Bots support user mention with the Microsoft Entra Object ID and UPN, in addition to the existing IDs. The support for two new IDs is available in bots for text messages, Adaptive Cards body, and message extension response. Bots support the mention IDs in conversation and `invoke` scenarios. The user gets activity feed notification when being @mentioned with the IDs.
+#### User mention in agents with Adaptive Cards
+
+Agents support user mention with the Microsoft Entra Object ID and UPN, in addition to the existing IDs. The support for two new IDs is available in agents for text messages, Adaptive Cards body, and message extension response. Agents support the mention IDs in conversation and `invoke` scenarios. The user gets activity feed notification when being @mentioned with the IDs.
 
 > [!NOTE]
-> Schema update and UI/UX changes aren't required for user mentions with Adaptive Cards in Bot.
+> Schema update and UI/UX changes aren't required for user mentions with Adaptive Cards in agents.
 
 ##### Example
 
-Example for user mention in bots with Adaptive Cards as follows:
+Example for user mention in agents with Adaptive Cards as follows:
 
 ```json
 {
@@ -317,9 +319,9 @@ Example for user mention in bots with Adaptive Cards as follows:
 }
 ```
 
-Following image illustrates the user mention with Adaptive Card in Bot:
+The following image shows a user mention in an Adaptive Card sent by an agent:
 
-:::image type="content" source="../../assets/images/authentication/user-mention-in-bot.png" alt-text="Screenshot shows a user mention in bot with Adaptive Card.":::
+:::image type="content" source="../../assets/images/authentication/user-mention-in-bot.png" alt-text="Screenshot of a user mention in an Adaptive Card sent by an agent.":::
 
 #### User mention in Incoming Webhook with Adaptive Cards
 
@@ -481,7 +483,7 @@ The following table lists the properties of the `Component` element:
 
 Adaptive Components are high-level components powered by [templating](/adaptive-cards/templating/) and native Adaptive Card elements. The type `component` can be used anywhere inside the card body and the component data is defined in the `properties` attribute. The component data under `properties` is passed directly to the component. The `properties` property defines the format for Persona and Persona Set and all other properties under `properties` is ignored by `component` type in the Adaptive Card schema.
 
-Your bot can query for the list of members and their basic user profiles, including Teams user IDs and Microsoft Entra information, such as `name`, `id`, and `userPrincipalName`. For more information, see [Fetch the roster or user profile](../../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile).
+Your agent can query for the list of members and their basic user profiles, including Teams user IDs and Microsoft Entra information, such as `name`, `id`, and `userPrincipalName`. For more information, see [Fetch the roster or user profile](../../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile).
 
 The following images show the people icon in an Adaptive Card on Teams desktop and mobile clients:
 
@@ -511,7 +513,7 @@ When a user selects a people icon, it displays the people card of that user.
 Use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card [`Input.Text`](https://adaptivecards.microsoft.com/?topic=Input.Text) input element.
 
 > [!NOTE]
-> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [bot configuration](../../build-your-first-app/build-bot.md#4-register-your-bot-endpoint).
+> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [messaging endpoint configuration](../../build-your-first-app/build-bot.md#4-register-your-bot-endpoint).
 
 To mask information in Adaptive Cards, add the `style` property to **type** `input.text`, and set its value to **Password**.
 
@@ -1048,11 +1050,11 @@ In the following example, there are two primary actions and one secondary action
 ```
 
 > [!NOTE]
-> The overflow menu behaves differently on a bot sent card and a message extension card for the root level `actions` in an Adaptive Card. The overflow menu on a bot sent card appears as a pop-up context menu and on the message extension card it appears at the upper-right corner under the More options (**...**) icon. The behavior isn't applicable to the `ActionSet` in an Adaptive Card.
+> The overflow menu behaves differently on an agent-sent card and a message extension card for the root level `actions` in an Adaptive Card. The overflow menu on an agent-sent card appears as a pop-up context menu and on the message extension card it appears at the upper-right corner under the More options (**...**) icon. The behavior isn't applicable to the `ActionSet` in an Adaptive Card.
 
-The following image is an example of overflow menu in a bot sent card and a message extension card:
+The following image is an example of overflow menu in an agent-sent card and a message extension card:
 
-:::image type="content" source="../../assets/images/Cards/overflow-menu-card-beahvior.png" alt-text="Screenshot shows an example of the overflow menu behavior in a bot sent card and a messaging extension card.":::
+:::image type="content" source="../../assets/images/Cards/overflow-menu-card-beahvior.png" alt-text="Screenshot of overflow menu behavior in an agent-sent card and a messaging extension card.":::
 
 **Action set**
 
