@@ -382,7 +382,7 @@ To create dependent inputs in an Adaptive Card, use the following properties:
 
 1. **`Action.ResetInputs`**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
 
-1. **`associatedInputs`**: Define this property under the [`Data.Query`](#dataquery) object. This property ensures that when Teams makes a data query request to your agent, it includes the values of all the inputs in the card.
+1. **`associatedInputs`**: Set this property to `auto` under the [`Data.Query`](#dataquery) object so that Teams includes the values of all the inputs in the card when it makes a data query request to your agent.
 
 ### `Action.ResetInputs`
 
@@ -410,7 +410,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 
 * The `valueChangedAction` property is defined alongside the `country` input to ensure that whenever its value changes, the value of the `city` input is reset.
 * Since the `city` input is required, resetting its value forces the user to select a new city whenever the value of `country` changes.
-* With the `associatedInputs` property defined, when Teams sends a data query request to the agent, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
+* With `associatedInputs` set to `auto`, when Teams sends a data query request to the agent, it includes the value of the `country` input. Thus, when the user starts typing in the `city` input, the card returns a list of cities for the selected country.
 
 :::image type="content" source="../../assets/images/adaptive-cards/adaptive-card-dependent-input.png" alt-text="Screenshot shows an Adaptive Card with dependent inputs.":::
 
