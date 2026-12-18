@@ -378,7 +378,7 @@ You can design Adaptive Cards in Teams where the value of an input depends on th
 
 To create dependent inputs in an Adaptive Card, use the following properties:
 
-1. **`valueChangedAction`**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. This property allows you to define the `Action.ResetInputs` action, which triggers a data query request to the agent when a user changes the value of an input in the card.
+1. **`valueChangedAction`**: Define this property on any input element, such as `Input.Text` or `Input.ChoiceSet`. Use it to run `Action.ResetInputs` when the input's value changes. For example, changing the country resets the city input. Teams sends the search request to the agent when the user types in the city input.
 
 1. **`Action.ResetInputs`**: This action resets the values of the inputs you specify under `targetInputIds` to their default values.
 
