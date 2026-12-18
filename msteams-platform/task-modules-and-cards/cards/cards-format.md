@@ -8,6 +8,8 @@ ms.date: 12/18/2026
 
 # Format cards in Teams
 
+Cards in Teams present information, such as notifications, task updates, and forms, within a conversation. You can format card text to emphasize key details, organize content into lists, and link users to related resources.
+
 > [!NOTE]
 >
 > For more information about text formatting in Adaptive Cards, see the [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [RichTextBlock](https://adaptivecards.microsoft.com/?topic=RichTextBlock) reference pages.
@@ -29,8 +31,10 @@ You can format Adaptive Cards and connector cards for Microsoft 365 Groups with 
 
 The following card types support Markdown formatting in Teams:
 
-* Adaptive Cards: Markdown is supported in Adaptive Card `Textblock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards.
-* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields.
+* [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard): Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards.
+* [Connector cards for Microsoft 365 Groups](cards-reference.md#connector-card-for-microsoft-365-groups): Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields.
+
+For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
 > [!NOTE]
 > Markdown isn't supported for OAuth sign in cards in bots.
@@ -936,7 +940,7 @@ The `CodeBlock` element supports the following properties:
 
 Adaptive Card in Teams supports overflow menu. You can populate an overflow menu for all the secondary actions in an Adaptive Card. An overflow menu in an Adaptive Card can be added to the following:
 
-* **Actions**: In actions, the primary buttons appear on the Adaptive Card and the secondary buttons are inside the overflow menu.
+* **[Actions](executing-actions.md#action-types)**: In actions, the primary buttons appear on the Adaptive Card and the secondary buttons are inside the overflow menu.
 
 * [ActionSet](https://adaptivecards.microsoft.com/?topic=ActionSet): ActionSet is a combination of multiple actions in an Adaptive Card. Each action set can have an overflow menu.
 
