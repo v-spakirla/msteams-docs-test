@@ -85,7 +85,7 @@ Use the following [`Input.ChoiceSet`](https://adaptivecards.microsoft.com/?topic
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| `style` | `compact` <br/> `expanded` <br/> `filtered` | No | Adds `filtered` to the list of supported styles for static typeahead search. |
+| `style` | String | No | Allowed values: `compact`, `expanded`, and `filtered`. Set to `filtered` to enable static typeahead search. |
 | `choices.data` | `Data.Query` | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
 | `value` | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
 
@@ -95,7 +95,7 @@ In your card payload, configure the `choices.data` object with `type`, `dataset`
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| `type` | `Data.Query` | Yes | Specifies that it's a `Data.Query` object. |
+| `type` | String | Yes | Must be `Data.Query`. |
 | `dataset` | String | Yes | Identifies the dataset your agent searches. |
 | `count` | Number | No | The maximum number of results to request, supplied by the client. |
 | `skip` | Number | No | The number of results to skip, supplied by the client. |
