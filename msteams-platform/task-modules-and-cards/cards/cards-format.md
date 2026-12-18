@@ -13,7 +13,7 @@ Cards in Teams present information, such as notifications, task updates, and for
 
 > [!NOTE]
 >
-> For more information about text formatting in Adaptive Cards, see the [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [RichTextBlock](https://adaptivecards.microsoft.com/?topic=RichTextBlock) reference pages.
+> For reference documentation, examples, and design guidance, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock). For an overview of the hub and feature updates, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/).
 
 Following are the two ways to add rich text formatting to your cards:
 
@@ -32,8 +32,8 @@ You can format Adaptive Cards and connector cards for Microsoft 365 Groups with 
 
 The following card types support Markdown formatting in Teams:
 
-* [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard): Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards.
-* [Connector cards for Microsoft 365 Groups](cards-reference.md#connector-card-for-microsoft-365-groups): Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields.
+* Adaptive Cards: Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards. For more information, see [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard).
+* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields. For more information, see [Connector card for Microsoft 365 Groups](cards-reference.md#connector-card-for-microsoft-365-groups).
 
 For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
@@ -55,6 +55,8 @@ Formatting is different between the desktop and the mobile versions of Teams for
 | Unordered list | <ul><li>text</li><li>text</li></ul> | ```- Item 1\r- Item 2\r- Item 3``` |
 | Ordered list | <ol><li>text</li><li>text</li></ol> | ```1. Green\r2. Orange\r3. Blue``` |
 | Hyperlinks | [Bing](https://www.bing.com/) | ```[Title](url)``` |
+
+For more information about Markdown text, see the [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) reference. For individually formatted text runs, see the [RichTextBlock](https://adaptivecards.microsoft.com/?topic=RichTextBlock) reference.
 
 The following Markdown tags aren't supported:
 
@@ -1756,3 +1758,4 @@ For instructions to configure and run the sample, see the [Bot Cards setup instr
 * [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
 * [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md)
 * [Adaptive Card Templating SDKs](/adaptive-cards/templating/sdk)
+* [Microsoft Teams SDK overview](../../teams-sdk-overview.md)
