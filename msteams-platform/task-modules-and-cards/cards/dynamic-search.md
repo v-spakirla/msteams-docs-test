@@ -416,12 +416,13 @@ To create dependent inputs in an Adaptive Card, use the following properties:
 
 ### `Action.ResetInputs`
 
-The `Action.ResetInputs` property resets the values of the inputs in an Adaptive Card. By default, the `Action.ResetInputs` property resets the values of all the inputs in an Adaptive Card. If you must reset particular input values, define the IDs of the elements containing those values in the `targetInputIds` property.
+The `Action.ResetInputs` action resets the values of the inputs in an Adaptive Card. By default, the action resets the values of all the inputs in the card. To reset only particular inputs, specify their IDs in the `targetInputIds` property.
+
+To run this action when an input changes, assign the action object to that input element's `valueChangedAction` property. The following table lists the properties of the action object.
 
 | Property| Type | Required | Description |
 |---|---|---|---|
-| `valueChangedAction` | `Action.ResetInputs` | ✔️ | Contains the `Action.ResetInputs` property. |
-| `Action.ResetInputs` | String | ✔️ | Resets the input values. |
+| `type` | String | Yes | Must be `Action.ResetInputs`. |
 | `targetInputIds` | Array of strings | | Defines the IDs of the input values to be reset. |
 | `id` | String | | A unique identifier for the action. |
 | `requires` | Object | | A list of capabilities the action requires the host application to support. If the host application doesn't support at least one of the listed capabilities, the action isn't rendered, and its fallback is rendered if provided. |
