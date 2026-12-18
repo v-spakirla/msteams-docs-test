@@ -77,7 +77,7 @@ The following image illustrates mobile experience of typeahead search:
 >
 > * The `Input.ChoiceSet` control is based on the `style` and `isMultiSelect` properties.
 > * To use dynamic typeahead search in group chat, include `groupchat` in the `scopes` array of your app manifest's `bots` entry, then install the agent in that group chat.
-> * The number of options in the dropdown is limited to 15.
+> * For dynamic search, Teams specifies the requested page size in `queryOptions.top`. The handlers in this article cap each response at 15 results.
 
 ### Schema properties
 
