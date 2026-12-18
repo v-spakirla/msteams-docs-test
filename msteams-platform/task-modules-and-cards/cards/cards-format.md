@@ -3,7 +3,7 @@ title: Format Text in Cards
 description: Learn about card text formatting with Markdown and HTML, how to design responsive Adaptive Cards, and other elements to create actionable Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 10/22/2026
+ms.date: 12/18/2026
 ---
 
 # Format cards in Teams
@@ -1682,9 +1682,11 @@ You can test formatting in your own cards by modifying this code, where the text
 
 ## Code samples
 
-| S.No. | Description |.NET | Node.js | Manifest |
-|:--|:--|:--|---|---|
-| 1 | This sample demonstrates how to use various formatting styles in Adaptive Cards such as mentions, persona icons, and responsive layout. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp/demo-manifest/bot-formatting-cards.zip) |
+| S.No. | Description | .NET | Node.js (TypeScript) |
+|:--|:--|:--|---|
+| 1 | This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) |
+
+For instructions to configure and run the sample, see the [Bot Cards setup instructions](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-cards/README.md).
 
 ## See also
 
