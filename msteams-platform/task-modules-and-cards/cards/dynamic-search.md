@@ -109,6 +109,8 @@ When you define the `associatedInputs` property under the `Data.Query` object an
 
 The following card demonstrates static single-select and dynamic multi-select typeahead search. Each input uses `label` instead of a separate text block to provide an associated label for assistive technologies.
 
+In the multi-select control, the static options in `choices` complement the choices retrieved dynamically through `choices.data`.
+
 > [!NOTE]
 > The card examples in this article use Adaptive Cards version `1.6`, which [Teams supports](cards-reference.md#adaptive-card). The `filtered` style was introduced in the standard schema in version `1.5`, and `choices.data` and `Data.Query` were added in version `1.6`. Teams handles dynamic search through `application/search` invoke activities; declaring a schema version doesn't enable dynamic search in other hosts that don't implement it.
 >
