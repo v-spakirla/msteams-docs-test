@@ -26,7 +26,7 @@ As user starts entering the texts, the choices are filtered, which partially mat
 
 The following image demonstrates static typeahead search:
 
-![Graphical representation demonstrates the static typehead search.](~/assets/images/Cards/static-typeahead-search.gif)
+![Animation of single-select and multi-select game inputs in a game-purchase Adaptive Card in Teams on mobile.](~/assets/images/Cards/static-typeahead-search.gif)
 
 ## Dynamic typeahead search
 
@@ -34,9 +34,12 @@ Dynamic typeahead search is useful to search and select data from large data set
 
 # [Desktop](#tab/desktop)
 
-:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop.png" alt-text="Dynamic typeahead search":::
+> [!NOTE]
+> These screenshots are illustrative and show an earlier Teams interface. Their layout and sample fields, including **Cost Center**, differ from the simplified JSON example in this article.
 
-:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop-2.png" alt-text="Dynamic typeahead search 2":::
+:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop.png" alt-text="Screenshot of a game-purchase Adaptive Card in Teams on desktop with Game, Multi-Game, Needed by, and Cost Center fields.":::
+
+:::image type="content" source="../../assets/images/Cards/dynamic-typeahead-search-desktop-2.png" alt-text="Screenshot of the Game dropdown in Teams on desktop with mine entered and Minecraft among the search results.":::
 
 # [Mobile](#tab/mobile)
 
@@ -54,7 +57,7 @@ John is a store employee who works at an Xbox retail store. The store uses an ag
 
 The following image illustrates mobile experience of typeahead search:
 
-![Graphical representation demonstrates the static typehead search.](~/assets/images/Cards/static-typeahead-search.gif)
+![Animation of single-select and multi-select game inputs in a game-purchase Adaptive Card in Teams on mobile.](~/assets/images/Cards/static-typeahead-search.gif)
 
 ---
 
