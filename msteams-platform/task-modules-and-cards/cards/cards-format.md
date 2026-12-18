@@ -4,6 +4,7 @@ description: Learn about card text formatting with Markdown and HTML, how to des
 ms.localizationpriority: high
 ms.topic: reference
 ms.date: 12/18/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Format cards in Teams
@@ -117,6 +118,65 @@ The following code shows an example of Adaptive Cards formatting:
     ]
 }
 ```
+
+**Teams SDK examples**
+
+The following examples create an Adaptive Card with bold and italic text using Teams SDK. Add the snippet for your language to an existing Teams SDK project. These examples create the card without sending it. For setup and sending instructions, see [Building Adaptive Cards](build-with-teams-sdk.md).
+
+:::zone pivot="teams-sdk-csharp"
+
+```csharp
+using System.Collections.Generic;
+using Microsoft.Teams.Cards;
+
+var card = new AdaptiveCard
+{
+    Body = new List<CardElement>
+    {
+        new TextBlock("**Task update**")
+        {
+            Wrap = true
+        },
+        new TextBlock("Review the _proposal_ before Friday.")
+        {
+            Wrap = true
+        }
+    }
+};
+```
+
+:::zone-end
+
+:::zone pivot="teams-sdk-typescript"
+
+```typescript
+import { AdaptiveCard, TextBlock } from '@microsoft/teams.cards';
+
+const card = new AdaptiveCard(
+  new TextBlock('**Task update**', { wrap: true }),
+  new TextBlock('Review the _proposal_ before Friday.', { wrap: true })
+);
+```
+
+:::zone-end
+
+:::zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.cards import AdaptiveCard, TextBlock
+
+card = AdaptiveCard(
+    body=[
+        TextBlock(text="**Task update**", wrap=True),
+        TextBlock(text="Review the _proposal_ before Friday.", wrap=True),
+    ]
+)
+```
+
+:::zone-end
+
+* `Text` (C#) or `text` (TypeScript and Python): Defines the text content rendered in each block. Set it to `**Task update**` or `Review the _proposal_ before Friday.` to apply bold or italic formatting.
+* `Wrap` (C#) or `wrap` (TypeScript and Python): Controls whether text continues onto additional lines. Set it to `true` (`True` in Python) to allow longer text to wrap.
 
 Adaptive Cards support emojis. The following card payload shows an Adaptive Card with an emoji:
 
@@ -1682,9 +1742,9 @@ You can test formatting in your own cards by modifying this code, where the text
 
 ## Code samples
 
-| Description | .NET | Node.js (TypeScript) |
-|:--|:--|---|
-| This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) |
+| Description | .NET | Node.js (TypeScript) | Python |
+|:--|:--|---|---|
+| This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards) |
 
 For instructions to configure and run the sample, see the [Bot Cards setup instructions](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-cards/README.md).
 
