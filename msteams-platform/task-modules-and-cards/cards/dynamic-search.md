@@ -478,21 +478,21 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 }
 ```
 
-The following code snippet shows an example of an invoke request sent to your agent for the card payload:
+The following invoke-request example shows a user searching for a city by typing `mum` after selecting India:
 
 ```json
 {
     "name": "application/search",
     "type": "invoke",
     "value": {
-        "queryText": "india",
+        "queryText": "mum",
         "queryOptions": {
             "skip": 0,
             "top": 15
         },
         "dataset": "cities",
         "data": {
-            "country": "<value of the country input>"
+            "country": "india"
         }
     }
 }
