@@ -78,11 +78,11 @@ The following image illustrates mobile experience of typeahead search:
 
 ### Schema properties
 
-The following properties are the new additions to the [`Input.ChoiceSet`](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) schema to enable typeahead search:
+Use the following [`Input.ChoiceSet`](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) properties to configure typeahead search:
 
 | Property| Type | Required | Description |
 |-----------|------|----------|-------------|
-| `style` | `Compact` <br/> `Expanded` <br/> `Filtered` | No | Adds `filtered` style to the list of supported validations for static typeahead. |
+| `style` | `compact` <br/> `expanded` <br/> `filtered` | No | Adds `filtered` to the list of supported styles for static typeahead search. |
 | `choices.data` | `Data.Query` | No | Enables dynamic typeahead as the user types, by fetching a remote set of choices from a backend. |
 | `value` | String | No | The initial choice (or set of choices) that must be selected. For multi-select, specify a comma-separated string of values. |
 
@@ -115,12 +115,7 @@ The following card demonstrates static single-select and dynamic multi-select ty
   "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
   "version": "1.6",
   "body": [
-    {
-      "type": "TextBlock",
-      "text": "Game Purchase",
-      "weight": "Bolder",
-      "wrap": true
-    },
+    { "type": "TextBlock", "text": "Game Purchase", "weight": "Bolder", "wrap": true },
     {
       "type": "Input.ChoiceSet",
       "id": "choiceGameSingle",
@@ -128,22 +123,10 @@ The following card demonstrates static single-select and dynamic multi-select ty
       "style": "filtered",
       "placeholder": "Search for a game",
       "choices": [
-        {
-          "title": "Call of Duty",
-          "value": "call_of_duty"
-        },
-        {
-          "title": "Death's Door",
-          "value": "deaths_door"
-        },
-        {
-          "title": "Grand Theft Auto V",
-          "value": "grand_theft"
-        },
-        {
-          "title": "Minecraft",
-          "value": "minecraft"
-        }
+        { "title": "Call of Duty", "value": "call_of_duty" },
+        { "title": "Death's Door", "value": "deaths_door" },
+        { "title": "Grand Theft Auto V", "value": "grand_theft" },
+        { "title": "Minecraft", "value": "minecraft" }
       ]
     },
     {
@@ -154,29 +137,13 @@ The following card demonstrates static single-select and dynamic multi-select ty
       "isMultiSelect": true,
       "value": "static_option_2",
       "choices": [
-        {
-          "title": "Static Option 1",
-          "value": "static_option_1"
-        },
-        {
-          "title": "Static Option 2",
-          "value": "static_option_2"
-        },
-        {
-          "title": "Static Option 3",
-          "value": "static_option_3"
-        }
+        { "title": "Static Option 1", "value": "static_option_1" },
+        { "title": "Static Option 2", "value": "static_option_2" },
+        { "title": "Static Option 3", "value": "static_option_3" }
       ],
-      "choices.data": {
-        "type": "Data.Query",
-        "dataset": "xbox"
-      }
+      "choices.data": { "type": "Data.Query", "dataset": "xbox" }
     },
-    {
-      "type": "Input.Date",
-      "id": "choiceDate",
-      "label": "Needed by"
-    }
+    { "type": "Input.Date", "id": "choiceDate", "label": "Needed by" }
   ],
   "actions": [
     {
