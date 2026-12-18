@@ -110,7 +110,9 @@ When you define the `associatedInputs` property under the `Data.Query` object an
 The following card demonstrates static single-select and dynamic multi-select typeahead search. Each input uses `label` instead of a separate text block to provide an associated label for assistive technologies.
 
 > [!NOTE]
-> This example uses Adaptive Cards version `1.6`, which [Teams supports](cards-reference.md#adaptive-card). The `filtered` style was introduced in the standard schema in version `1.5`, and `choices.data` and `Data.Query` were added in version `1.6`. Teams handles dynamic search through `application/search` invoke activities; declaring a schema version doesn't enable dynamic search in other hosts that don't implement it.
+> The card examples in this article use Adaptive Cards version `1.6`, which [Teams supports](cards-reference.md#adaptive-card). The `filtered` style was introduced in the standard schema in version `1.5`, and `choices.data` and `Data.Query` were added in version `1.6`. Teams handles dynamic search through `application/search` invoke activities; declaring a schema version doesn't enable dynamic search in other hosts that don't implement it.
+>
+> The Adaptive Cards hub's [`Input.ChoiceSet` reference](https://adaptivecards.microsoft.com/?topic=Input.ChoiceSet) lists `choices.data` as version `1.5`, and its dynamic-search and input-linking examples use `1.5`. This article uses `1.6` consistently to match the published standard schema.
 
 ```json
 {
@@ -418,7 +420,7 @@ Consider the earlier example: a card with two `Input.ChoiceSet` dropdowns that a
 {
     "type": "AdaptiveCard",
     "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
-    "version": "1.5",
+    "version": "1.6",
     "body": [
         {
             "size": "ExtraLarge",
