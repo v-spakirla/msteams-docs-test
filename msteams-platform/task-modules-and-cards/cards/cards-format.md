@@ -528,8 +528,8 @@ The following code shows an example of Adaptive Card with masking property:
 {
     "type": "Input.Text",
     "id": "secretThing",
-    "style": "password",
-},
+    "style": "password"
+}
 ```
 
 The following image is an example of masking information in Adaptive Cards:
@@ -1066,26 +1066,23 @@ In the following example, all the actions are marked as secondary, therefore, a 
 ``` json
 {
     "type": "ActionSet",
-     "actions": [
-
-          {
-           
+    "actions": [
+        {
             "type": "Action.Submit",
             "title": "view",
-            "mode": "Secondary" 
-       {
-       },
-            "type": "Action.submit",
+            "mode": "secondary"
+        },
+        {
+            "type": "Action.Submit",
             "title": "Delete",
             "mode": "secondary"
-
-       },
-       {
-             "type": "Action.submit",
+        },
+        {
+            "type": "Action.Submit",
             "title": "Delete",
             "mode": "secondary"
-       }
-     ]
+        }
+    ]
 }
 ```
 
