@@ -147,7 +147,9 @@ var card = new AdaptiveCard
 };
 ```
 
-The `AdaptiveCard` instance contains two `TextBlock` elements in its `Body` collection, displayed in the order they're added. Each `TextBlock` constructor accepts the text to display: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `Wrap = true` on each block allows longer text to continue onto additional lines. The `card` variable holds the card to send from your agent.
+* `Body` contains two `TextBlock` elements, displayed in collection order.
+* Each `TextBlock` constructor accepts the text to display: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `Wrap = true` allows longer text in each block to continue onto additional lines.
 
 :::zone-end
 
@@ -162,7 +164,9 @@ const card = new AdaptiveCard(
 );
 ```
 
-The `AdaptiveCard` constructor accepts two `TextBlock` elements, displayed in the order they're passed. Each `TextBlock` receives its text as the first argument and an options object as the second: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `wrap: true` in the options allows longer text to continue onto additional lines. The `card` constant holds the card to send from your agent.
+* The `AdaptiveCard` constructor adds the two `TextBlock` arguments to the card's body in the order they're passed.
+* Each `TextBlock` receives text as its first argument and an options object as its second: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `wrap: true` in the options allows longer text in each block to continue onto additional lines.
 
 :::zone-end
 
@@ -179,7 +183,9 @@ card = AdaptiveCard(
 )
 ```
 
-The `AdaptiveCard` instance contains two `TextBlock` elements in its `body` list, displayed in list order. Each `TextBlock` uses the `text` argument to set its content: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `wrap=True` allows longer text to continue onto additional lines. The `card` variable holds the card to send from your agent.
+* `body` contains two `TextBlock` elements, displayed in list order.
+* Each `TextBlock` uses the `text` argument to set its content: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `wrap=True` allows longer text in each block to continue onto additional lines.
 
 :::zone-end
 
