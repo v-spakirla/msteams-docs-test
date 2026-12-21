@@ -3,7 +3,7 @@ title: Up to date views
 description: Learn about up to date card views within Adaptive Card in Teams with code samples and approval base card with approve or reject buttons.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 09/16/2026
+ms.date: 12/11/2026
 ---
 
 # Up to date cards
@@ -255,6 +255,8 @@ The following code provides an example of Adaptive Cards sent as response of `ad
 ```
 
 ## Code sample
+
+The following sample is archived and retained as a historical Universal Actions reference for existing implementations. It isn't a maintained Teams SDK quickstart. For current SDK action handling, see [Card actions](../cards-actions.md); the card-refresh behavior described in this article remains relevant.
 
 |Sample name | Description | .NET | Node.js | Manifest
 |----------------|-----------------|--------------|--------------|--------------|

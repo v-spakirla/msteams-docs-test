@@ -3,7 +3,7 @@ title: Use Universal Actions for Adaptive Card
 description: Learn about Universal Actions for Adaptive Cards, including schema for Universal Actions for Adaptive Cards, refresh model, and backward compatibility.
 ms.topic: article
 ms.localizationpriority: medium
-ms.date: 12/20/2022
+ms.date: 12/11/2026
 ---
 
 # Work with Universal Actions for Adaptive Cards
@@ -108,6 +108,8 @@ To ensure backward compatibility of your Adaptive Cards with older versions of T
 For more information, see [backward compatibility on Teams](/adaptive-cards/authoring-cards/universal-action-model#teams).
 
 ## Code samples
+
+The following samples are archived and retained as historical Universal Actions references for existing implementations. They aren't maintained Teams SDK quickstarts. For current SDK action handling, see [Card actions](../cards-actions.md); the Universal Actions scenarios described in this article remain relevant.
 
 |Sample name | Description | .NET | Node.js | Manifest|
 |----------------|-----------------|--------------|--------------|--------------|
