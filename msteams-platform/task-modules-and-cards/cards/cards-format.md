@@ -147,6 +147,8 @@ var card = new AdaptiveCard
 };
 ```
 
+The `AdaptiveCard` instance contains two `TextBlock` elements in its `Body` collection, displayed in the order they're added. Each `TextBlock` constructor accepts the text to display: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `Wrap = true` on each block allows longer text to continue onto additional lines. The `card` variable holds the card to send from your agent.
+
 :::zone-end
 
 :::zone pivot="teams-sdk-typescript"
@@ -159,6 +161,8 @@ const card = new AdaptiveCard(
   new TextBlock('Review the _proposal_ before Friday.', { wrap: true })
 );
 ```
+
+The `AdaptiveCard` constructor accepts two `TextBlock` elements, displayed in the order they're passed. Each `TextBlock` receives its text as the first argument and an options object as the second: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `wrap: true` in the options allows longer text to continue onto additional lines. The `card` constant holds the card to send from your agent.
 
 :::zone-end
 
@@ -175,10 +179,9 @@ card = AdaptiveCard(
 )
 ```
 
-:::zone-end
+The `AdaptiveCard` instance contains two `TextBlock` elements in its `body` list, displayed in list order. Each `TextBlock` uses the `text` argument to set its content: `**Task update**` renders in bold, and `_proposal_` renders in italics. Setting `wrap=True` allows longer text to continue onto additional lines. The `card` variable holds the card to send from your agent.
 
-* `Text` (C#) or `text` (TypeScript and Python): Defines the text content rendered in each block. Set it to `**Task update**` or `Review the _proposal_ before Friday.` to apply bold or italic formatting.
-* `Wrap` (C#) or `wrap` (TypeScript and Python): Controls whether text continues onto additional lines. Set it to `true` (`True` in Python) to allow longer text to wrap.
+:::zone-end
 
 Adaptive Cards support emojis. The following card payload shows an Adaptive Card with an emoji:
 
