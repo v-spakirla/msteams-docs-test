@@ -9,24 +9,19 @@ zone_pivot_groups: teams-sdk-languages
 
 # Format cards in Teams
 
-Cards in Teams present information, such as notifications, task updates, and forms, within a conversation. You can format card text to emphasize key details, organize content into lists, and link users to related resources.
+Cards in Teams present information within a conversation. Use text formatting to emphasize key details, organize content into lists, and link users to related resources.
+
+You can format card text in two ways, depending on the card type:
+
+* **Markdown:** Adaptive Cards support Markdown in `TextBlock.text`, `Fact.title`, and `Fact.value`. HTML isn't supported. See [Format cards with Markdown](#format-cards-with-markdown).
+* **HTML:** Hero and thumbnail cards support HTML formatting in the `text` property, but not in `title` or `subtitle`. See [Format cards with HTML](#format-cards-with-html).
+
+This article also includes historical Markdown and HTML formatting examples for connector cards for Microsoft 365 Groups. Card rendering can vary between Teams desktop, web, and mobile clients.
+
+To complement formatted text, cards can include inline images in PNG, JPG, or GIF format. Keep image dimensions within 1024 × 1024 pixels and file sizes below 1 MB. Animated GIFs aren't supported. For details, see [inline card images](./cards-reference.md#inline-card-images).
 
 > [!NOTE]
->
-> For reference documentation, examples, and design guidance, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock). For an overview of the hub and feature updates, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/).
-
-Following are the two ways to add rich text formatting to your cards:
-
-* [Markdown](#format-cards-with-markdown)
-* [HTML](#format-cards-with-html)
-
-Hero and thumbnail cards support HTML formatting in the `text` property, but not in `title` or `subtitle`. Adaptive Cards support Markdown in `TextBlock.text`, `Fact.title`, and `Fact.value`, but don't support HTML.
-
-Card rendering can differ between Teams desktop, web, and mobile clients.
-
-You can include an inline image with any Teams card. Supported image formats are .png, .jpg, or .gif formats. Keep the dimensions within 1024 x 1024 pixels and file size less than 1 MB. Animated .gif images aren't supported. For more information, see [types of cards](./cards-reference.md#inline-card-images).
-
-This article also includes historical Markdown and HTML formatting examples for connector cards for Microsoft 365 Groups.
+> For reference documentation, examples, and design guidance, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock). For background on the hub and feature updates, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/).
 
 ## Format cards with Markdown
 
