@@ -20,7 +20,7 @@ Following are the two ways to add rich text formatting to your cards:
 * [Markdown](#format-cards-with-markdown)
 * [HTML](#format-cards-with-html)
 
-Cards support formatting in the text property only, not in the title or subtitle properties. Formatting can be specified using a subset of XML or HTML formatting or Markdown, depending on the card type. For current and future development of Adaptive Cards, Markdown formatting is recommended.
+Hero and thumbnail cards support HTML formatting in the `text` property, but not in `title` or `subtitle`. Adaptive Cards support Markdown in `TextBlock.text`, `Fact.title`, and `Fact.value`, but don't support HTML.
 
 Formatting support differs between card types. Rendering of the card can differ slightly between the desktop and the mobile Microsoft Teams clients, and Teams in the desktop browser.
 
@@ -227,7 +227,7 @@ To include a mention in an Adaptive Card, your app needs to include the followin
 
 * `<at>username</at>` in the supported Adaptive Card elements.
 * The `mention` object inside of an `msteams` property in the card content includes the Teams user ID of the user being mentioned.
-* The `userId` is unique to your bot ID and a particular user. It can be used to @mention a particular user. The `userId` can be retrieved using one of the options mentioned in [get the user ID](/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages?tabs=dotnet#get-the-user-id-team-id-or-channel-id).
+* The `userId` is unique to your bot ID and a particular user. It can be used to @mention a particular user. The `userId` can be retrieved using one of the options mentioned in [get the user ID](/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages?tabs=dotnet#get-the-microsoft-entra-user-id-user-id-team-id-or-channel-id).
 
 #### Sample Adaptive Card with a mention
 
@@ -516,7 +516,7 @@ When a user selects a people icon, it displays the people card of that user.
 Use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card [`Input.Text`](https://adaptivecards.microsoft.com/?topic=Input.Text) input element.
 
 > [!NOTE]
-> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [messaging endpoint configuration](../../build-your-first-app/build-bot.md#4-register-your-bot-endpoint).
+> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [messaging endpoint configuration](../../agents-in-teams/quickstart-create-agent-teams-sdk.md#register-install-and-chat-in-teams).
 
 To mask information in Adaptive Cards, add the `style` property to **type** `input.text`, and set its value to **Password**.
 
