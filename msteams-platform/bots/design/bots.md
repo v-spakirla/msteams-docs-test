@@ -141,24 +141,28 @@ You can use bots in the following contexts:
 |----------|-----------|
 |1|**App name and icon**|
 |2|**Chat tab**: Opens the space to talk with your bot (applicable only to personal apps).|
-|3|**Custom tabs**: Opens other content related to your app.|
-|4|**About tab**: Displays basic information about your app.|
-|5|**Chat bubble**: Bot conversations use the Teams messaging framework.|
-|6|**Adaptive Card**: If your bot's responses include Adaptive Cards, the card takes up the full width of the chat bubble.|
+|3|**More tab**: Provides access to additional app options.|
+|4|**Chat bubble**: Displays a message from the bot.|
+|5|**Adaptive Card**: Presents structured content and actions in a bot response.|
+|6|**Card actions**: Let users interact with the card, such as selecting **Sign in** or **Take a tour**.|
 
 #### Desktop
 
-:::image type="content" source="../../assets/images/bots/bot-anatomy.png" alt-text="Example shows a bot's structural anatomy." lightbox="../../assets/images/bots/bot-anatomy.png":::
+The desktop illustration uses a person-to-person chat layout. A bot's personal app can display different tabs.
+
+:::image type="content" source="../../assets/images/bots/bot-anatomy.png" alt-text="Screenshot of a desktop conversation with numbered labels for the tabs, message, card, and command menu." lightbox="../../assets/images/bots/bot-anatomy.png":::
 
 |Counter|Description|
 |----------|-----------|
-|1|**App name and icon**|
-|2|**Chat tab**: Opens the space to talk with your bot (applicable only to personal apps).|
-|3|**Custom tabs**: Opens other content related to your app.|
-|4|**About tab**: Displays basic information about your app.|
-|5|**Chat bubble**: Bot conversations use the Teams messaging framework.|
-|6|**Adaptive Card**: If your bot's responses include Adaptive Cards, the card takes up the full width of the chat bubble.|
+|1|**Conversation name and icon**: Identify the current conversation.|
+|2|**Chat tab**: Displays the conversation's messages.|
+|3|**Files tab**: Lists files shared in the conversation.|
+|4|**Organization tab**: Displays organizational information for the person in the example chat.|
+|5|**Chat bubble**: Displays a message in the conversation.|
+|6|**Adaptive Card**: Presents structured content and actions in a bot response.|
 |7|**Command menu**: Displays your bot's standard commands (defined by you).|
+
+Adaptive Cards don't automatically use all available chat width. Full-width rendering requires explicit card configuration and is constrained by the Teams client and available space. Test your card layout on mobile and other narrow surfaces. For more information, see [Responsive layout](https://adaptivecards.microsoft.com/?topic=responsive-layout).
 
 ### Command menu
 
