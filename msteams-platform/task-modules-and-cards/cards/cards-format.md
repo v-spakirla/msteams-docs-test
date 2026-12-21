@@ -26,14 +26,14 @@ Formatting support differs between card types. Rendering of the card can differ 
 
 You can include an inline image with any Teams card. Supported image formats are .png, .jpg, or .gif formats. Keep the dimensions within 1024 x 1024 pixels and file size less than 1 MB. Animated .gif images aren't supported. For more information, see [types of cards](./cards-reference.md#inline-card-images).
 
-You can format Adaptive Cards and connector cards for Microsoft 365 Groups with Markdown that include certain supported styles.
+Adaptive Cards support Markdown formatting. This article also includes historical Markdown and HTML formatting examples for connector cards for Microsoft 365 Groups.
 
 ## Format cards with Markdown
 
-The following card types support Markdown formatting in Teams:
+The following sections cover Markdown formatting in Teams:
 
 * Adaptive Cards: Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards. For more information, see [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard).
-* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields. For more information, see [Create actionable messages](../../webhooks-and-connectors/how-to/connectors-using.md#create-actionable-messages).
+* Connector cards for Microsoft 365 Groups (legacy): Limited Markdown and HTML were supported in connector card text fields. The connector-specific examples document historical behavior. For more information, see [Create actionable messages](../../webhooks-and-connectors/how-to/connectors-using.md#create-actionable-messages).
 
 For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
@@ -42,7 +42,7 @@ For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive C
 
 You can use newlines for Adaptive Cards using `\r` or `\n` escape sequences for newlines in lists. Formatting is different between the desktop and the mobile versions of Teams for Adaptive Cards. Card-based mentions are supported in web, desktop, and mobile clients. You can use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card `Input.Text` input element. You can expand the width of an Adaptive Card using the `width` object. You can enable typeahead support within Adaptive Cards and filter the set of input choices as the user types the input. You can use the `msteams` property to add the ability to display images in Stageview selectively.
 
-Formatting is different between the desktop and the mobile versions of Teams for Adaptive Cards and connector cards. In this section, you can go through the Markdown format example for Adaptive Cards and connector cards.
+Formatting can differ between the desktop and mobile versions of Teams. The following examples show Adaptive Card formatting and legacy connector-card formatting.
 
 # [Markdown format for Adaptive Cards](#tab/adaptive-md)
 
@@ -220,8 +220,8 @@ Agents and message extensions can include mentions within the card content in [T
 > [!NOTE]
 >
 > * Channel and team mentions aren't supported in agent messages.
-> * You can @mention multiple users in a single Adaptive Card message, however, ensure that the message size limit doesn't exceed 28 KB for [Incoming Webhooks](~/webhooks-and-connectors/how-to/add-incoming-webhook.md) and 100 KB for an [agent message](~/bots/how-to/format-your-bot-messages.md).
-> * Adaptive Cards sent from Incoming Webhooks only support user mentions and don't support bot mentions.
+> * You can @mention multiple users in a single Adaptive Card message. The message size limit is 100 KB for an [agent message](~/bots/how-to/format-your-bot-messages.md). The retired connector-based Incoming Webhook path had a 28 KB limit.
+> * Adaptive Cards sent through legacy connector-based Incoming Webhooks supported user mentions, not bot mentions. For current webhook integrations, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md).
 
 To include a mention in an Adaptive Card, your app needs to include the following elements:
 
@@ -266,14 +266,14 @@ The following code shows an example of Adaptive Card with a mention:
 
 ### Microsoft Entra Object ID and UPN in user mention
 
-Teams platform allows you to mention users with their Microsoft Entra Object ID and User Principle Name (UPN), in addition to the existing mention IDs. Agents with Adaptive Cards and Connectors with Incoming Webhooks support the two user mention IDs.
+Teams platform allows you to mention users with their Microsoft Entra Object ID and User Principle Name (UPN), in addition to the existing mention IDs. Agents with Adaptive Cards support the two user mention IDs. Legacy connector-based Incoming Webhooks also supported these IDs.
 
 The following table describes the newly supported user mention IDs:
 
 | IDs | Supporting capabilities | Description | Example |
 | ---------- | -------- | --------------- | --------- |
-| Microsoft Entra Object ID | Agent, Connector | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
-| UPN | Agent, Connector | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
+| Microsoft Entra Object ID | Agent, Connector (legacy) | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
+| UPN | Agent, Connector (legacy) | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
 
 <a name="user-mention-in-bots-with-adaptive-cards"></a>
 
@@ -328,16 +328,16 @@ The following image shows a user mention in an Adaptive Card sent by an agent:
 
 #### User mention in Incoming Webhook with Adaptive Cards
 
-Incoming webhooks start to support user mention in Adaptive Cards with the Microsoft Entra Object ID and UPN.
+Connector-based Incoming Webhooks were retired in May 2026. The following example documents their historical support for user mentions with Microsoft Entra Object ID and UPN; it isn't a Workflows webhook request example. For current webhook integrations, see [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md).
 
 > [!NOTE]
 >
-> * Enable user mention in the schema for Incoming webhooks to support Microsoft Entra Object ID and UPN.
-> * UI/UX changes aren't required for user mentions with Microsoft Entra Object ID and UPN.
+> * The legacy payload includes mention entities for Microsoft Entra Object ID and UPN.
+> * UI/UX changes weren't required for these legacy user mentions.
 
 ##### Example
 
-Example for user mention in Incoming Webhook as follows:
+The following example shows the legacy connector-based Incoming Webhook payload:
 
 ```json
 {
@@ -386,7 +386,7 @@ Example for user mention in Incoming Webhook as follows:
 }
 ```
 
-Following image illustrates user mention in Incoming Webhook:
+The following image shows a user mention sent through a legacy connector-based Incoming Webhook:
 
 :::image type="content" source="../../assets/images/authentication/user-mention-in-incoming-webhook.png" alt-text="Screenshot shows a user mention in Incoming Webhook.":::
 
@@ -831,7 +831,11 @@ In the Stageview, users can zoom in and zoom out of the image. You can select th
 
 # [Markdown format for connector cards for Microsoft 365 Groups](#tab/connector-md)
 
-Connector cards support limited Markdown and HTML formatting.
+Office 365 Connectors in Teams, including connector-based Incoming Webhooks, were [retired in May 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/). The following tables, screenshots, and payloads describe legacy connector formatting, not Workflows webhook request formats.
+
+For current webhook integrations, use [Workflows in Power Automate](../../webhooks-and-connectors/how-to/add-incoming-webhook.md). Workflows webhooks support Adaptive Card and MessageCard payloads. MessageCard payloads render content but don't support interactive HTTP POST action buttons. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses.
+
+Legacy connector cards supported limited Markdown and HTML formatting.
 
 | Style | Example | Markdown |
 | --- | --- | --- |
@@ -1018,7 +1022,7 @@ Adaptive Card in Teams supports overflow menu. You can populate an overflow menu
 
 ### Enable overflow menu
 
-To enable overflow menu, configure the `mode` property with the value as `primary` or `secondary` in the Adaptive Card schema. The following table describes the `mode` property:
+To enable overflow menu, configure the `mode` property with the value as `primary` or `secondary` in the Adaptive Card schema. The `mode` property requires Adaptive Card schema version `1.5` or later. The following table describes the `mode` property:
 
 |Property|Type|Required|Description|
 |---|---|---|---|
@@ -1033,6 +1037,7 @@ In the following example, there are two primary actions and one secondary action
 ```json
 {
    "type": "AdaptiveCard",
+   "version": "1.5",
    "actions": [
         {
             "type": "Action.Submit",
@@ -1602,16 +1607,20 @@ Here are the properties of the `Rating` element:
 
 ## Format cards with HTML
 
-The following card types support HTML formatting in Teams:
+The following sections cover HTML formatting in Teams:
 
-* Connector cards for Microsoft 365 Groups: Limited Markdown and HTML formatting are supported in connector card for Microsoft 365 Groups.
+* Connector cards for Microsoft 365 Groups (legacy): Limited Markdown and HTML formatting were supported in connector cards.
 * Hero and thumbnail cards: HTML tags are supported for simple cards, such as the hero and thumbnail cards.
 
-Formatting is different between the desktop and the mobile versions of Teams for connector cards for Microsoft 365 Groups and simple cards. In this section, you can go through the HTML format example for connector cards and simple cards.
+Formatting can differ between the desktop and mobile versions of Teams. The following examples show legacy connector-card HTML formatting and formatting for hero and thumbnail cards.
 
 # [HTML format for connector cards for Microsoft 365 Groups](#tab/connector-html)
 
-Connector cards support limited Markdown and HTML formatting.
+Office 365 Connectors in Teams, including connector-based Incoming Webhooks, were [retired in May 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/). The following examples document legacy connector HTML rendering, not Workflows webhook request formats or rendering behavior.
+
+For current webhook integrations, use [Workflows in Power Automate](../../webhooks-and-connectors/how-to/add-incoming-webhook.md). Workflows support MessageCard content, but not its interactive HTTP POST action buttons. Use Adaptive Cards with Markdown for interactive cards, and configure the workflow to handle card responses.
+
+Legacy connector cards supported limited Markdown and HTML formatting.
 
 | Style | Example | HTML |
 | --- | --- | --- |
@@ -1757,7 +1766,7 @@ For instructions to configure and run the sample, see the [Bot Cards setup instr
 * [Cards and dialogs](../cards-and-task-modules.md)
 * [Use dialogs from bots](~/task-modules-and-cards/task-modules/task-modules-bots.md)
 * [Schema explorer for Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard)
-* [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
-* [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md)
+* [Retirement of Office 365 connectors within Microsoft Teams](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/)
+* [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md) with Workflows
 * [Adaptive Card Templating SDKs](/adaptive-cards/templating/sdk)
 * [Microsoft Teams SDK overview](../../teams-sdk-overview.md)
