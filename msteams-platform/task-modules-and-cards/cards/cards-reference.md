@@ -3,7 +3,7 @@ title: Create & Explore Card Types in Teams
 description: In this module, learn about cards and card actions available to bots in Teams, and how to create hero, thumbnail, and Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 12/17/2026
+ms.date: 12/21/2026
 ---
 
 # Types of cards
@@ -791,7 +791,7 @@ The following code shows an example of a carousel collection:
       "contentType": "application/vnd.microsoft.card.adaptive",
       "content": {
         "type": "AdaptiveCard",
-        "version": "1.0",
+        "version": "1.1",
         "body": [
           {
             "type": "Container",
@@ -904,7 +904,7 @@ The following code shows an example of a carousel collection:
       "contentType": "application/vnd.microsoft.card.adaptive",
       "content": {
         "type": "AdaptiveCard",
-        "version": "1.0",
+        "version": "1.1",
         "body": [
           {
             "type": "Container",

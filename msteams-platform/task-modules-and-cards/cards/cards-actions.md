@@ -3,7 +3,7 @@ title: Adaptive Card actions in Teams SDK
 description: Learn about Adaptive Card action types such as Action.Execute, Action.OpenUrl, Action.ShowCard, and Action.ToggleVisibility, and how to handle card actions using the Teams SDK.
 ms.localizationpriority: medium
 ms.topic: article
-ms.date: 12/11/2026
+ms.date: 12/21/2026
 ---
 
 <!-- markdownlint-disable MD024 -->
@@ -742,9 +742,11 @@ The following card payload shows a conditionally enabled button:
 
 Universal Action submissions are delivered to your bot as `invoke` activities named `adaptiveCard/action`. In the Teams SDK, these are surfaced to your app as `card.action` activities, which give you access to the validated input values plus any `data` values you configured to be sent back to you.
 
-A message sent through the Teams SDK context from an `Action.Execute` or `Action.Submit` handler is placed relative to the card the user selected. In a one-on-one chat, a response to a card inside a thread goes into that thread. A response to a top-level card stays at the top level.
+A message sent through the Teams SDK context from an `Action.Execute` or `Action.Submit` handler is placed relative to the card the user selected. In a one-on-one chat, the context-level send method keeps a response to an in-thread card in that thread and a response to a top-level card at the top level.
 
-In a channel, a card action arriving as a `message`, such as `Action.Submit`, routes the response through the thread's reply chain. Responses to other card action activity types go to the incoming conversation. For more information about response placement and message IDs, see [Choose where a message goes](../../bots/how-to/conversations/agent-chat-threads.md#choose-where-a-message-goes) and [Identify the incoming activity's level](../../bots/how-to/conversations/agent-chat-threads.md#identify-the-incoming-activitys-level).
+Starting in Teams SDK 2.3.0, the context-level reply method uses a different default: a reply to a top-level card starts a thread under that card where threading is supported, while a reply to an in-thread card stays in its thread. Reply modes can change this behavior. If the selected card message can't be used as a thread root, the reply stays at the top level. Without the required threading metadata, context-level methods send to the incoming conversation.
+
+For context-level sends in a channel, a card action arriving as a `message`, such as `Action.Submit`, routes the response through the thread's reply chain. Sends from other card action activity types go to the incoming conversation. For more information about response placement and message IDs, see [Choose where a message goes](../../bots/how-to/conversations/agent-chat-threads.md#choose-where-a-message-goes) and [Identify the incoming activity's level](../../bots/how-to/conversations/agent-chat-threads.md#identify-the-incoming-activitys-level).
 
 Use the `OnAdaptiveCardAction` handler to process card actions:
 
