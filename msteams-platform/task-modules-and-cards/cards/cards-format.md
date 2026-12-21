@@ -3,7 +3,7 @@ title: Format Text in Cards
 description: Learn about card text formatting with Markdown and HTML, how to design responsive Adaptive Cards, and other elements to create actionable Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 12/18/2026
+ms.date: 12/21/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -33,7 +33,7 @@ You can format Adaptive Cards and connector cards for Microsoft 365 Groups with 
 The following card types support Markdown formatting in Teams:
 
 * Adaptive Cards: Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards. For more information, see [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard).
-* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields. For more information, see [Connector card for Microsoft 365 Groups](cards-reference.md#connector-card-for-microsoft-365-groups).
+* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields. For more information, see [Create actionable messages](../../webhooks-and-connectors/how-to/connectors-using.md#create-actionable-messages).
 
 For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
