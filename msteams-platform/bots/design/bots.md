@@ -5,11 +5,11 @@ author: heath-hamilton
 ms.topic: article
 ms.localizationpriority: high
 ms.owner: ginobuzz
-ms.date: 08/10/2026
+ms.date: 12/21/2026
 ---
 # Designing your Microsoft Teams bot
 
-Bots are conversational apps that perform a specific set of tasks. Based on the <a href="https://dev.botframework.com/" target="_blank">Microsoft Bot Framework</a>, bots communicate with users, respond to their questions, and proactively notify them about changes and other events. They're a great way to reach out.
+Bots are conversational apps that perform a specific set of tasks. They communicate with users, respond to their questions, and proactively notify them about changes and other events. To build a bot for Teams, use the [Teams SDK](../../teams-sdk-overview.md).
 
 > [!IMPORTANT]
 > Bots are available in [Government Community Cloud (GCC), GCC High, Department of Defense (DoD)](../../concepts/cloud-overview.md), and [Teams operated by 21Vianet](../../concepts/sovereign-cloud.md) environments.
@@ -77,6 +77,8 @@ When a person messages a bot, sign in might be required use all its features. Yo
 
 Don’t forget: In the bot command menu (**What can I do?**), you must also provide a command to sign out.
 
+For an implementation example, see the [Teams SDK bot authentication quickstart sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-auth-quickstart).
+
 #### Mobile
 
 :::image type="content" source="../../assets/images/bots/mobile-bot-sso-example.png" alt-text="Example shows a bot with a sign-in button on mobile.":::
@@ -106,7 +108,7 @@ In a personal app, a carousel can provide an effective overview of your bot and 
 
 ### Channels and group chats
 
-In channels and group chats, a tour should open in a modal (also known as a [dialogs](../../task-modules-and-cards/task-modules/design-teams-task-modules.md)(referred as task modules in TeamsJS v1.x)) so it doesn’t interrupt ongoing conversations. This also gives you the option to implement role-based views for your tour.
+In channels and group chats, a tour should open in a [dialog](../../task-modules-and-cards/task-modules/design-teams-task-modules.md) so it doesn’t interrupt ongoing conversations. This also gives you the option to implement role-based views for your tour.
 
 #### Mobile
 
@@ -204,10 +206,7 @@ The following examples outline the user intent and data in messages sent to bots
 
 ### Analyze and improve
 
-Learn what users say when chatting with your bot. This is an ongoing, iterative process as your user base grows in different locations and orgs. You can tune your bot's language recognition and intent mapping with Microsoft Language Understanding (LUIS).
-
-* [Understanding LUIS](/azure/cognitive-services/luis/artificial-intelligence): Find out how LUIS uses AI to provide natural language understanding (NLU) to your app data.
-* [Integrating with LUIS](https://www.luis.ai/): Add natural language capabilities to your bot without the complex process of creating machine learning models.
+Learn what users say when chatting with your bot. This is an ongoing, iterative process as your user base grows in different locations and orgs. Evaluate how well your bot recognizes user intent, identify misunderstood requests, and refine its responses. If your bot uses AI for language understanding, evaluate models against representative user messages. For more information about selecting models, see [Microsoft Foundry Models overview](/azure/foundry/concepts/foundry-models-overview).
 
 ## Use cases
 
@@ -240,6 +239,8 @@ In the following examples, the bot responds to each message with options for wha
 ### Reach out to users
 
 With proactive messaging, your bot can act like a digest that sends notifications relevant to an individual, group chat, or channel at a specific frequency. A bot might send a message when something has changed in a document or a work item is closed.
+
+For an implementation example, see the [Teams SDK proactive messaging sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-proactive-message).
 
 #### Mobile
 
@@ -276,6 +277,8 @@ In personal apps, a tab can complement what your bot can do. For example, if you
 ## Manage a bot
 
 Users should be able to change a bot's settings. You can provide this functionality with bot commands, but it's more efficient to include all settings in a [dialog](../../task-modules-and-cards/task-modules/design-teams-task-modules.md) (as shown in the following example).
+
+For an implementation example, see the [Teams SDK dialogs sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-task-modules).
 
 :::image type="content" source="../../assets/images/bots/manage-bot-task-module.png" alt-text="Example shows a dialog for configuring a bot's settings." lightbox="../../assets/images/bots/manage-bot-task-module.png":::
 
@@ -401,3 +404,4 @@ These guidelines further help with your bot design:
 * [Designing your personal app](../../concepts/design/personal-apps.md)
 * [Designing Adaptive Cards](../../task-modules-and-cards/cards/design-effective-cards.md)
 * [Designing dialogs](../../task-modules-and-cards/task-modules/design-teams-task-modules.md)
+* [Teams SDK bot quickstart sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart)
