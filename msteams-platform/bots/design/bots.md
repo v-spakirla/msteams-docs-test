@@ -61,7 +61,7 @@ In personal contexts, welcome messages set your bot's tone. The message includes
 
 ### Welcome message in channels and group chats
 
-Your bot's introduction should be slightly different in channels and group chats compared to a personal space (like a personal app). In real life, if you entered a room full of people; you’d introduce yourself instead of welcoming everyone who’s already there. Carry that thinking into your bot design.
+Your bot's introduction should be slightly different in channels and group chats compared to a personal space (like a personal app). In real life, if you entered a room full of people, you’d introduce yourself instead of welcoming everyone who’s already there. Carry that thinking into your bot design.
 
 #### Mobile
 
@@ -69,11 +69,11 @@ Your bot's introduction should be slightly different in channels and group chats
 
 #### Desktop
 
-:::image type="content" source="../../assets/images/bots/bot-group-welcome.png" alt-text="Example shows a bot introduction in a collaborative context."lightbox="../../assets/images/bots/bot-group-welcome.png":::
+:::image type="content" source="../../assets/images/bots/bot-group-welcome.png" alt-text="Example shows a bot introduction in a collaborative context." lightbox="../../assets/images/bots/bot-group-welcome.png":::
 
 ### Bot authentication with single sign-on
 
-When a person messages a bot, sign in might be required use all its features. You can simplify the authentication process using single sign-on (SSO).
+When a person messages a bot, sign in might be required to use all its features. You can simplify the authentication process using single sign-on (SSO).
 
 SSO for bots is supported in one-on-one and group chats, but not in channels. For more information, see [Enable SSO with Microsoft Entra ID](../how-to/authentication/bot-sso-overview.md).
 
@@ -122,7 +122,7 @@ In channels and group chats, a tour should open in a [dialog](../../task-modules
 
 ## Chat with a bot
 
-Bots integrate directly into Team’s messaging framework. Users can chat with a bot to get their questions answered or type commands to have the bot perform a narrow or specific set of tasks. Bots can proactively notify users about changes or updates to your app through chat.
+Bots integrate directly into the Teams messaging framework. Users can chat with a bot to get their questions answered or type commands to have the bot perform a narrow or specific set of tasks. Bots can proactively notify users about changes or updates to your app through chat.
 
 ### Chat with a bot in different contexts
 
@@ -131,7 +131,7 @@ You can use bots in the following contexts:
 * **Personal apps**: In a personal app, a bot has a dedicated chat tab.
 * **One-on-one chat**: A user can initiate a private conversation with a bot. It's the same experience as using a bot in a personal app.
 * **Group chat**: People can interact with a bot in a group chat by @mentioning the bot.
-* **Channel**: People can interact with a bot in a channel. by @mentioning the bot name in the compose box. Remember, in this context, the bot is available to the entire team, not just the channel.
+* **Channel**: People can interact with a bot in a channel by @mentioning the bot name in the compose box. Remember, in this context, the bot is available to the entire team, not just the channel.
 
 ### Anatomy
 
@@ -230,9 +230,9 @@ Bots can deliver an exact match to a query or a group of related matches to help
 
 ### Multi-turn interactions
 
-While your bot can support complete requests and questions, it should also be able to handle multi-turn interactions. Anticipating possible next steps makes it much easier for people to a complete task flow (rather than expecting them to craft a comprehensive request).
+While your bot can support complete requests and questions, it should also be able to handle multi-turn interactions. Anticipating possible next steps makes it much easier for people to complete a task flow (rather than expecting them to craft a comprehensive request).
 
-In the following examples, the bot responds to each message with options for what might want to do next.
+In the following examples, the bot responds to each message with options for what they might want to do next.
 
 #### Mobile
 
@@ -373,6 +373,6 @@ Your bot shouldn’t reveal sensitive information to a group of people.
 These guidelines further help with your bot design:
 
 * [Designing your personal app](../../concepts/design/personal-apps.md)
-* [Designing Adaptive Cards](../../task-modules-and-cards/cards/design-effective-cards.md)
+* [Adaptive Cards design best practices](https://adaptivecards.microsoft.com/?topic=design-best-practices)
 * [Designing dialogs](../../task-modules-and-cards/task-modules/design-teams-task-modules.md)
 * [Teams SDK bot quickstart sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart)
