@@ -3,7 +3,7 @@ title: Format Text in Cards
 description: Learn about card text formatting with Markdown and HTML, how to design responsive Adaptive Cards, and other elements to create actionable Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 12/21/2026
+ms.date: 12/22/2026
 zone_pivot_groups: teams-sdk-languages
 ---
 
@@ -221,6 +221,7 @@ Agents and message extensions can include mentions within the card content in [T
 >
 > * Channel and team mentions aren't supported in agent messages.
 > * You can @mention multiple users in a single Adaptive Card message. The message size limit is 100 KB for an [agent message](~/bots/how-to/format-your-bot-messages.md). The retired connector-based Incoming Webhook path had a 28 KB limit.
+> * For Workflows, Microsoft Teams connector actions that post Adaptive Cards have an approximately 28 KB message size limit, including all message content. This includes **Post adaptive card and wait for a response**. For more information, see [Microsoft Teams connector action limits](/connectors/teams/#known-issues-and-limitations-with-actions).
 > * Adaptive Cards sent through legacy connector-based Incoming Webhooks supported user mentions, not bot mentions. For current webhook integrations, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md).
 
 To include a mention in an Adaptive Card, your app needs to include the following elements:
