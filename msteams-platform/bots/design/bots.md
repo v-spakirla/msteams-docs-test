@@ -5,11 +5,11 @@ author: heath-hamilton
 ms.topic: article
 ms.localizationpriority: high
 ms.owner: ginobuzz
-ms.date: 08/10/2026
+ms.date: 12/22/2026
 ---
 # Designing your Microsoft Teams bot
 
-Bots are conversational apps that perform a specific set of tasks. Based on the <a href="https://dev.botframework.com/" target="_blank">Microsoft Bot Framework</a>, bots communicate with users, respond to their questions, and proactively notify them about changes and other events. They're a great way to reach out.
+Bots are conversational apps that perform a specific set of tasks. They communicate with users, respond to their questions, and proactively notify them about changes and other events. To build a bot for Teams, use the [Teams SDK](../../teams-sdk-overview.md).
 
 > [!IMPORTANT]
 > Bots are available in [Government Community Cloud (GCC), GCC High, Department of Defense (DoD)](../../concepts/cloud-overview.md), and [Teams operated by 21Vianet](../../concepts/sovereign-cloud.md) environments.
@@ -49,7 +49,7 @@ It’s critical that your bot introduces itself and describes what it can do. Th
 
 ### Welcome message in a one-on-one chat
 
-In personal contexts, welcome messages set your bot's tone. The message includes a greeting, what the bot can do, and some suggestions for how to interact. For example, “Try asking me about …”. If possible, these suggestions should return stored responses without having to sign in.
+In personal contexts, welcome messages set your bot's tone. The message includes a greeting, what the bot can do, and some suggestions for how to interact. For example, “Try asking me about …”. If possible, users should receive predefined responses to these suggestions without signing in.
 
 #### Mobile
 
@@ -61,7 +61,7 @@ In personal contexts, welcome messages set your bot's tone. The message includes
 
 ### Welcome message in channels and group chats
 
-Your bot's introduction should be slightly different in channels and group chats compared to a personal space (like a personal app). In real life, if you entered a room full of people; you’d introduce yourself instead of welcoming everyone who’s already there. Carry that thinking into your bot design.
+Your bot's introduction should be slightly different in channels and group chats compared to a personal space (like a personal app). In real life, if you entered a room full of people, you’d introduce yourself instead of welcoming everyone who’s already there. Carry that thinking into your bot design.
 
 #### Mobile
 
@@ -69,13 +69,17 @@ Your bot's introduction should be slightly different in channels and group chats
 
 #### Desktop
 
-:::image type="content" source="../../assets/images/bots/bot-group-welcome.png" alt-text="Example shows a bot introduction in a collaborative context."lightbox="../../assets/images/bots/bot-group-welcome.png":::
+:::image type="content" source="../../assets/images/bots/bot-group-welcome.png" alt-text="Example shows a bot introduction in a collaborative context." lightbox="../../assets/images/bots/bot-group-welcome.png":::
 
 ### Bot authentication with single sign-on
 
-When a person messages a bot, sign in might be required use all its features. You can simplify the authentication process using single sign-on (SSO).
+Users might need to sign in to access all of the bot's features. You can simplify the authentication process using single sign-on (SSO).
+
+SSO for bots is supported in one-on-one and group chats, but not in channels. For more information, see [Enable SSO with Microsoft Entra ID](../how-to/authentication/bot-sso-overview.md).
 
 Don’t forget: In the bot command menu (**What can I do?**), you must also provide a command to sign out.
+
+For an implementation example, see the [Teams SDK bot authentication quickstart sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-auth-quickstart).
 
 #### Mobile
 
@@ -87,7 +91,7 @@ Don’t forget: In the bot command menu (**What can I do?**), you must also prov
 
 ### Tours
 
-You can include a tour with welcome messages and if the bot responds to something like a “help” command. A tour is the most effective way to describe what your bot can do. If applicable, they’re also great for describing your app’s other features. For example, include screenshots of your message extension.
+Include a tour in welcome messages or display it in response to a Help command. Tours can also introduce your app's other features. For example, include screenshots of your message extension.
 
 > [!IMPORTANT]
 > Tours should be accessible without having to sign in.
@@ -106,7 +110,7 @@ In a personal app, a carousel can provide an effective overview of your bot and 
 
 ### Channels and group chats
 
-In channels and group chats, a tour should open in a modal (also known as a [dialogs](../../task-modules-and-cards/task-modules/design-teams-task-modules.md)(referred as task modules in TeamsJS v1.x)) so it doesn’t interrupt ongoing conversations. This also gives you the option to implement role-based views for your tour.
+In channels and group chats, a tour should open in a [dialog](../../task-modules-and-cards/task-modules/design-teams-task-modules.md) so it doesn’t interrupt ongoing conversations. This also gives you the option to implement role-based views for your tour.
 
 #### Mobile
 
@@ -118,7 +122,7 @@ In channels and group chats, a tour should open in a modal (also known as a [dia
 
 ## Chat with a bot
 
-Bots integrate directly into Team’s messaging framework. Users can chat with a bot to get their questions answered or type commands to have the bot perform a narrow or specific set of tasks. Bots can proactively notify users about changes or updates to your app through chat.
+Bots integrate directly into the Teams messaging framework. Users can chat with a bot to get their questions answered or type commands to have the bot perform a narrow or specific set of tasks. Bots can proactively notify users about changes or updates to your app through chat.
 
 ### Chat with a bot in different contexts
 
@@ -127,7 +131,7 @@ You can use bots in the following contexts:
 * **Personal apps**: In a personal app, a bot has a dedicated chat tab.
 * **One-on-one chat**: A user can initiate a private conversation with a bot. It's the same experience as using a bot in a personal app.
 * **Group chat**: People can interact with a bot in a group chat by @mentioning the bot.
-* **Channel**: People can interact with a bot in a channel. by @mentioning the bot name in the compose box. Remember, in this context, the bot is available to the entire team, not just the channel.
+* **Channel**: People can interact with a bot in a channel by @mentioning the bot name in the compose box. Remember, in this context, the bot is available to the entire team, not just the channel.
 
 ### Anatomy
 
@@ -139,24 +143,28 @@ You can use bots in the following contexts:
 |----------|-----------|
 |1|**App name and icon**|
 |2|**Chat tab**: Opens the space to talk with your bot (applicable only to personal apps).|
-|3|**Custom tabs**: Opens other content related to your app.|
-|4|**About tab**: Displays basic information about your app.|
-|5|**Chat bubble**: Bot conversations use the Teams messaging framework.|
-|6|**Adaptive Card**: If your bot's responses include Adaptive Cards, the card takes up the full width of the chat bubble.|
+|3|**More tab**: Provides access to additional app options.|
+|4|**Chat bubble**: Displays a message from the bot.|
+|5|**Adaptive Card**: Presents structured content and actions in a bot response.|
+|6|**Card actions**: Let users interact with the card, such as selecting **Sign in** or **Take a tour**.|
 
 #### Desktop
 
-:::image type="content" source="../../assets/images/bots/bot-anatomy.png" alt-text="Example shows a bot's structural anatomy." lightbox="../../assets/images/bots/bot-anatomy.png":::
+The desktop illustration uses a person-to-person chat layout. A bot's personal app can display different tabs.
+
+:::image type="content" source="../../assets/images/bots/bot-anatomy.png" alt-text="Screenshot of a desktop conversation with numbered labels for the tabs, message, card, and command menu." lightbox="../../assets/images/bots/bot-anatomy.png":::
 
 |Counter|Description|
 |----------|-----------|
-|1|**App name and icon**|
-|2|**Chat tab**: Opens the space to talk with your bot (applicable only to personal apps).|
-|3|**Custom tabs**: Opens other content related to your app.|
-|4|**About tab**: Displays basic information about your app.|
-|5|**Chat bubble**: Bot conversations use the Teams messaging framework.|
-|6|**Adaptive Card**: If your bot's responses include Adaptive Cards, the card takes up the full width of the chat bubble.|
+|1|**Conversation name and icon**: Identify the current conversation.|
+|2|**Chat tab**: Displays the conversation's messages.|
+|3|**Files tab**: Lists files shared in the conversation.|
+|4|**Organization tab**: Displays organizational information for the person in the example chat.|
+|5|**Chat bubble**: Displays a message in the conversation.|
+|6|**Adaptive Card**: Presents structured content and actions in a bot response.|
 |7|**Command menu**: Displays your bot's standard commands (defined by you).|
+
+Adaptive Cards don't automatically use all available chat width. Full-width rendering requires explicit card configuration and is constrained by the Teams client and available space. Test your card layout on mobile and other narrow surfaces. For more information, see [Responsive layout](https://adaptivecards.microsoft.com/?topic=responsive-layout).
 
 ### Command menu
 
@@ -204,10 +212,7 @@ The following examples outline the user intent and data in messages sent to bots
 
 ### Analyze and improve
 
-Learn what users say when chatting with your bot. This is an ongoing, iterative process as your user base grows in different locations and orgs. You can tune your bot's language recognition and intent mapping with Microsoft Language Understanding (LUIS).
-
-* [Understanding LUIS](/azure/cognitive-services/luis/artificial-intelligence): Find out how LUIS uses AI to provide natural language understanding (NLU) to your app data.
-* [Integrating with LUIS](https://www.luis.ai/): Add natural language capabilities to your bot without the complex process of creating machine learning models.
+Learn what users say when chatting with your bot. This is an ongoing, iterative process as your user base grows in different locations and orgs. Evaluate how well your bot recognizes user intent, identify misunderstood requests, and refine its responses. If your bot uses AI for language understanding, evaluate models against representative user messages. For more information about selecting models, see [Microsoft Foundry Models overview](/azure/foundry/concepts/foundry-models-overview).
 
 ## Use cases
 
@@ -225,9 +230,9 @@ Bots can deliver an exact match to a query or a group of related matches to help
 
 ### Multi-turn interactions
 
-While your bot can support complete requests and questions, it should also be able to handle multi-turn interactions. Anticipating possible next steps makes it much easier for people to a complete task flow (rather than expecting them to craft a comprehensive request).
+While your bot can support complete requests and questions, it should also be able to handle multi-turn interactions. Anticipating possible next steps makes it much easier for people to complete a task flow (rather than expecting them to craft a comprehensive request).
 
-In the following examples, the bot responds to each message with options for what might want to do next.
+In the following examples, the bot responds to each message with options for the user's next action.
 
 #### Mobile
 
@@ -240,6 +245,8 @@ In the following examples, the bot responds to each message with options for wha
 ### Reach out to users
 
 With proactive messaging, your bot can act like a digest that sends notifications relevant to an individual, group chat, or channel at a specific frequency. A bot might send a message when something has changed in a document or a work item is closed.
+
+For an implementation example, see the [Teams SDK proactive messaging sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-proactive-message).
 
 #### Mobile
 
@@ -277,6 +284,8 @@ In personal apps, a tab can complement what your bot can do. For example, if you
 
 Users should be able to change a bot's settings. You can provide this functionality with bot commands, but it's more efficient to include all settings in a [dialog](../../task-modules-and-cards/task-modules/design-teams-task-modules.md) (as shown in the following example).
 
+For an implementation example, see the [Teams SDK dialogs sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-task-modules).
+
 :::image type="content" source="../../assets/images/bots/manage-bot-task-module.png" alt-text="Example shows a dialog for configuring a bot's settings." lightbox="../../assets/images/bots/manage-bot-task-module.png":::
 
 ## Best practices
@@ -293,111 +302,77 @@ Is your bot's tone friendly and light, “just the facts”, or super quirky? Ho
 
 See more about writing for bots in the <a href="https://www.figma.com/community/file/916836509871353159" target="_blank">Microsoft Teams UI Kit (Figma).</a>
 
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-convey-do.png" alt-text="Example showing to clearly convey what your bot can do.":::
-
 #### Do: Clearly convey what your bot can do
 
 Welcome messages and tours help people understand what they can do with your bot.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-convey-dont.png" alt-text="Example showing not to obscure your bot's features.":::
+:::image type="content" source="../../assets/images/bots/bot-content-convey-do.png" alt-text="Example showing to clearly convey what your bot can do.":::
 
 #### Don't: Obscure your bot's features
 
 First impressions matter. People likely get confused or suspicious when presented with a nondescript sign-in message.
 
-   :::column-end:::
-:::row-end:::
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-understand-do.png" alt-text="Example showing your bot should recognize non-questions.":::
+:::image type="content" source="../../assets/images/bots/bot-content-convey-dont.png" alt-text="Example showing not to obscure your bot's features.":::
 
 #### Do: Recognize non-questions
 
 Your bot should be able to respond to messages like "Hi", "Help", and "Thanks" while also accounting for common misspellings and colloquialisms.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-understand-dont.png" alt-text="Example showing you should avoid clumsy responses to simple bot messages.":::
+:::image type="content" source="../../assets/images/bots/bot-content-understand-do.png" alt-text="Example showing your bot should recognize non-questions.":::
 
 #### Don't: Miss out on opportunities to delight
 
 Some people expect conversations to flow naturally like they would with a real person. Try to avoid clumsy responses to simple messages.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-content-understand-dont.png" alt-text="Example showing you should avoid clumsy responses to simple bot messages.":::
 
 ### Troubleshooting
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-help-do.png" alt-text="Example showing bots should help users understand how to use bots.":::
 
 #### Do: Provide help
 
 If your bot can’t satisfy a request, provide ways for a user to educate themselves about interacting with your bot.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-help-dont.png" alt-text="Example showing your bot shouldn't strand users.":::
+:::image type="content" source="../../assets/images/bots/bot-help-do.png" alt-text="Example showing bots should help users understand how to use bots.":::
 
 #### Don't: Leave users stranded
 
 People will quickly abandon your bot if they can’t troubleshoot issues.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-help-dont.png" alt-text="Example showing your bot shouldn't strand users.":::
 
 ### Complex interactions
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-interactions-do.png" alt-text="Example showing you can use modal dialogs or tabs with your bot for complex interactions.":::
 
 #### Do: Use dialogs or tabs
 
 If your bot provides an answer that requires a few more steps, you can link to a modal dialog or tab to complete the task or flow.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-interactions-dont.png" alt-text="Example showing how your bot should avoid multi-turn interactions.":::
+:::image type="content" source="../../assets/images/bots/bot-interactions-do.png" alt-text="Example showing you can use modal dialogs or tabs with your bot for complex interactions.":::
 
 #### Don't: Make multi-turn interactions tedious
 
-An extensive conversation to complete a single task is slow and overly complex. It also requires the developer to account for state changes (such as the conversation timing out or you sending a “Cancel” message).
+An extensive conversation to complete a single task is slow and overly complex. It also requires the developer to account for state changes, such as the conversation timing out or the user sending a Cancel message.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-interactions-dont.png" alt-text="Example showing how your bot should avoid multi-turn interactions.":::
 
 ### Privacy
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-privacy-do.png" alt-text="Example showing how bots should only show private information in a personal context.":::
 
 #### Do: Only show sensitive info in a personal context
 
 If your bot is in a group chat or channel, we recommend directing users to a private location (such as a modal dialog, tab, or browser) to view sensitive information.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group or people.":::
+:::image type="content" source="../../assets/images/bots/bot-privacy-do.png" alt-text="Example showing how bots should only show private information in a personal context.":::
 
-#### Don't: Some content isn’t meant to be seen by everyone
+#### Don't: Reveal sensitive information in shared conversations
 
 Your bot shouldn’t reveal sensitive information to a group of people.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group of people.":::
 
 ## See also
 
 These guidelines further help with your bot design:
 
 * [Designing your personal app](../../concepts/design/personal-apps.md)
-* [Designing Adaptive Cards](../../task-modules-and-cards/cards/design-effective-cards.md)
+* [Adaptive Cards design best practices](https://adaptivecards.microsoft.com/?topic=design-best-practices)
 * [Designing dialogs](../../task-modules-and-cards/task-modules/design-teams-task-modules.md)
+* [Teams SDK bot quickstart sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-quickstart)
