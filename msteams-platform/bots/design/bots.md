@@ -49,7 +49,7 @@ It’s critical that your bot introduces itself and describes what it can do. Th
 
 ### Welcome message in a one-on-one chat
 
-In personal contexts, welcome messages set your bot's tone. The message includes a greeting, what the bot can do, and some suggestions for how to interact. For example, “Try asking me about …”. If possible, these suggestions should return stored responses without having to sign in.
+In personal contexts, welcome messages set your bot's tone. The message includes a greeting, what the bot can do, and some suggestions for how to interact. For example, “Try asking me about …”. If possible, users should receive predefined responses to these suggestions without signing in.
 
 #### Mobile
 
@@ -73,7 +73,7 @@ Your bot's introduction should be slightly different in channels and group chats
 
 ### Bot authentication with single sign-on
 
-When a person messages a bot, sign in might be required to use all its features. You can simplify the authentication process using single sign-on (SSO).
+Users might need to sign in to access all of the bot's features. You can simplify the authentication process using single sign-on (SSO).
 
 SSO for bots is supported in one-on-one and group chats, but not in channels. For more information, see [Enable SSO with Microsoft Entra ID](../how-to/authentication/bot-sso-overview.md).
 
@@ -91,7 +91,7 @@ For an implementation example, see the [Teams SDK bot authentication quickstart 
 
 ### Tours
 
-You can include a tour with welcome messages and if the bot responds to something like a “help” command. A tour is the most effective way to describe what your bot can do. If applicable, they’re also great for describing your app’s other features. For example, include screenshots of your message extension.
+Include a tour in welcome messages or display it in response to a Help command. Tours can also introduce your app's other features. For example, include screenshots of your message extension.
 
 > [!IMPORTANT]
 > Tours should be accessible without having to sign in.
@@ -232,7 +232,7 @@ Bots can deliver an exact match to a query or a group of related matches to help
 
 While your bot can support complete requests and questions, it should also be able to handle multi-turn interactions. Anticipating possible next steps makes it much easier for people to complete a task flow (rather than expecting them to craft a comprehensive request).
 
-In the following examples, the bot responds to each message with options for what they might want to do next.
+In the following examples, the bot responds to each message with options for the user's next action.
 
 #### Mobile
 
@@ -350,7 +350,7 @@ If your bot provides an answer that requires a few more steps, you can link to a
 
 #### Don't: Make multi-turn interactions tedious
 
-An extensive conversation to complete a single task is slow and overly complex. It also requires the developer to account for state changes (such as the conversation timing out or you sending a “Cancel” message).
+An extensive conversation to complete a single task is slow and overly complex. It also requires the developer to account for state changes, such as the conversation timing out or the user sending a Cancel message.
 
 :::image type="content" source="../../assets/images/bots/bot-interactions-dont.png" alt-text="Example showing how your bot should avoid multi-turn interactions.":::
 
@@ -362,11 +362,11 @@ If your bot is in a group chat or channel, we recommend directing users to a pri
 
 :::image type="content" source="../../assets/images/bots/bot-privacy-do.png" alt-text="Example showing how bots should only show private information in a personal context.":::
 
-#### Don't: Some content isn’t meant to be seen by everyone
+#### Don't: Reveal sensitive information in shared conversations
 
 Your bot shouldn’t reveal sensitive information to a group of people.
 
-:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group or people.":::
+:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group of people.":::
 
 ## See also
 
