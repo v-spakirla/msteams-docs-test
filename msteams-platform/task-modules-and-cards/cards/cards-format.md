@@ -3,49 +3,45 @@ title: Format Text in Cards
 description: Learn about card text formatting with Markdown and HTML, how to design responsive Adaptive Cards, and other elements to create actionable Adaptive Cards.
 ms.localizationpriority: high
 ms.topic: reference
-ms.date: 10/22/2026
+ms.date: 12/22/2026
+zone_pivot_groups: teams-sdk-languages
 ---
 
 # Format cards in Teams
 
-> [!IMPORTANT]
->
-> This documentation is considered legacy. For comprehensive information and resources related to text formatting in Adaptive Cards, visit the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock).
->
-> :::image type="content" source="../../assets/images/adaptive-cards/new-adaptive-card-hub.png" alt-text="Screenshot shows the home page of the Microsoft Adaptive Cards website.":::
->
-> The Adaptive Cards documentation hub offers complete and latest reference documentation, an updated Adaptive Card Designer, built-in JSON examples, design best practices, and a detailed release history of Adaptive Card features. For more information, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/#:~:text=Explore%20the%20latest%20adaptive%20card%20features%20and%20samples,productivity%E2%80%94all%20seamlessly%20integrated%20into%20your%20users%E2%80%99%20daily%20workflows.).
+Cards in Teams present information within a conversation. Use text formatting to emphasize key details, organize content into lists, and link users to related resources.
 
-Following are the two ways to add rich text formatting to your cards:
+You can format card text in two ways, depending on the card type:
 
-* [Markdown](#format-cards-with-markdown)
-* [HTML](#format-cards-with-html)
+* **Markdown:** Adaptive Cards support Markdown in `TextBlock.text`, `Fact.title`, and `Fact.value`. HTML isn't supported. See [Format cards with Markdown](#format-cards-with-markdown).
+* **HTML:** Hero and thumbnail cards support HTML formatting in the `text` property, but not in `title` or `subtitle`. See [Format cards with HTML](#format-cards-with-html).
 
-Cards support formatting in the text property only, not in the title or subtitle properties. Formatting can be specified using a subset of XML or HTML formatting or Markdown, depending on the card type. For current and future development of Adaptive Cards, Markdown formatting is recommended.
+This article also includes historical Markdown and HTML formatting examples for connector cards for Microsoft 365 Groups. Card rendering can vary between Teams desktop, web, and mobile clients.
 
-Formatting support differs between card types. Rendering of the card can differ slightly between the desktop and the mobile Microsoft Teams clients, and Teams in the desktop browser.
+To complement formatted text, cards can include inline images in PNG, JPG, or GIF format. Keep image dimensions within 1024 × 1024 pixels and file sizes below 1 MB. Animated GIFs aren't supported. For details, see [inline card images](./cards-reference.md#inline-card-images).
 
-You can include an inline image with any Teams card. Supported image formats are .png, .jpg, or .gif formats. Keep the dimensions within 1024 x 1024 pixels and file size less than 1 MB. Animated .gif images aren't supported. For more information, see [types of cards](./cards-reference.md#inline-card-images).
-
-You can format Adaptive Cards and connector cards for Microsoft 365 Groups with Markdown that include certain supported styles.
+> [!NOTE]
+> For reference documentation, examples, and design guidance, see the [Adaptive Cards documentation hub](https://adaptivecards.microsoft.com/?topic=TextBlock). For background on the hub and feature updates, see [introducing the Adaptive Cards documentation hub and new Adaptive Cards updates](https://devblogs.microsoft.com/microsoft365dev/introducing-the-adaptive-cards-documentation-hub-and-new-adaptive-cards-updates/).
 
 ## Format cards with Markdown
 
-The following card types support Markdown formatting in Teams:
+The following sections cover Markdown formatting in Teams:
 
-* Adaptive Cards: Markdown is supported in Adaptive Card `Textblock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards.
-* Connector cards for Microsoft 365 Groups: Markdown and limited HTML is supported in connector cards for Microsoft 365 Groups in the text fields.
+* Adaptive Cards: Markdown is supported in the Adaptive Card `TextBlock` field, and `Fact.Title` and `Fact.Value`. HTML isn't supported in Adaptive Cards. For more information, see [Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard).
+* Connector cards for Microsoft 365 Groups (legacy): Limited Markdown and HTML were supported in connector card text fields. The connector-specific examples document historical behavior. For more information, see [Create actionable messages](../../webhooks-and-connectors/how-to/connectors-using.md#create-actionable-messages).
+
+For guidance on creating Adaptive Cards with Teams SDK, see [Building Adaptive Cards](build-with-teams-sdk.md).
 
 > [!NOTE]
-> Markdown isn't supported for OAuth sign in cards in bots.
+> Markdown isn't supported for OAuth sign-in cards in conversational agents.
 
-You can use newlines for Adaptive Cards using `\r` or `\n` escape sequences for newlines in lists. Formatting is different between the desktop and the mobile versions of Teams for Adaptive Cards. Card-based mentions are supported in web, desktop, and mobile clients. You can use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card `Input.Text` input element. You can expand the width of an Adaptive Card using the `width` object. You can enable typeahead support within Adaptive Cards and filter the set of input choices as the user types the input. You can use the `msteams` property to add the ability to display images in Stageview selectively.
+Card-based mentions are supported in web, desktop, and mobile clients. You can use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card `Input.Text` input element. You can expand the width of an Adaptive Card using the `width` object. You can enable typeahead support within Adaptive Cards and filter the set of input choices as the user types the input. You can use the `msteams` property to add the ability to display images in Stageview selectively.
 
-Formatting is different between the desktop and the mobile versions of Teams for Adaptive Cards and connector cards. In this section, you can go through the Markdown format example for Adaptive Cards and connector cards.
+The following examples show Adaptive Card formatting and legacy connector-card formatting.
 
 # [Markdown format for Adaptive Cards](#tab/adaptive-md)
 
- The following table provides the supported styles for `Textblock`, `Fact.Title`, and `Fact.Value`:
+The following table provides the supported styles for `TextBlock`, `Fact.Title`, and `Fact.Value`:
 
 | Style | Example | Markdown |
 | --- | --- | --- |
@@ -54,6 +50,8 @@ Formatting is different between the desktop and the mobile versions of Teams for
 | Unordered list | <ul><li>text</li><li>text</li></ul> | ```- Item 1\r- Item 2\r- Item 3``` |
 | Ordered list | <ol><li>text</li><li>text</li></ol> | ```1. Green\r2. Orange\r3. Blue``` |
 | Hyperlinks | [Bing](https://www.bing.com/) | ```[Title](url)``` |
+
+For more information about Markdown text, see the [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) reference. For individually formatted text runs, see the [RichTextBlock](https://adaptivecards.microsoft.com/?topic=RichTextBlock) reference.
 
 The following Markdown tags aren't supported:
 
@@ -118,6 +116,74 @@ The following code shows an example of Adaptive Cards formatting:
 }
 ```
 
+**Teams SDK examples**
+
+The following examples create an Adaptive Card with bold and italic text using Teams SDK. Add the snippet for your language to an existing Teams SDK project. These examples create the card without sending it. For setup and sending instructions, see [Building Adaptive Cards](build-with-teams-sdk.md).
+
+:::zone pivot="teams-sdk-csharp"
+
+```csharp
+using System.Collections.Generic;
+using Microsoft.Teams.Cards;
+
+var card = new AdaptiveCard
+{
+    Body = new List<CardElement>
+    {
+        new TextBlock("**Task update**")
+        {
+            Wrap = true
+        },
+        new TextBlock("Review the _proposal_ before Friday.")
+        {
+            Wrap = true
+        }
+    }
+};
+```
+
+* `Body` contains two `TextBlock` elements, displayed in collection order.
+* Each `TextBlock` constructor accepts the text to display: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `Wrap = true` allows longer text in each block to continue onto additional lines.
+
+:::zone-end
+
+:::zone pivot="teams-sdk-typescript"
+
+```typescript
+import { AdaptiveCard, TextBlock } from '@microsoft/teams.cards';
+
+const card = new AdaptiveCard(
+  new TextBlock('**Task update**', { wrap: true }),
+  new TextBlock('Review the _proposal_ before Friday.', { wrap: true })
+);
+```
+
+* The `AdaptiveCard` constructor adds the two `TextBlock` arguments to the card's body in the order they're passed.
+* Each `TextBlock` receives text as its first argument and an options object as its second: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `wrap: true` in the options allows longer text in each block to continue onto additional lines.
+
+:::zone-end
+
+:::zone pivot="teams-sdk-python"
+
+```python
+from microsoft_teams.cards import AdaptiveCard, TextBlock
+
+card = AdaptiveCard(
+    body=[
+        TextBlock(text="**Task update**", wrap=True),
+        TextBlock(text="Review the _proposal_ before Friday.", wrap=True),
+    ]
+)
+```
+
+* `body` contains two `TextBlock` elements, displayed in list order.
+* Each `TextBlock` uses the `text` argument to set its content: `**Task update**` renders in bold, and `_proposal_` renders in italics.
+* `wrap=True` allows longer text in each block to continue onto additional lines.
+
+:::zone-end
+
 Adaptive Cards support emojis. The following card payload shows an Adaptive Card with an emoji:
 
 ``` json
@@ -143,26 +209,26 @@ Adaptive Cards support emojis. The following card payload shows an Adaptive Card
 
 :::image type="content" source="../../assets/images/Cards/adaptive-card-emoji.png" alt-text="Screenshot shows an Adaptive Card with an emoji.":::
 
-> [!NOTE]
-> If you use REST APIs, then set `charset=UTF-8` in your request headers to add emojis in Adaptive Cards.
+If you use REST APIs, then set `charset=UTF-8` in your request headers to add emojis in Adaptive Cards.
 
 ### Mention support within Adaptive Cards
 
-You can add @mentions within an Adaptive Card body for bots and message extension responses. To add @mentions in cards, follow the same notification logic and rendering as that of message based [mentions in channel and group chat conversations](../../bots/how-to/conversations/channel-and-group-conversations.md#work-with-mentions).
+You can add @mentions within an Adaptive Card body for agents and message extension responses. To add @mentions in cards, follow the same notification logic and rendering as that of message based [mentions in channel and group chat conversations](../../bots/how-to/conversations/channel-and-group-conversations.md#work-with-mentions).
 
-Bots and message extensions can include mentions within the card content in [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [FactSet](https://adaptivecards.microsoft.com/?topic=FactSet) elements.
+Agents and message extensions can include mentions within the card content in [TextBlock](https://adaptivecards.microsoft.com/?topic=TextBlock) and [FactSet](https://adaptivecards.microsoft.com/?topic=FactSet) elements.
 
 > [!NOTE]
 >
-> * Channel and team mentions aren't supported in bot messages.
-> * You can @mention multiple users in a single Adaptive Card message, however, ensure that the message size limit doesn't exceed 28 KB for [Incoming Webhooks](~/webhooks-and-connectors/how-to/add-incoming-webhook.md) and 100 KB for a [bot message](~/bots/how-to/format-your-bot-messages.md).
-> * Adaptive Cards sent from Incoming Webhooks only support user mentions and don't support bot mentions.
+> * Channel and team mentions aren't supported in agent messages.
+> * You can @mention multiple users in a single Adaptive Card message. The message size limit is 100 KB for an [agent message](~/bots/how-to/format-your-bot-messages.md). The retired connector-based Incoming Webhook path had a 28 KB limit.
+> * For Workflows, Microsoft Teams connector actions that post Adaptive Cards have an approximately 28 KB message size limit, including all message content. This includes **Post adaptive card and wait for a response**. For more information, see [Microsoft Teams connector action limits](/connectors/teams/#known-issues-and-limitations-with-actions).
+> * Adaptive Cards sent through legacy connector-based Incoming Webhooks supported user mentions, not bot mentions. For current webhook integrations, use [Workflows](../../webhooks-and-connectors/how-to/add-incoming-webhook.md).
 
 To include a mention in an Adaptive Card, your app needs to include the following elements:
 
 * `<at>username</at>` in the supported Adaptive Card elements.
 * The `mention` object inside of an `msteams` property in the card content includes the Teams user ID of the user being mentioned.
-* The `userId` is unique to your bot ID and a particular user. It can be used to @mention a particular user. The `userId` can be retrieved using one of the options mentioned in [get the user ID](/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages?tabs=dotnet#get-the-user-id-team-id-or-channel-id).
+* The `userId` is unique to your bot ID and a particular user. It can be used to @mention a particular user. The `userId` can be retrieved using one of the options mentioned in [get the user ID](/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages?tabs=dotnet#get-the-microsoft-entra-user-id-user-id-team-id-or-channel-id).
 
 #### Sample Adaptive Card with a mention
 
@@ -201,25 +267,26 @@ The following code shows an example of Adaptive Card with a mention:
 
 ### Microsoft Entra Object ID and UPN in user mention
 
-Teams platform allows you to mention users with their Microsoft Entra Object ID and User Principle Name (UPN), in addition to the existing mention IDs. Bots with Adaptive Cards and Connectors with Incoming Webhooks support the two user mention IDs.
+Teams platform allows you to mention users with their Microsoft Entra Object ID and user principal name (UPN), in addition to the existing mention IDs. Agents with Adaptive Cards support the two user mention IDs. Legacy connector-based Incoming Webhooks also supported these IDs.
 
-The following table describes the newly supported user mention IDs:
+The following table describes these user mention IDs:
 
 | IDs | Supporting capabilities | Description | Example |
 | ---------- | -------- | --------------- | --------- |
-| Microsoft Entra Object ID | Bot, Connector | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
-| UPN | Bot, Connector | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
+| Microsoft Entra Object ID | Agent, Connector (legacy) | Microsoft Entra user’s Object ID | 49c4641c-ab91-4248-aebb-6a7de286397b |
+| UPN | Agent, Connector (legacy) | Microsoft Entra user’s UPN | `john.smith@microsoft.com` |
 
-#### User mention in bots with Adaptive Cards
+<a name="user-mention-in-bots-with-adaptive-cards"></a>
 
-Bots support user mention with the Microsoft Entra Object ID and UPN, in addition to the existing IDs. The support for two new IDs is available in bots for text messages, Adaptive Cards body, and message extension response. Bots support the mention IDs in conversation and `invoke` scenarios. The user gets activity feed notification when being @mentioned with the IDs.
+#### User mention in agents with Adaptive Cards
 
-> [!NOTE]
-> Schema update and UI/UX changes aren't required for user mentions with Adaptive Cards in Bot.
+Agents support user mentions with Microsoft Entra Object ID and UPN, in addition to Teams user IDs. These identifiers are supported in text messages, Adaptive Card bodies, and message extension responses. Agents support the mention IDs in conversation and `invoke` scenarios. Users receive an activity feed notification when they're @mentioned with these IDs.
+
+Schema update and UI/UX changes aren't required for user mentions with Adaptive Cards in agents.
 
 ##### Example
 
-Example for user mention in bots with Adaptive Cards as follows:
+Example for user mention in agents with Adaptive Cards as follows:
 
 ```json
 {
@@ -255,22 +322,22 @@ Example for user mention in bots with Adaptive Cards as follows:
 }
 ```
 
-Following image illustrates the user mention with Adaptive Card in Bot:
+The following image shows a user mention in an Adaptive Card sent by an agent:
 
-:::image type="content" source="../../assets/images/authentication/user-mention-in-bot.png" alt-text="Screenshot shows a user mention in bot with Adaptive Card.":::
+:::image type="content" source="../../assets/images/authentication/user-mention-in-bot.png" alt-text="Screenshot of a user mention in an Adaptive Card sent by an agent.":::
 
 #### User mention in Incoming Webhook with Adaptive Cards
 
-Incoming webhooks start to support user mention in Adaptive Cards with the Microsoft Entra Object ID and UPN.
+Connector-based Incoming Webhooks were retired in May 2026. The following example documents their historical support for user mentions with Microsoft Entra Object ID and UPN; it isn't a Workflows webhook request example. For current webhook integrations, see [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md).
 
 > [!NOTE]
 >
-> * Enable user mention in the schema for Incoming webhooks to support Microsoft Entra Object ID and UPN.
-> * UI/UX changes aren't required for user mentions with Microsoft Entra Object ID and UPN.
+> * The legacy payload includes mention entities for Microsoft Entra Object ID and UPN.
+> * UI/UX changes weren't required for these legacy user mentions.
 
 ##### Example
 
-Example for user mention in Incoming Webhook as follows:
+The following example shows the legacy connector-based Incoming Webhook payload:
 
 ```json
 {
@@ -319,7 +386,7 @@ Example for user mention in Incoming Webhook as follows:
 }
 ```
 
-Following image illustrates user mention in Incoming Webhook:
+The following image shows a user mention sent through a legacy connector-based Incoming Webhook:
 
 :::image type="content" source="../../assets/images/authentication/user-mention-in-incoming-webhook.png" alt-text="Screenshot shows a user mention in Incoming Webhook.":::
 
@@ -419,7 +486,7 @@ The following table lists the properties of the `Component` element:
 
 Adaptive Components are high-level components powered by [templating](/adaptive-cards/templating/) and native Adaptive Card elements. The type `component` can be used anywhere inside the card body and the component data is defined in the `properties` attribute. The component data under `properties` is passed directly to the component. The `properties` property defines the format for Persona and Persona Set and all other properties under `properties` is ignored by `component` type in the Adaptive Card schema.
 
-Your bot can query for the list of members and their basic user profiles, including Teams user IDs and Microsoft Entra information, such as `name`, `id`, and `userPrincipalName`. For more information, see [Fetch the roster or user profile](../../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile).
+Your agent can query for the list of members and their basic user profiles, including Teams user IDs and Microsoft Entra information, such as `name`, `id`, and `userPrincipalName`. For more information, see [Fetch the roster or user profile](../../bots/how-to/get-teams-context.md#fetch-the-roster-or-user-profile).
 
 The following images show the people icon in an Adaptive Card on Teams desktop and mobile clients:
 
@@ -449,7 +516,7 @@ When a user selects a people icon, it displays the people card of that user.
 Use the information masking property to mask specific information, such as password or sensitive information from users within the Adaptive Card [`Input.Text`](https://adaptivecards.microsoft.com/?topic=Input.Text) input element.
 
 > [!NOTE]
-> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [bot configuration](../../build-your-first-app/build-bot.md#4-register-your-bot-endpoint).
+> The feature only supports client side information masking. The masked input text is sent as clear text to the HTTPS endpoint address that was specified during [messaging endpoint configuration](../../agents-in-teams/quickstart-create-agent-teams-sdk.md#register-install-and-chat-in-teams).
 
 To mask information in Adaptive Cards, add the `style` property to **type** `input.text`, and set its value to **Password**.
 
@@ -461,8 +528,8 @@ The following code shows an example of Adaptive Card with masking property:
 {
     "type": "Input.Text",
     "id": "secretThing",
-    "style": "password",
-},
+    "style": "password"
+}
 ```
 
 The following image is an example of masking information in Adaptive Cards:
@@ -610,15 +677,15 @@ The following are JSON samples for an Adaptive Card designed without using `targ
 
   * When the card's width is **wide**, the card looks good.
 
-    :::image type="content" source="../../assets/images/Cards/card-width-wide.png" alt-text="Screenshot shows how an Adaptive Card with card width as wide renders when the card is designed without using targetWidth property.":::
+    :::image type="content" source="../../assets/images/Cards/card-width-wide.png" alt-text="Screenshot of an Adaptive Card at wide width without the targetWidth property.":::
 
   * When the card's width is **standard** or **narrow**, the role is squeezed.
 
-    :::image type="content" source="../../assets/images/Cards/card-width-standard-narrow.png" alt-text="Screenshot shows how an Adaptive Card with card width as standard or narrow renders when the card is designed without using targetWidth property.":::
+    :::image type="content" source="../../assets/images/Cards/card-width-standard-narrow.png" alt-text="Screenshot of an Adaptive Card at standard or narrow width without the targetWidth property.":::
 
   * When the card's width is **very narrow**, the name and role are significantly squeezed.
 
-    :::image type="content" source="../../assets/images/Cards/card-width-very-narrow.png" alt-text="Screenshot shows how an Adaptive Card with card width as very narrow  renders when the card is designed without using targetWidth property.":::
+    :::image type="content" source="../../assets/images/Cards/card-width-very-narrow.png" alt-text="Screenshot of an Adaptive Card at very narrow width without the targetWidth property.":::
 
 * Adaptive Card updated to be responsive using `targetWidth`:
 
@@ -753,7 +820,7 @@ When users hover over the image, an expand icon appears at the upper-right corne
 
 The image appears in Stageview when the user selects the expand icon as shown in the following image:
 
-:::image type="content" source="../../assets/images/Cards/adaptivecard-expand-image.png" alt-text="Screesnhots shows the image expanded to Stageview.":::
+:::image type="content" source="../../assets/images/Cards/adaptivecard-expand-image.png" alt-text="Screenshot of an image expanded in Stageview.":::
 
 In the Stageview, users can zoom in and zoom out of the image. You can select the images in your Adaptive Card that must have this capability.
 
@@ -764,7 +831,11 @@ In the Stageview, users can zoom in and zoom out of the image. You can select th
 
 # [Markdown format for connector cards for Microsoft 365 Groups](#tab/connector-md)
 
-Connector cards support limited Markdown and HTML formatting.
+Office 365 Connectors in Teams, including connector-based Incoming Webhooks, were [retired in May 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/). The following tables, screenshots, and payloads describe legacy connector formatting, not Workflows webhook request formats.
+
+For current webhook integrations, use [Workflows in Power Automate](../../webhooks-and-connectors/how-to/add-incoming-webhook.md). Workflows webhooks support Adaptive Card and MessageCard payloads. MessageCard payloads render content but don't support interactive HTTP POST action buttons. For interactive cards, use Adaptive Cards and configure the workflow to handle card responses.
+
+Legacy connector cards supported limited Markdown and HTML formatting.
 
 | Style | Example | Markdown |
 | --- | --- | --- |
@@ -875,8 +946,7 @@ The `CodeBlock` element supports the following languages:
 | Java | ✔️ | VHDL | ✔️ |
 | JavaScript | ✔️ | XML | ✔️ |
 
-> [!NOTE]
-> The `CodeBlock` element recognizes plain text as a language if you set the enum value to `PlainText` in the `language` property of the schema.
+The `CodeBlock` element recognizes plain text as a language if you set the enum value to `PlainText` in the `language` property of the schema.
 
 The following code is an example of an Adaptive Card displaying a code snippet:
 
@@ -940,7 +1010,7 @@ The `CodeBlock` element supports the following properties:
 
 Adaptive Card in Teams supports overflow menu. You can populate an overflow menu for all the secondary actions in an Adaptive Card. An overflow menu in an Adaptive Card can be added to the following:
 
-* **Actions**: In actions, the primary buttons appear on the Adaptive Card and the secondary buttons are inside the overflow menu.
+* **[Actions](executing-actions.md#action-types)**: In actions, the primary buttons appear on the Adaptive Card and the secondary buttons are inside the overflow menu.
 
 * [ActionSet](https://adaptivecards.microsoft.com/?topic=ActionSet): ActionSet is a combination of multiple actions in an Adaptive Card. Each action set can have an overflow menu.
 
@@ -951,7 +1021,7 @@ Adaptive Card in Teams supports overflow menu. You can populate an overflow menu
 
 ### Enable overflow menu
 
-To enable overflow menu, configure the `mode` property with the value as `primary` or `secondary` in the Adaptive Card schema. The following table describes the `mode` property:
+To enable overflow menu, configure the `mode` property with the value as `primary` or `secondary` in the Adaptive Card schema. The `mode` property requires Adaptive Card schema version `1.5` or later. The following table describes the `mode` property:
 
 |Property|Type|Required|Description|
 |---|---|---|---|
@@ -966,6 +1036,7 @@ In the following example, there are two primary actions and one secondary action
 ```json
 {
    "type": "AdaptiveCard",
+   "version": "1.5",
    "actions": [
         {
             "type": "Action.Submit",
@@ -986,11 +1057,11 @@ In the following example, there are two primary actions and one secondary action
 ```
 
 > [!NOTE]
-> The overflow menu behaves differently on a bot sent card and a message extension card for the root level `actions` in an Adaptive Card. The overflow menu on a bot sent card appears as a pop-up context menu and on the message extension card it appears at the upper-right corner under the More options (**...**) icon. The behavior isn't applicable to the `ActionSet` in an Adaptive Card.
+> The overflow menu behaves differently on an agent-sent card and a message extension card for the root level `actions` in an Adaptive Card. The overflow menu on an agent-sent card appears as a pop-up context menu and on the message extension card it appears at the upper-right corner under the More options (**...**) icon. The behavior isn't applicable to the `ActionSet` in an Adaptive Card.
 
-The following image is an example of overflow menu in a bot sent card and a message extension card:
+The following image is an example of overflow menu in an agent-sent card and a message extension card:
 
-:::image type="content" source="../../assets/images/Cards/overflow-menu-card-beahvior.png" alt-text="Screenshot shows an example of the overflow menu behavior in a bot sent card and a messaging extension card.":::
+:::image type="content" source="../../assets/images/Cards/overflow-menu-card-beahvior.png" alt-text="Screenshot of overflow menu behavior in an agent-sent card and a messaging extension card.":::
 
 **Action set**
 
@@ -999,26 +1070,23 @@ In the following example, all the actions are marked as secondary, therefore, a 
 ``` json
 {
     "type": "ActionSet",
-     "actions": [
-
-          {
-           
+    "actions": [
+        {
             "type": "Action.Submit",
             "title": "view",
-            "mode": "Secondary" 
-       {
-       },
-            "type": "Action.submit",
+            "mode": "secondary"
+        },
+        {
+            "type": "Action.Submit",
             "title": "Delete",
             "mode": "secondary"
-
-       },
-       {
-             "type": "Action.submit",
+        },
+        {
+            "type": "Action.Submit",
             "title": "Delete",
             "mode": "secondary"
-       }
-     ]
+        }
+    ]
 }
 ```
 
@@ -1032,7 +1100,7 @@ When a user selects the overflow menu on a desktop, the buttons that are set as 
 
   :::image type="content" source="../../assets/images/Cards/desktop-overflow-image-2.png" alt-text="Screenshot shows an example of an Adaptive Card with the list of actions in an overflow menu on Teams desktop client.":::
   
-  :::image type="content" source="../../assets/images/Cards/desktop-overflow-menu-image-3.png" alt-text="Screenshot shows an example of an Adaptive Card with the buttons that are set as secondary as options in an overflow menu on Teams desktop client.":::
+  :::image type="content" source="../../assets/images/Cards/desktop-overflow-menu-image-3.png" alt-text="Screenshot of secondary Adaptive Card actions in the overflow menu in Teams desktop.":::
 
 # [Mobile](#tab/mobile)
 
@@ -1538,16 +1606,20 @@ Here are the properties of the `Rating` element:
 
 ## Format cards with HTML
 
-The following card types support HTML formatting in Teams:
+The following sections cover HTML formatting in Teams:
 
-* Connector cards for Microsoft 365 Groups: Limited Markdown and HTML formatting are supported in connector card for Microsoft 365 Groups.
+* Connector cards for Microsoft 365 Groups (legacy): Limited Markdown and HTML formatting were supported in connector cards.
 * Hero and thumbnail cards: HTML tags are supported for simple cards, such as the hero and thumbnail cards.
 
-Formatting is different between the desktop and the mobile versions of Teams for connector cards for Microsoft 365 Groups and simple cards. In this section, you can go through the HTML format example for connector cards and simple cards.
+The following examples show legacy connector-card HTML formatting and formatting for hero and thumbnail cards.
 
 # [HTML format for connector cards for Microsoft 365 Groups](#tab/connector-html)
 
-Connector cards support limited Markdown and HTML formatting.
+Office 365 Connectors in Teams, including connector-based Incoming Webhooks, were [retired in May 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/). The following examples document legacy connector HTML rendering, not Workflows webhook request formats or rendering behavior.
+
+For current webhook integrations, use [Workflows in Power Automate](../../webhooks-and-connectors/how-to/add-incoming-webhook.md). Workflows support MessageCard content, but not its interactive HTTP POST action buttons. Use Adaptive Cards with Markdown for interactive cards, and configure the workflow to handle card responses.
+
+Legacy connector cards supported limited Markdown and HTML formatting.
 
 | Style | Example | HTML |
 | --- | --- | --- |
@@ -1682,15 +1754,18 @@ You can test formatting in your own cards by modifying this code, where the text
 
 ## Code samples
 
-| S.No. | Description |.NET | Node.js | Manifest |
-|:--|:--|:--|---|---|
-| 1 | This sample demonstrates how to use various formatting styles in Adaptive Cards such as mentions, persona icons, and responsive layout. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/nodejs) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/Archived/bot-formatting-cards/csharp/demo-manifest/bot-formatting-cards.zip) |
+| Description | .NET | Node.js (TypeScript) | Python |
+|:--|:--|---|---|
+| This sample demonstrates basic Markdown text, card actions, nested cards, and toggle visibility in Adaptive Cards using Teams SDK. | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/dotnet/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/nodejs/bot-cards) | [View](https://github.com/OfficeDev/Microsoft-Teams-Samples/tree/main/samples/TeamsSDK/bot-cards/python/bot-cards) |
+
+For instructions to configure and run the sample, see the [Bot Cards setup instructions](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/main/samples/TeamsSDK/bot-cards/README.md).
 
 ## See also
 
 * [Cards and dialogs](../cards-and-task-modules.md)
 * [Use dialogs from bots](~/task-modules-and-cards/task-modules/task-modules-bots.md)
 * [Schema explorer for Adaptive Cards](https://adaptivecards.microsoft.com/?topic=AdaptiveCard)
-* [Create connectors for Microsoft 365 Groups](../../webhooks-and-connectors/how-to/connectors-creating.md)
-* [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md)
+* [Retirement of Office 365 connectors within Microsoft Teams](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/)
+* [Create Incoming Webhooks](../../webhooks-and-connectors/how-to/add-incoming-webhook.md) with Workflows
 * [Adaptive Card Templating SDKs](/adaptive-cards/templating/sdk)
+* [Teams SDK](../../teams-sdk-overview.md)
