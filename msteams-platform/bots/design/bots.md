@@ -5,7 +5,7 @@ author: heath-hamilton
 ms.topic: article
 ms.localizationpriority: high
 ms.owner: ginobuzz
-ms.date: 12/21/2026
+ms.date: 12/22/2026
 ---
 # Designing your Microsoft Teams bot
 
@@ -74,6 +74,8 @@ Your bot's introduction should be slightly different in channels and group chats
 ### Bot authentication with single sign-on
 
 When a person messages a bot, sign in might be required use all its features. You can simplify the authentication process using single sign-on (SSO).
+
+SSO for bots is supported in one-on-one and group chats, but not in channels. For more information, see [Enable SSO with Microsoft Entra ID](../how-to/authentication/bot-sso-overview.md).
 
 Don’t forget: In the bot command menu (**What can I do?**), you must also provide a command to sign out.
 
@@ -300,106 +302,71 @@ Is your bot's tone friendly and light, “just the facts”, or super quirky? Ho
 
 See more about writing for bots in the <a href="https://www.figma.com/community/file/916836509871353159" target="_blank">Microsoft Teams UI Kit (Figma).</a>
 
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-convey-do.png" alt-text="Example showing to clearly convey what your bot can do.":::
-
 #### Do: Clearly convey what your bot can do
 
 Welcome messages and tours help people understand what they can do with your bot.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-convey-dont.png" alt-text="Example showing not to obscure your bot's features.":::
+:::image type="content" source="../../assets/images/bots/bot-content-convey-do.png" alt-text="Example showing to clearly convey what your bot can do.":::
 
 #### Don't: Obscure your bot's features
 
 First impressions matter. People likely get confused or suspicious when presented with a nondescript sign-in message.
 
-   :::column-end:::
-:::row-end:::
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-understand-do.png" alt-text="Example showing your bot should recognize non-questions.":::
+:::image type="content" source="../../assets/images/bots/bot-content-convey-dont.png" alt-text="Example showing not to obscure your bot's features.":::
 
 #### Do: Recognize non-questions
 
 Your bot should be able to respond to messages like "Hi", "Help", and "Thanks" while also accounting for common misspellings and colloquialisms.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-content-understand-dont.png" alt-text="Example showing you should avoid clumsy responses to simple bot messages.":::
+:::image type="content" source="../../assets/images/bots/bot-content-understand-do.png" alt-text="Example showing your bot should recognize non-questions.":::
 
 #### Don't: Miss out on opportunities to delight
 
 Some people expect conversations to flow naturally like they would with a real person. Try to avoid clumsy responses to simple messages.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-content-understand-dont.png" alt-text="Example showing you should avoid clumsy responses to simple bot messages.":::
 
 ### Troubleshooting
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-help-do.png" alt-text="Example showing bots should help users understand how to use bots.":::
 
 #### Do: Provide help
 
 If your bot can’t satisfy a request, provide ways for a user to educate themselves about interacting with your bot.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-help-dont.png" alt-text="Example showing your bot shouldn't strand users.":::
+:::image type="content" source="../../assets/images/bots/bot-help-do.png" alt-text="Example showing bots should help users understand how to use bots.":::
 
 #### Don't: Leave users stranded
 
 People will quickly abandon your bot if they can’t troubleshoot issues.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-help-dont.png" alt-text="Example showing your bot shouldn't strand users.":::
 
 ### Complex interactions
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-interactions-do.png" alt-text="Example showing you can use modal dialogs or tabs with your bot for complex interactions.":::
 
 #### Do: Use dialogs or tabs
 
 If your bot provides an answer that requires a few more steps, you can link to a modal dialog or tab to complete the task or flow.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-interactions-dont.png" alt-text="Example showing how your bot should avoid multi-turn interactions.":::
+:::image type="content" source="../../assets/images/bots/bot-interactions-do.png" alt-text="Example showing you can use modal dialogs or tabs with your bot for complex interactions.":::
 
 #### Don't: Make multi-turn interactions tedious
 
 An extensive conversation to complete a single task is slow and overly complex. It also requires the developer to account for state changes (such as the conversation timing out or you sending a “Cancel” message).
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-interactions-dont.png" alt-text="Example showing how your bot should avoid multi-turn interactions.":::
 
 ### Privacy
-
-:::row:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-privacy-do.png" alt-text="Example showing how bots should only show private information in a personal context.":::
 
 #### Do: Only show sensitive info in a personal context
 
 If your bot is in a group chat or channel, we recommend directing users to a private location (such as a modal dialog, tab, or browser) to view sensitive information.
 
-   :::column-end:::
-   :::column span="":::
-:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group or people.":::
+:::image type="content" source="../../assets/images/bots/bot-privacy-do.png" alt-text="Example showing how bots should only show private information in a personal context.":::
 
 #### Don't: Some content isn’t meant to be seen by everyone
 
 Your bot shouldn’t reveal sensitive information to a group of people.
 
-   :::column-end:::
-:::row-end:::
+:::image type="content" source="../../assets/images/bots/bot-privacy-dont.png" alt-text="Example showing how bots shouldn't reveal sensitive information to a group or people.":::
 
 ## See also
 
