@@ -4,7 +4,7 @@ description: Learn how to create and handle suggested actions for your Microsoft
 ms.topic: how-to
 ms.localizationpriority: medium
 zone_pivot_groups: teams-sdk-languages
-ms.date: 08/19/2026
+ms.date: 12/23/2026
 ---
 
 # Dynamically guide users with suggested actions
@@ -53,7 +53,7 @@ Here are some examples that show how to implement and experience suggested actio
 
 # [`imBack`](#tab/iamback)
 
-To add suggested actions to a message, specify a list of [card action](/azure/bot-service/rest-api/bot-framework-rest-connector-api-reference) objects that represent the buttons to be displayed to the user for the [`suggestedActions`](/dotnet/api/microsoft.bot.builder.messagefactory.suggestedactions) property of the [activity](/azure/bot-service/rest-api/bot-framework-rest-connector-api-reference) object.
+To add suggested actions to a message, set the activity object's `suggestedActions` property to an object containing an `actions` list. Each card action in the list represents a button displayed to the user.
 
 The following is an example to implement suggested actions using `imBack`:
 
@@ -111,8 +111,6 @@ The following code snippet shows an example of implementing `Action.Compose`:
 
 The value object must follow the [`chatMessage`](/graph/api/resources/chatmessage?view=graph-rest-1.0&preserve-view=true) object in the Graph API.
 
-For more information, see [code sample](https://github.com/OfficeDev/Microsoft-Teams-Samples/blob/35c8a5bab588974c1f082225bccd67b13a31741d/samples/bot-suggested-actions/nodejs/bots/suggestedActionsBot.js#L61).
-
 > [!NOTE]
 > If the message is received in a hub that doesn't support it, the app shows an error message. The bots are aware of the channel to which its posting.
 
@@ -144,19 +142,7 @@ Bot payload (outgoing from bot):
 > [!NOTE]
 > The `value` is an object (not a string) that carries the data.
 
-Bot handler (incoming to bot):
-
-The agent or bot receives a standard Bot invoke activity:
-
-```json
-
-case "suggestedAction/submit":
-  const vote = context.activity.value;  // { vote: "approve" }
-  // Process the action...
-  return { status: 200 };
-```
-
-The agent or bot can dispatch on `activity.name` and read the structured payload from `activity.value`. This matches how agents and bots handle other named invokes, such as `adaptiveCard/action` and `handoff/action`.
+To handle the incoming action and read its structured payload, use the Teams SDK handlers shown in [Teams SDK implementation](#teams-sdk-implementation).
 
 ## Teams SDK implementation
 
