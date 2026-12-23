@@ -17,9 +17,9 @@ For guidance on commands that help users start a conversation, see [Create promp
 
 ## Suggested actions
 
-Suggested actions help users with ideas of what to ask next, based on the previous response or conversation. Your agent or bot should offer context-specific suggestions to the user, rather than generic or fixed ones. You can use your agent's or bot’s large language model (LLM) to generate up to three suggestions along with its responses. Then, you can extract these suggestions and present them as options for the user to choose. You can build the following suggested actions in your agent or bot:
+Suggested actions help users with ideas of what to ask next, based on the previous response or conversation. Your agent should offer context-specific suggestions to the user, rather than generic or fixed ones. You can use your agent's large language model (LLM) to generate up to three suggestions along with its responses. Then, you can extract these suggestions and present them as options for the user to choose. You can build the following suggested actions in your agent:
 
-- `imBack`: Use `imBack` to add suggested actions, set `activity.suggestedActions` to a list of card actions (buttons) to show the user.
+- `imBack`: Set `activity.suggestedActions` to an object containing an `actions` list. Set each card action's `type` to `imBack` to send its value as a chat message when the user selects the button.
 - `Action.Compose`: Use `Action.Compose` to prefill the compose box with a message (including tags, @mentions, and rich content like emojis, GIFs, and other semantic objects).
 - `Action.Submit`: Use `Action.Submit` for suggested action buttons in agent responses for [slash commands](~/agents-in-teams/agent-slash-commands.md) that trigger server-side logic via an invoke activity (no user-visible chat message).
 
@@ -92,9 +92,12 @@ The following is an example to implement suggested actions using `imBack`:
 }
 ```
 
+- `type` - Determines how Teams handles the selected button. Set this to `imBack` so selecting the button sends its value as a chat message.
+- `value` - Supplies the message text sent by the user. Set this to the task request, such as `Create a new query identifying overdue tasks`, so your agent receives the selected request.
+
 # [`Action.Compose`](#tab/actioncompose)
 
-You can use the `Action.Compose` to insert a message in the compose box, which helps you add a new action type. This action enables you to include semantic objects like tags, mention users in the chat or channel, and other rich objects like emojis and gifs.
+Use `Action.Compose` to prefill the compose box with a message. The message can include tags, @mentions, emojis, GIFs, and other rich content.
 
 The following code snippet shows an example of implementing `Action.Compose`:
 
@@ -109,10 +112,14 @@ The following code snippet shows an example of implementing `Action.Compose`:
 }
 ```
 
-The value object must follow the [`chatMessage`](/graph/api/resources/chatmessage?view=graph-rest-1.0&preserve-view=true) object in the Graph API.
+The pseudocode uses the following values:
+
+- `Type` - Selects the action that prefills the compose box. Set this to `Action.Compose` so selecting the button prepares a message instead of sending it.
+- `Value.type` - Identifies the kind of message to compose. Set this to `Teams.chatMessage` so the value describes a Teams chat message.
+- `Value.data` - Supplies the content of the composed message. Replace `<GraphAPI Chat Message Object>` with a Microsoft Graph [`chatMessage`](/graph/api/resources/chatmessage?view=graph-rest-1.0&preserve-view=true) object so the compose box receives the intended content.
 
 > [!NOTE]
-> If the message is received in a hub that doesn't support it, the app shows an error message. The bots are aware of the channel to which its posting.
+> If the app receiving the message doesn't support `Action.Compose`, it displays an error message.
 
 # [`Action.Submit`](#tab/actionsubmit)
 
@@ -138,6 +145,9 @@ Bot payload (outgoing from bot):
   }
 }
 ```
+
+- `type` - Determines how Teams handles the selected button. Set this to `Action.Submit` so selecting the button sends an invoke activity instead of a chat message.
+- `value` - Supplies the structured payload sent to your handler. Set this to `{"vote":"approve"}` so your handler can identify the selected vote.
 
 > [!NOTE]
 > The `value` is an object (not a string) that carries the data.
@@ -196,6 +206,9 @@ Use the page pivot to view Teams SDK snippets for creating and handling `Action.
   });
   ```
 
+  - `Type` - Determines how Teams handles the selected button. Set this to `ActionTypes.Submit` so selecting the button invokes your suggested-action handler.
+  - `Value` - Supplies the structured payload sent to your handler. Set this to a JSON node containing `{"vote":"approve"}` or `{"vote":"reject"}` so your handler can distinguish the choices.
+
 - **C# SDK <2.1 (legacy)**
 
   ```csharp
@@ -212,8 +225,16 @@ Use the page pivot to view Teams SDK snippets for creating and handling `Action.
       {
           Actions =
           {
-              new CardAction(CardActionType.Submit) { Title = "Approve", Value = new { vote = "approve" } },
-              new CardAction(CardActionType.Submit) { Title = "Reject", Value = new { vote = "reject" } }
+              new CardAction(CardActionType.Submit)
+              {
+                  Title = "Approve",
+                  Value = new { vote = "approve" }
+              },
+              new CardAction(CardActionType.Submit)
+              {
+                  Title = "Reject",
+                  Value = new { vote = "reject" }
+              }
           }
       }
   };
@@ -228,6 +249,9 @@ Use the page pivot to view Teams SDK snippets for creating and handling `Action.
       await ctx.Send($"Got vote: {payload}", cancellationToken);
   });
   ```
+
+  - `CardActionType.Submit` - Selects the action type passed to the constructor. Use this value so selecting the button invokes your suggested-action handler.
+  - `Value` - Supplies the structured payload sent to your handler. Set this to `new { vote = "approve" }` or `new { vote = "reject" }` so your handler can distinguish the choices.
 
 ::: zone-end
 
@@ -253,6 +277,9 @@ app.on("suggested-action.submit", async ({ send, activity }) => {
 });
 ```
 
+- `type` - Determines how Teams handles the selected button. Set this to `Action.Submit` so selecting the button invokes your suggested-action handler.
+- `value` - Supplies the structured payload sent to your handler. Set this to `{ vote: "approve" }` or `{ vote: "reject" }` so your handler can distinguish the choices.
+
 ::: zone-end
 
 ::: zone pivot="teams-sdk-python"
@@ -264,12 +291,22 @@ from microsoft_teams.api.models.card.card_action import CardAction
 from microsoft_teams.api.models.card.card_action_type import CardActionType
 from microsoft_teams.api.models.suggested_actions import SuggestedActions
 
-reply = MessageActivityInput(text="Approve or reject the request:").with_suggested_actions(
+reply = MessageActivityInput(
+    text="Approve or reject the request:"
+).with_suggested_actions(
     SuggestedActions(
         to=[],
         actions=[
-            CardAction(type=CardActionType.SUBMIT, title="Approve", value={"vote": "approve"}),
-            CardAction(type=CardActionType.SUBMIT, title="Reject", value={"vote": "reject"}),
+            CardAction(
+                type=CardActionType.SUBMIT,
+                title="Approve",
+                value={"vote": "approve"},
+            ),
+            CardAction(
+                type=CardActionType.SUBMIT,
+                title="Reject",
+                value={"vote": "reject"},
+            ),
         ],
     )
 )
@@ -282,13 +319,16 @@ async def handle_suggested_action_submit(ctx):
     await ctx.send(f"Got vote: {payload}")
 ```
 
+- `type` - Determines how Teams handles the selected button. Set this to `CardActionType.SUBMIT` so selecting the button invokes your suggested-action handler.
+- `value` - Supplies the structured payload sent to your handler. Set this to `{"vote": "approve"}` or `{"vote": "reject"}` so your handler can distinguish the choices.
+
 ::: zone-end
 
 ---
 
 ## See also
 
-- [Create prompt starters](prompt-starters.md)
-- [Build bots for Teams](~/bots/what-are-bots.md)
-- [Messages in bot conversations](~/bots/how-to/conversations/conversation-messages.md)
-- [Adaptive Cards for bot developers](/adaptive-cards/getting-started/bots)
+- [Highlight agent capabilities with prompt starters](prompt-starters.md)
+- [Agents in Teams](~/agents-in-teams/overview.md)
+- [Conversations with an agent](~/bots/build-conversational-capability.md)
+- [Building Adaptive Cards](~/task-modules-and-cards/cards/build-with-teams-sdk.md)
